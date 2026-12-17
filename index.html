@@ -40,15 +40,15 @@ a{color:inherit;text-decoration:none}
 
 <!-- ===== Topo: rota + logo ===== -->
 <style>
-.topo{position:relative;height:150px;display:grid;place-items:center;margin-bottom:6px}
-.rota{position:absolute;inset:-10px -20px auto;width:calc(100% + 40px);height:170px;overflow:visible}
+.topo{position:relative;height:104px;display:grid;place-items:center;margin-bottom:2px}
+.rota{position:absolute;inset:-8px -20px auto;width:calc(100% + 40px);height:118px;overflow:visible}
 .rota .tr{fill:none;stroke:var(--ouro);stroke-width:1.4;stroke-dasharray:3 7;opacity:.55}
 .rota .luz{fill:none;stroke:url(#gl);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:90 900;animation:corre 4.5s linear infinite}
 @keyframes corre{from{stroke-dashoffset:990}to{stroke-dashoffset:0}}
 .rota circle.pt{fill:var(--ouro)}
 .rota .halo{fill:none;stroke:var(--ouro);opacity:0;animation:halo 2.4s ease-out infinite}
 @keyframes halo{0%{r:3;opacity:.9}100%{r:16;opacity:0}}
-.logo{position:relative;width:170px;height:auto;filter:drop-shadow(0 10px 28px rgba(242,194,48,.28))}
+.logo{position:relative;width:128px;height:auto;filter:drop-shadow(0 10px 28px rgba(242,194,48,.28))}
 </style>
 <div class="topo ent" style="--d:.05s">
   <svg class="rota" viewBox="0 0 420 170" aria-hidden="true">
@@ -67,9 +67,10 @@ a{color:inherit;text-decoration:none}
 
 <!-- ===== Selo + título ===== -->
 <style>
-.selo{display:flex;justify-content:center;margin:4px 0 18px}
+.selo{display:flex;justify-content:center;margin:2px 0 14px}
 .selo span{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--mar);background:rgba(242,194,48,.08);border:1px solid var(--linha);overflow:hidden}
 .selo span::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,230,150,.35) 50%,transparent 70%);transform:translateX(-120%);animation:varre 4s 1.6s ease-in-out infinite}
+.selo .esc{width:16px;height:16px;color:var(--ouro);flex:none}
 .selo i{width:7px;height:7px;border-radius:50%;background:var(--ouro);box-shadow:0 0 0 0 rgba(242,194,48,.7);animation:pulso 2s infinite}
 @keyframes pulso{70%{box-shadow:0 0 0 8px rgba(242,194,48,0)}100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}}
 @keyframes varre{60%,100%{transform:translateX(120%)}}
@@ -80,7 +81,27 @@ h1 em{font-style:italic;color:var(--ouro);background:linear-gradient(90deg,#f2c2
 .sub{margin:14px auto 0;max-width:34ch;text-align:center;color:var(--suave);font-size:15.5px}
 .sub b{color:var(--mar);font-weight:700;font-size:1.16em;letter-spacing:.01em;white-space:nowrap}
 </style>
-<div class="selo ent" style="--d:.25s"><span><i></i>Agência cadastrada no Cadastur</span></div>
+<div class="selo ent" style="--d:.25s"><span><svg class="esc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.3-7.5 9.8-4.4-1.5-7.5-5.2-7.5-9.8V5.8z"/><path d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg>Agência cadastrada no Cadastur</span></div>
+
+<!-- ===== Placar de partidas ===== -->
+<style>
+.placar{margin:0 0 18px;padding:10px 10px 11px;border-radius:18px;background:linear-gradient(180deg,#060b1c,#0a1129);border:1px solid rgba(244,241,234,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 30px -18px rgba(0,0,0,.8)}
+.placar-top{display:flex;justify-content:space-between;align-items:center;margin:0 2px 7px;font-size:11px;font-weight:700;letter-spacing:.14em;color:rgba(244,241,234,.7)}
+.placar-top b{display:inline-flex;align-items:center;gap:7px;color:var(--ouro);font-weight:700}
+.placar-top b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ouro);animation:pulso 2s infinite}
+.linha-p{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;margin-top:4px}
+.cel{position:relative;display:grid;place-items:center;aspect-ratio:.78;border-radius:3px;background:linear-gradient(180deg,#1b2440 0 49%,#0d1428 51%);font:700 clamp(11px,3.6vw,15px)/1 Montserrat,sans-serif;color:#F4F1EA;overflow:hidden}
+.cel::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.linha-p.l2 .cel{color:var(--ouro)}
+.cel.gira{animation:gira .09s linear}
+@keyframes gira{50%{transform:scaleY(.15)}}
+</style>
+<div class="placar ent" style="--d:.35s" role="img" aria-label="Painel de partidas: Próxima partida, sua viagem 2027.">
+  <div class="placar-top" aria-hidden="true"><span>PARTIDAS · VEM</span><b>EMBARQUE</b></div>
+  <div class="linha-p" id="pl1" aria-hidden="true"></div>
+  <div class="linha-p l2" id="pl2" aria-hidden="true"></div>
+</div>
+
 <h1 aria-label="Sua próxima viagem por muito menos.">
   <span class="pal" style="animation-delay:.45s">Sua</span>
   <span class="pal" style="animation-delay:.55s">próxima</span>
@@ -89,9 +110,41 @@ h1 em{font-style:italic;color:var(--ouro);background:linear-gradient(90deg,#f2c2
 </h1>
 <p class="sub ent" style="--d:1.15s">Eu emito sua passagem com milhas e ensino você a usar os seus pontos pelo <b>Método ROTA</b>.</p>
 
+<!-- ===== Cartão de embarque ===== -->
+<style>
+.cartao{margin:18px 0 0;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -20px rgba(0,0,0,.85)}
+.cartao-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;background:#111b3d;font-size:10px;font-weight:700;letter-spacing:.1em;white-space:nowrap;color:rgba(244,241,234,.85)}
+.cartao-top b{color:var(--ouro);font-weight:700}
+.cartao-meio{position:relative;padding:10px 14px 10px;background:linear-gradient(180deg,#F4F1EA,#e9e3d4);color:var(--nav)}
+.cartao-rota{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px}
+.cartao-rota small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.14em;color:#6b7390;margin-bottom:2px}
+.cartao-rota strong{display:block;white-space:nowrap;font:700 clamp(15px,4.4vw,19px)/1.1 "Playfair Display",Georgia,serif}
+.cartao-rota .dir{text-align:right}
+.cartao-av{display:flex;align-items:center;gap:4px;padding-bottom:6px;color:var(--nav)}
+@media(max-width:374px){.cartao-av i{display:none}}
+.cartao-av i{display:block;width:10px;border-top:2px dashed #d9a61a}
+.cartao-av svg{width:20px;height:20px;animation:voa 3.6s ease-in-out infinite}
+.cartao-picote{position:relative;height:0;margin:10px -14px 8px;border-top:2px dashed rgba(11,20,48,.22)}
+.cartao-picote::before,.cartao-picote::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--nav)}
+.cartao-picote::before{left:-9px}.cartao-picote::after{right:-9px}
+.cartao-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.cartao-info small{display:block;font-size:9px;font-weight:700;letter-spacing:.12em;color:#6b7390}
+.cartao-info b{display:block;font-size:13.5px;font-weight:700;white-space:nowrap}
+</style>
+<div class="cartao ent" style="--d:1.25s" role="img" aria-label="Cartão de embarque: de pontos parados para a sua viagem. Passageiro: você. Classe: sob medida. Portão: abaixo.">
+  <div class="cartao-top" aria-hidden="true"><span>CARTÃO DE EMBARQUE</span><b>MÉTODO ROTA</b></div>
+  <div class="cartao-meio" aria-hidden="true">
+    <div class="cartao-rota"><div><small>DE</small><strong>Pontos parados</strong></div>
+      <div class="cartao-av"><i></i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg><i></i></div>
+      <div class="dir"><small>PARA</small><strong>Sua viagem</strong></div></div>
+    <div class="cartao-picote"></div>
+    <div class="cartao-info"><div><small>PASSAGEIRO</small><b>Você</b></div><div><small>CLASSE</small><b>Sob medida</b></div><div><small>PORTÃO</small><b>Abaixo ↓</b></div></div>
+  </div>
+</div>
+
 <!-- ===== Botões ===== -->
 <style>
-.lista{display:grid;gap:12px;margin:28px 0 0}
+.lista{display:grid;gap:12px;margin:18px 0 0}
 .bt{position:relative;display:flex;align-items:center;gap:14px;min-height:68px;padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid rgba(244,241,234,.14);backdrop-filter:blur(6px);transition:transform .15s,border-color .25s,background .25s}
 .bt:hover{border-color:var(--linha);background:rgba(242,194,48,.07)}
 .bt:active{transform:scale(.975)}
@@ -115,17 +168,17 @@ h1 em{font-style:italic;color:var(--ouro);background:linear-gradient(90deg,#f2c2
 @keyframes aura{50%{box-shadow:0 14px 40px -6px rgba(242,194,48,.85),inset 0 1px 0 rgba(255,255,255,.55)}}
 </style>
 <nav class="lista" aria-label="Links da VEM">
-  <a class="bt ouro ent" style="--d:1.35s" data-id="cotacao" href="https://wa.me/5571982758060?text=Oi%21%0AQuero%20uma%20cota%C3%A7%C3%A3o%20de%20passagem.%0AOrigem%3A%20%0ADestino%3A%20%0ADatas%3A%20%0AN%C2%BA%20de%20pessoas%3A%20">
+  <a class="bt ouro ent" style="--d:1.35s" data-id="cotacao" href="comecar/">
     <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
-    <span class="tx"><strong>Quero uma cotação de passagem</strong><small>Peça pelo WhatsApp da VEM</small></span>
+    <span class="tx"><strong>Quero uma cotação de passagem</strong><small>Duas perguntas e o WhatsApp da VEM</small></span>
     <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
   </a>
-  <a class="bt ent" style="--d:1.47s" data-id="pontos" href="https://wa.me/5571982758060?text=Ol%C3%A1%21%0ATenho%20pontos%20parados%20e%20quero%20saber%20quanto%20valem.">
+  <a class="bt ent" style="--d:1.47s" data-id="pontos" href="comecar/">
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.8c0-1.2 1.1-1.8 2.5-1.8s2.5.7 2.5 1.8c0 2.6-5 1.4-5 4.2 0 1.2 1.1 1.9 2.5 1.9s2.5-.6 2.5-1.8"/></svg></span>
     <span class="tx"><strong>Tenho pontos parados: quanto valem?</strong><small>Avaliação pelo WhatsApp</small></span>
     <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
   </a>
-  <a class="bt ent" style="--d:1.59s" data-id="manual" href="https://claude.ai/artifact/UYqj8PEpBAYoDFBDNxUhXN">
+  <a class="bt ent" style="--d:1.59s" data-id="manual" href="manual/">
     <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M9 8h7M9 11.5h5"/></svg></span>
     <span class="tx"><strong>Manual e Guia das Milhas</strong><small>A partir de R$ 37</small></span>
     <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
@@ -271,7 +324,7 @@ h1 em{font-style:italic;color:var(--ouro);background:linear-gradient(90deg,#f2c2
 .linha-t div b{display:block;color:var(--mar);font-size:14.5px}
 .linha-t div::before{content:attr(data-n);position:absolute;left:-34px;top:0;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--ouro);color:var(--nav);font:700 13px/1 Montserrat,sans-serif}
 .selo2{margin-top:18px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(242,194,48,.35);font-size:12.5px;line-height:1.5;color:var(--suave);text-align:center}
-.selo2 b{color:var(--mar)}.selo2 span{display:block}.selo-logo{display:block;height:38px;width:auto;margin:10px auto 6px;filter:drop-shadow(0 4px 12px rgba(242,194,48,.25))}
+.selo2 b{color:var(--mar)}.selo2 span{display:block}.selo2-t{display:inline-flex;align-items:center;gap:7px}.esc2{width:17px;height:17px;color:var(--ouro)}.selo-logo{display:block;height:38px;width:auto;margin:10px auto 6px;filter:drop-shadow(0 4px 12px rgba(242,194,48,.25))}
 body.trava{overflow:hidden}
 </style>
 
@@ -446,7 +499,7 @@ body.trava{overflow:hidden}
           <div class="pais"><svg viewBox="0 0 28 28"><rect width="14" height="28" fill="#ffe000"/><rect x="14" width="14" height="28" fill="#fff"/><circle cx="20" cy="14" r="3" fill="none" stroke="#c9a227" stroke-width="1.2"/></svg><div><b>Vaticano</b><span>Cidade do Vaticano</span></div></div>
         </div>
         <p style="margin-top:18px;text-align:center">Viajar com conforto e economia não é sorte.<br>É estratégia. E a estratégia está ao alcance de quem quer tentar.</p>
-        <a class="cta ouro" data-id="eu-cotacao" href="https://wa.me/5571982758060?text=Oi%21%0AQuero%20uma%20cota%C3%A7%C3%A3o%20de%20passagem.%0AOrigem%3A%20%0ADestino%3A%20%0ADatas%3A%20%0AN%C2%BA%20de%20pessoas%3A%20"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Quero uma cotação</a>
+        <a class="cta ouro" data-id="eu-cotacao" href="comecar/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>Quero uma cotação</a>
       </div>
       <div class="jan-fechar"><button type="button" class="btn danger" data-fecha>Fechar</button></div>
     </div>
@@ -480,7 +533,7 @@ body.trava{overflow:hidden}
         </div>
         <p class="lema">ROTA te leva. <em>VEM acontece.</em></p>
         <a class="cta ouro" data-id="rota-turma" href="https://wa.me/5571982758060?text=Ol%C3%A1%21%0AQuero%20saber%20como%20funciona%20a%20Turma%20ROTA%20Internacional."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.2 4.5 2 4.5 4.9"/></svg>Aprender na Turma ROTA</a>
-        <a class="cta borda" data-id="rota-manual" href="https://claude.ai/artifact/UYqj8PEpBAYoDFBDNxUhXN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>Manual e Guia · a&nbsp;partir&nbsp;de&nbsp;R$&nbsp;37</a>
+        <a class="cta borda" data-id="rota-manual" href="manual/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>Manual e Guia · a&nbsp;partir&nbsp;de&nbsp;R$&nbsp;37</a>
       </div>
       <div class="jan-fechar"><button type="button" class="btn danger" data-fecha>Fechar</button></div>
     </div>
@@ -495,12 +548,12 @@ body.trava{overflow:hidden}
       <h2 id="t-faco" class="ent2" style="text-align:center">Três jeitos de<br><em>viajar por menos.</em></h2>
       <div class="serv ent2 d1" style="margin-top:16px">
         <div class="sv"><div class="sv-c"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><div><strong>Emito a sua passagem com milhas</strong><small>Pesquiso o preço em dinheiro e em milhas e mostro a conta lado a lado.<br>Se o site sair mais barato, eu digo.</small></div></div>
-          <a class="cta ouro" data-id="faco-cotacao" href="https://wa.me/5571982758060?text=Oi%21%0AQuero%20uma%20cota%C3%A7%C3%A3o%20de%20passagem.%0AOrigem%3A%20%0ADestino%3A%20%0ADatas%3A%20%0AN%C2%BA%20de%20pessoas%3A%20">Pedir minha cotação</a></div>
+          <a class="cta ouro" data-id="faco-cotacao" href="comecar/">Pedir minha cotação</a></div>
         <div class="sv"><div class="sv-c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.8c0-1.2 1.1-1.8 2.5-1.8s2.5.7 2.5 1.8c0 2.6-5 1.4-5 4.2 0 1.2 1.1 1.9 2.5 1.9s2.5-.6 2.5-1.8"/></svg></span><div><strong>Digo quanto valem os seus pontos parados</strong><small>Antes que vençam, você descobre o que dá para fazer com eles.</small></div></div>
-          <a class="cta borda" data-id="faco-pontos" href="https://wa.me/5571982758060?text=Ol%C3%A1%21%0ATenho%20pontos%20parados%20e%20quero%20saber%20quanto%20valem.">Avaliar meus pontos</a></div>
+          <a class="cta borda" data-id="faco-pontos" href="comecar/">Avaliar meus pontos</a></div>
         <div class="sv"><div class="sv-c"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M9 8h7M9 11.5h5"/></svg></span><div><strong>Ensino você a fazer sozinho</strong><small>Pelo Método ROTA, no seu ritmo.</small></div></div>
           <div class="sv-l">
-            <a data-id="faco-manual" href="https://claude.ai/artifact/UYqj8PEpBAYoDFBDNxUhXN"><span>Manual e Guia das Milhas<small>A partir de R$ 37</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+            <a data-id="faco-manual" href="manual/"><span>Manual e Guia das Milhas<small>A partir de R$ 37</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
             <a data-id="faco-turma" href="https://wa.me/5571982758060?text=Ol%C3%A1%21%0AQuero%20saber%20como%20funciona%20a%20Turma%20ROTA%20Internacional."><span>Turma ROTA Internacional<small>Mentoria em grupo</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
             <a data-id="faco-mentoria" href="https://wa.me/5571982758060?text=Ol%C3%A1%21%0AQuero%20saber%20como%20funciona%20a%20Mentoria%20ROTA%20individual."><span>Mentoria ROTA individual<small>Acompanhamento só seu</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
           </div></div>
@@ -514,7 +567,7 @@ body.trava{overflow:hidden}
           <div data-n="4"><b>Com o seu ok, eu emito</b>E você recebe a passagem.</div>
         </div>
       </div>
-      <div class="selo2 ent2 d3"><b>Agência cadastrada no Cadastur</b><img class="selo-logo" alt="VEM" data-src="logo"><span>Viagens &amp; Experiências com Milhas</span><span>CNPJ 39.294.683/0001-72</span></div>
+      <div class="selo2 ent2 d3"><b class="selo2-t"><svg class="esc2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.3-7.5 9.8-4.4-1.5-7.5-5.2-7.5-9.8V5.8z"/><path d="M8.6 12.2l2.4 2.4 4.6-4.8"/></svg>Agência cadastrada no Cadastur</b><img class="selo-logo" alt="VEM" data-src="logo"><span>Viagens &amp; Experiências com Milhas</span><span>CNPJ 39.294.683/0001-72</span></div>
       <div class="jan-fechar"><button type="button" class="btn danger" data-fecha>Fechar</button></div>
     </div>
   </div>
@@ -590,6 +643,28 @@ body.trava{overflow:hidden}
       const step=t=>{const k=Math.min(1,(t-t0)/dur),v=Math.round(70*(1-Math.pow(1-k,3)));el.textContent=v+'%';if(k<1)requestAnimationFrame(step)};
       setTimeout(()=>requestAnimationFrame(step),400)}},{threshold:.4});
     io.observe(el);
+  }
+}
+</script>
+
+<script>
+{
+  const F=[['PRÓXIMA PARTIDA','SUA VIAGEM 2027'],['MÉTODO ROTA','PONTOS EM VIAGEM'],['SSA → OPO','JÁ EMITIDA']];
+  const N=16,AL='ABCDEFGHIJLMNOPRSTUVXZ0123456789';
+  const l1=document.getElementById('pl1'),l2=document.getElementById('pl2');
+  if(l1&&l2){
+    const mk=el=>{const c=[];for(let i=0;i<N;i++){const d=document.createElement('span');d.className='cel';d.textContent='';el.appendChild(d);c.push(d)}return c};
+    const c1=mk(l1),c2=mk(l2);
+    const pad=t=>{const a=[...t].slice(0,N);const e=Math.floor((N-a.length)/2);return Array(e).fill('').concat(a,Array(N-a.length-e).fill(''))};
+    const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const poe=(cels,txt)=>{const alvo=pad(txt);cels.forEach((c,i)=>{const fim=alvo[i];if(calmo){c.textContent=fim;return}
+      let k=0;const voltas=3+Math.floor(Math.random()*5);
+      const passo=()=>{c.classList.remove('gira');void c.offsetWidth;c.classList.add('gira');
+        if(k<voltas){c.textContent=fim===''&&k===voltas-1?'':AL[Math.floor(Math.random()*AL.length)];k++;setTimeout(passo,70)}else c.textContent=fim};
+      setTimeout(passo,i*28)})};
+    let f=0;const troca=()=>{poe(c1,F[f][0]);poe(c2,F[f][1]);f=(f+1)%F.length};
+    troca();
+    if(!calmo)setInterval(()=>{if(!document.hidden)troca()},4800);
   }
 }
 </script>
