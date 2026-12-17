@@ -535,7 +535,7 @@ body.trava{overflow:hidden}
     j.hidden=false;j.classList.add('aberta');document.body.classList.add('trava');
     j.querySelector('.jan-corpo').scrollTop=0;
     if(id==='j-rota')mostra(0);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>j.classList.add('vis')));
+    void j.offsetWidth;setTimeout(()=>j.classList.add('vis'),20);
     setTimeout(()=>j.querySelector('.jan-x').focus({preventScroll:true}),60);
     if(!semHist){try{history.pushState({jan:id},'')}catch(e){}}
   }
