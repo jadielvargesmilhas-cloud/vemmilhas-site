@@ -45,11 +45,21 @@ details p,details li{font-size:14px;color:var(--mute)}
 details a{color:var(--gold)}
 .foot{font-size:13px;color:var(--mute);text-align:center;margin-top:18px}
 .warn{font-size:13px;color:var(--mute);border-left:3px solid var(--gold);padding-left:10px;margin:12px 0 0}
+.brand,.foot{text-align:center}
+.brand span,.foot span{display:block;line-height:1.7}
+.lg{display:block;height:84px;width:auto;margin:0 auto 8px}
+.brand .mr{display:flex;align-items:center;justify-content:center;gap:7px}
+.mr img{height:26px;width:auto}
+.foot{margin-top:26px}
+.foot .av{margin-top:12px}
+h1,.lead{text-align:center}
+h1{margin-top:16px}
+.lead{margin-left:auto;margin-right:auto}
 </style>
 </head>
 <body>
 <main>
-<div class="brand">VEM · Viagens &amp; Experiências com Milhas · Método ROTA</div>
+<div class="brand"><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248"><span>· Viagens &amp; Experiências com Milhas</span><span class="mr">· Método <img src="rota.webp" alt="ROTA" width="465" height="145"></span></div>
 <h1>Quanto o seu cartão<br><b>vira de viagem</b></h1>
 <p class="lead">Coloque o gasto do mês e o seu cartão.<br>A conta mostra os pontos que você junta por ano e quanto tempo leva para pagar um trecho de avião com milhas.</p>
 
@@ -118,7 +128,7 @@ details a{color:var(--gold)}
 </section>
 
 <section class="card">
-  <h2>O que isso paga</h2>
+  <h2 style="text-align:center">O que isso paga</h2>
   <p class="hint" style="margin-bottom:8px">Tabela fixa da LATAM Pass para voo de companhia parceira, saindo do Brasil, econômica, <b>por trecho</b> (só ida), mais taxas de embarque.<br>A vaga é limitada e a emissão é pela central da LATAM Pass.</p>
   <div id="exs"></div>
 </section>
@@ -137,7 +147,7 @@ details a{color:var(--gold)}
   </details>
 </section>
 
-<p class="foot">VEM · Viagens &amp; Experiências com Milhas · agência cadastrada no Cadastur · @jadielvarges<br>Não é recomendação de cartão nem promessa de ganho.<br>Não é publicidade paga.</p>
+<div class="foot"><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248"><span>· Viagens &amp; Experiências com Milhas</span><span>· agência cadastrada no Cadastur</span><span>· @jadielvarges</span><span class="av">Não é recomendação de cartão</span><span>nem promessa de ganho.</span><span>Não é publicidade paga.</span></div>
 </main>
 
 <script>
