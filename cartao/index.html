@@ -38,7 +38,7 @@ h2{font:700 26px/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
 .ex .m{font-size:14px;color:var(--mute)}
 .bar{height:10px;background:#0b1430;border-radius:6px;margin:8px 0 4px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
-.wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;background:var(--gold);color:#0b1430;font-weight:700;text-decoration:none;font-size:16px;padding:12px}
+.wa{text-align:center;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;background:var(--gold);color:#0b1430;font-weight:700;text-decoration:none;font-size:16px;padding:12px}
 details{border-top:1px solid var(--line);padding:10px 0}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 details p,details li{font-size:14px;color:var(--mute)}
@@ -51,7 +51,7 @@ details a{color:var(--gold)}
 <main>
 <div class="brand">VEM · Viagens &amp; Experiências com Milhas · Método ROTA</div>
 <h1>Quanto o seu cartão <b>vira de viagem</b></h1>
-<p class="lead">Coloque o gasto do mês e o seu cartão. A conta mostra os pontos que você junta por ano e quanto tempo leva para pagar um trecho de avião com milhas.</p>
+<p class="lead">Coloque o gasto do mês e o seu cartão.<br>A conta mostra os pontos que você junta por ano e quanto tempo leva para pagar um trecho de avião com milhas.</p>
 
 <section class="card">
   <label for="gasto">Quanto você gasta por mês no cartão (R$)</label>
@@ -71,7 +71,7 @@ details a{color:var(--gold)}
     <div>
       <label for="exterior">Quanto do gasto é no exterior (%)</label>
       <input id="exterior" inputmode="decimal" value="0">
-      <p class="hint">Compras em site ou loja de fora. Se não sabe, deixe 0.</p>
+      <p class="hint">Compras em site ou loja de fora.<br>Se não sabe, deixe 0.</p>
     </div>
     <div>
       <label for="dolar">Dólar usado na conta (R$)</label>
@@ -96,7 +96,7 @@ details a{color:var(--gold)}
         <option value="100">Campanha de 100%</option>
         <option value="outro">Outro valor (digito)</option>
       </select>
-      <p class="hint">Ex.: transferir da Livelo para a Smiles e ganhar 80% a mais em milhas. Só vale durante a campanha, que tem data marcada.</p>
+      <p class="hint">Ex.: transferir da Livelo para a Smiles e ganhar 80% a mais em milhas.<br>Só vale durante a campanha, que tem data marcada.</p>
     </div>
     <div id="boxBonus" hidden>
       <label for="bonusOutro">Bônus da campanha (%)</label>
@@ -114,12 +114,12 @@ details a{color:var(--gold)}
     <div><span>Milhas por ano</span><strong id="rMil">0</strong><small id="rMilNota"></small></div>
     <div><span>Trechos para a Europa por ano</span><strong id="rEur">0</strong><small>econômica, tabela fixa</small></div>
   </div>
-  <p class="warn">Estimativa. A conta usa 1 ponto = 1 milha (sem campanha). Antes de transferir, confira a proporção do seu programa. Transferência de pontos não tem volta.</p>
+  <p class="warn">Estimativa.<br>A conta usa 1 ponto = 1 milha (sem campanha).<br>Antes de transferir, confira a proporção do seu programa.<br>Transferência de pontos não tem volta.</p>
 </section>
 
 <section class="card">
   <h2>O que isso paga</h2>
-  <p class="hint" style="margin-bottom:8px">Tabela fixa da LATAM Pass para voo de companhia parceira, saindo do Brasil, econômica, <b>por trecho</b> (só ida), mais taxas de embarque. A vaga é limitada e a emissão é pela central da LATAM Pass.</p>
+  <p class="hint" style="margin-bottom:8px">Tabela fixa da LATAM Pass para voo de companhia parceira, saindo do Brasil, econômica, <b>por trecho</b> (só ida), mais taxas de embarque.<br>A vaga é limitada e a emissão é pela central da LATAM Pass.</p>
   <div id="exs"></div>
 </section>
 
@@ -129,15 +129,15 @@ details a{color:var(--gold)}
   <details>
     <summary>De onde vêm os números</summary>
     <ul id="fontes"></ul>
-    <p>Pontuação de cartão muda com o nível de relacionamento, o valor da fatura e as campanhas do banco. Vale o que estiver no site do seu banco no dia.</p>
+    <p>Pontuação de cartão muda com o nível de relacionamento, o valor da fatura e as campanhas do banco.<br>Vale o que estiver no site do seu banco no dia.</p>
   </details>
   <details>
     <summary>Como a conta é feita</summary>
-    <p>Gasto do mês ÷ dólar = dólares gastos. Dólares × pontos por dólar do cartão = pontos do mês. Pontos do mês × 12 = pontos do ano. Milhas = pontos × (1 + bônus). Meses para um trecho = milhas do trecho ÷ milhas do mês.</p>
+    <p>Gasto do mês ÷ dólar = dólares gastos.<br>Dólares × pontos por dólar do cartão = pontos do mês.<br>Pontos do mês × 12 = pontos do ano.<br>Milhas = pontos × (1 + bônus).<br>Meses para um trecho = milhas do trecho ÷ milhas do mês.</p>
   </details>
 </section>
 
-<p class="foot">VEM · Viagens &amp; Experiências com Milhas · agência cadastrada no Cadastur · @jadielvarges<br>Não é recomendação de cartão nem promessa de ganho. Não é publicidade paga.</p>
+<p class="foot">VEM · Viagens &amp; Experiências com Milhas · agência cadastrada no Cadastur · @jadielvarges<br>Não é recomendação de cartão nem promessa de ganho.<br>Não é publicidade paga.</p>
 </main>
 
 <script>
@@ -183,12 +183,12 @@ function calc(){
  $("rMil").textContent=fmt(milAno);
  $("rMilNota").textContent=bonus?`com campanha de ${fmt1(bonus*100)}%`:"sem campanha";
  $("rEur").textContent=fmt1(milAno/96840);
- $("notaCartao").textContent=outro?"":`${c.nome}: ${c.obs}. Conferido no site do banco em ${c.data}.`;
+ $("notaCartao").innerHTML=outro?"":`${c.nome}: ${c.obs}.<br>Conferido no site do banco em ${c.data}.`;
  $("exs").innerHTML=EXS.map(e=>{
   const meses=milMes>0?e.m/milMes:Infinity;
   const pct=Math.min(100,milAno/e.m*100);
   const txt=!isFinite(meses)?"Informe o gasto para ver o tempo.":meses<=12?`Você junta em cerca de ${fmt1(meses)} ${meses<1.05?"mês":"meses"}.`:`Leva cerca de ${fmt1(meses/12)} ${fmt1(meses/12)==="1"?"ano":"anos"} só com o cartão.`;
-  return `<div class="ex"><p class="t">${e.t}: ${fmt(e.m)} milhas o trecho</p><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><p class="m">${txt} Ida e volta: ${fmt(e.m*2)} milhas.</p></div>`
+  return `<div class="ex"><p class="t">${e.t}:<br>${fmt(e.m)} milhas o trecho</p><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><p class="m">${txt}<br>Ida e volta: ${fmt(e.m*2)} milhas.</p></div>`
  }).join("");
  const msg=`Oi, Jadiel! Vim pela calculadora do cartão.\nGasto por mês: R$ ${fmt(gasto)}\nCartão: ${outro?("outro, "+fmt1(nac)+" pontos por dólar"):c.nome}\nPontos por ano (estimativa): ${fmt(ano)}\nQuero saber que viagem isso paga.`;
  $("wa").href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
