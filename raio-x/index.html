@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raio-X da Viagem</title>
+<meta name="claude:search" content="Ferramenta grátis para celular: a pessoa responde seis perguntas (destino, pessoas, classe, mês, pontos e gasto no cartão) e vê quantas milhas a viagem pede, quanto falta, se dá tempo e qual é o primeiro passo. Visual azul-marinho com dourado. Também: calculadora de milhas, quiz de viagem com pontos.">
+<meta name="description" content="Seis toques para saber quantas milhas a sua viagem pede, quanto falta e se dá tempo de juntar.">
+<meta property="og:title" content="Raio-X da Viagem">
+<meta property="og:description" content="Seis perguntas e você vê se os seus pontos chegam lá.">
+<meta property="og:url" content="https://vemmilhas.com.br/raio-x/">
+<meta name="theme-color" content="#0b1430">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/webp" href="logo-vem.webp">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1430;--bg2:#111d42;--line:#2b3868;--ink:#F4F1EA;--mute:#c3c0d0;--gold:#f2c230;--globo:#7fb2ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0,#1a2a5e 0,#0b1430 70%) no-repeat var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:14px 16px 32px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance;font-variant-numeric:lining-nums}
+p{margin:0}
+button,input,select{font:600 16px Montserrat,system-ui,sans-serif;color:var(--ink)}
+button{cursor:pointer}
+:is(button,a,input,select,summary):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* topo e rota de progresso */
+.brand{display:flex;align-items:center;justify-content:center;gap:12px}
+.brand img{height:44px;width:auto}
+.brand b{font:700 24px/1 "Cormorant Garamond",Georgia,serif}
+.rota{position:relative;height:34px;margin:10px 14px 0}
+.rota::before{content:"";position:absolute;left:0;right:0;top:16px;border-top:2px dashed #46568f}
+.rota i{position:absolute;left:0;top:16px;height:2px;background:var(--gold);transition:width .35s}
+.rota svg{position:absolute;top:3px;width:28px;height:28px;margin-left:-14px;transition:left .35s;fill:var(--gold)}
+
+/* perguntas */
+.top{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:14px;color:var(--mute)}
+.volta{background:none;border:0;padding:0 12px 0 0;min-height:44px;color:var(--ink);font-size:15px}
+.q h1,.q h2{font-size:clamp(30px,8.6vw,38px);margin-bottom:6px}
+.q>.sub{color:var(--mute);font-size:15px;margin-bottom:16px}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ops.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ops.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ops.c1{grid-template-columns:minmax(0,1fr)}
+.op{min-height:64px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;transition:background .15s,border-color .15s}
+.op small{display:block;font-weight:400;font-size:13px;line-height:1.35;color:var(--mute);margin-top:2px}
+.op:active,.op[aria-pressed=true]{background:#24336b;border-color:var(--gold)}
+.c4 .op,.c3 .op{text-align:center;padding:8px 4px;min-height:58px}
+.larga{grid-column:1/-1;text-align:center!important}
+.campo{margin-top:16px}
+.campo label{display:block;font-size:14px;margin-bottom:6px;font-weight:600}
+.campo input,.campo select{width:100%;min-height:52px;background:#0b1430;border:1px solid #5464a0;border-radius:12px;padding:12px 14px;font-weight:500}
+.dica{font-size:14px;color:var(--mute);margin-top:12px}
+.erro{color:#ffb4a6;font-size:14px;margin-top:8px}
+.ouro{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:14px;background:var(--gold);color:#0b1430;font-weight:700;font-size:17px;text-decoration:none;padding:10px 14px}
+
+/* resultado */
+.res h2{font-size:clamp(32px,9vw,42px);margin:2px 0 8px;outline:0}
+.res .frase{font-size:17px}
+.res .frase b{color:var(--gold)}
+.resumo{font-size:14px;color:var(--mute);margin-bottom:6px}
+.painel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tot strong{font:700 40px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--gold);white-space:nowrap}
+.barra{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#0b1430;border:1px solid #5464a0;margin:12px 0}
+.barra i{display:block;height:100%}
+.tem{background:var(--gold)}.vai{background:var(--globo)}
+.lin{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:15px}
+.lin span:first-child::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px;background:var(--c,#0b1430);border:1px solid var(--b,#8a97c9)}
+.lin b{white-space:nowrap}
+.passo{border-color:var(--gold)}
+.passo h3,.vem h3{font:700 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+.passo p+p{margin-top:8px}
+.vem ul{list-style:none;margin:0;padding:0}
+.vem li{padding:8px 0 8px 28px;position:relative;border-top:1px solid var(--line)}
+.vem li:first-child{border:0}
+.vem li::before{content:"";position:absolute;left:4px;top:14px;width:12px;height:7px;border:solid var(--gold);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.neutro{width:100%;min-height:48px;margin-top:10px;background:none;border:1px solid #5464a0;border-radius:14px}
+details{border-top:1px solid var(--line)}
+details:first-of-type{border:0}
+summary{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--gold)}
+details[open] summary::after{content:"–"}
+details p{font-size:14px;color:var(--mute);padding-bottom:10px}
+a{color:var(--gold)}
+footer{text-align:center;font-size:13px;color:var(--mute);margin-top:28px;line-height:1.7}
+footer img{height:20px;width:auto;vertical-align:middle}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><img src="logo-vem.webp" alt="VEM, Viagens e Experiências com Milhas" width="440" height="248"><b>Raio-X da Viagem</b></div>
+<div class="rota" aria-hidden="true"><i id="linha"></i><svg id="aviao" viewBox="0 0 24 24"><path d="M22 12c0-.9-.8-1.6-1.8-1.6h-5.4L9.6 2H7.7l2.6 8.4H5.4L3.6 8H2.1l1.1 4-1.1 4h1.5l1.8-2.4h4.9L7.7 22h1.9l5.2-8.4h5.4c1 0 1.8-.7 1.8-1.6z"/></svg></div>
+<div id="tela"></div>
+<footer>Viagens &amp; Experiências com Milhas<br>Método <img src="rota.webp" alt="ROTA" width="465" height="145"><br>Agência cadastrada no Cadastur<br>@jadielvarges</footer>
+</main>
+
+<script>
+{
+// ===== DADOS (conferir aqui quando algo mudar) =====
+// Tabela fixa LATAM Pass, parceiras, origem Brasil, POR TRECHO. Página oficial, "A partir de 23/11/2026", lida em 24/12/2026.
+const DEST={
+ sul:{n:"América do Sul",ex:"Santiago, Buenos Aires, Lima",eco:24000,exe:48000},
+ norte:{n:"América do Norte",ex:"Miami, Orlando, Nova York",eco:68400,exe:162000},
+ europa:{n:"Europa",ex:"Lisboa, Madri, Paris, Roma",eco:96840,exe:241920},
+ africa:{n:"África",ex:"Joanesburgo, Cidade do Cabo",eco:74400,exe:189000},
+ central:{n:"América Central",ex:"Panamá, Costa Rica",eco:50400,exe:108000},
+ medio:{n:"Oriente Médio",ex:"Dubai, Doha",eco:145800,exe:350400},
+ oceania:{n:"Oceania",ex:"Sydney, Auckland",eco:114000,exe:237600},
+ outro:{n:"Outro destino",ex:"Brasil, Caribe, Ásia"}
+};
+// Pontos por dólar em compras no Brasil: os mesmos da calculadora do cartão, conferidos em 20, 22 e 23/12/2026.
+const CARTOES={
+ naosei:["Outro cartão ou não sei",1],
+ nu:["Nubank Ultravioleta",2.2],itau:["Itaú Personnalité Visa Infinite",2],sant:["Santander Unlimited",3],unique:["Santander Unique",2.2],
+ brad:["Bradesco Visa Infinite",2],bb:["Ourocard Visa Infinite (BB)",2],c6:["C6 Carbon Mastercard Black",2.5],cxinf:["CAIXA Visa Infinite",2.3]
+};
+const DOLAR=5.73,WA="5571982758060";
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+// ===================================================
+
+const $=i=>document.getElementById(i),tela=$("tela");
+const fmt=n=>Math.round(n).toLocaleString("pt-BR");
+const num=s=>{const d=String(s).replace(/,\d{1,2}$/,"").replace(/\D/g,"");return d?Math.min(+d,99999999):null};
+const pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+const hoje=new Date(),base=hoje.getFullYear()*12+hoje.getMonth();
+const nomeMes=i=>`${MES[i%12]} de ${Math.floor(i/12)}`;
+let R={},passo=1;
+
+const op=(k,v,t,s="",c="")=>`<button class="op ${c}" data-k="${k}" data-v="${v}" aria-pressed="${String(R[k])===String(v)}">${t}${s?`<small>${s}</small>`:""}</button>`;
+const PERG=[
+ ()=>`<h1 tabindex="-1">Para onde você quer ir?</h1><p class="sub">Seis respostas rápidas e você vê se os seus pontos chegam lá.</p><div class="ops">${Object.entries(DEST).map(([k,d])=>op("destino",k,d.n,d.ex)).join("")}</div>`,
+ ()=>`<h2 tabindex="-1">Quantas pessoas vão?</h2><p class="sub">Conte você e todos que vão ocupar um assento.</p><div class="ops c4">${[1,2,3,4,5,6,7,8].map(n=>op("pessoas",n,n)).join("")}</div>`,
+ ()=>`<h2 tabindex="-1">Em qual classe?</h2><p class="sub">A classe é o que mais muda a conta.</p><div class="ops c1">${op("classe","eco","Econômica","Pede menos milhas")}${op("classe","exe","Executiva","Mais conforto, e pede mais milhas")}</div>`,
+ ()=>`<h2 tabindex="-1">Quando você quer viajar?</h2><p class="sub">Escolha o mês da ida.</p><div class="ops c3">${Array.from({length:12},(_,i)=>base+1+i).map(i=>op("quando",i,MES[i%12].slice(0,3)+" "+Math.floor(i/12))).join("")}${op("quando","livre","Mais tarde ou ainda não sei","","larga")}</div>`,
+ ()=>`<h2 tabindex="-1">Quantos pontos você já tem?</h2><p class="sub">Some os pontos do banco (Livelo e outros) e as milhas LATAM Pass.</p><div class="ops c3">${[[0,"Nenhum"],[10000,"10 mil"],[30000,"30 mil"],[50000,"50 mil"],[100000,"100 mil"],[200000,"200 mil"]].map(a=>op("pontos",...a)).join("")}</div>
+  <form class="campo" novalidate><label for="valor">Ou digite o número</label><input id="valor" inputmode="numeric" autocomplete="off" placeholder="Ex.: 45.000" value="${R.pontos!=null?fmt(R.pontos):""}"><p class="erro" id="erro" role="alert" hidden>Digite um número ou toque em uma opção.</p><button class="ouro">Continuar</button></form>
+  <p class="dica">Tem Smiles ou Azul? Não some aqui: elas não viram milhas LATAM Pass. Conte para a gente no fim.</p>`,
+ ()=>`<h2 tabindex="-1">Quanto você gasta no cartão por mês?</h2><p class="sub">Só o que passa no crédito.</p>
+  <form class="campo" novalidate><div class="ops c3">${[[0,"Não uso"],[2000,"R$ 2 mil"],[5000,"R$ 5 mil"],[10000,"R$ 10 mil"],[20000,"R$ 20 mil"],[30000,"R$ 30 mil"]].map(a=>op("gasto",...a).replace("<button","<button type=button")).join("")}</div>
+  <div class="campo"><label for="valor">Ou digite o valor em reais</label><input id="valor" inputmode="numeric" autocomplete="off" placeholder="Ex.: 7.500" value="${R.gasto!=null?fmt(R.gasto):""}"><p class="erro" id="erro" role="alert" hidden>Digite um valor ou toque em uma opção.</p></div>
+  <div class="campo"><label for="cartao">Qual é o cartão?</label><select id="cartao">${Object.entries(CARTOES).map(([k,c])=>`<option value="${k}"${(R.cartao||"naosei")===k?" selected":""}>${c[0]}</option>`).join("")}</select></div>
+  <button class="ouro">Ver o meu Raio-X</button></form>`
+];
+
+function conta(r,hojeIdx){
+ const d=DEST[r.destino],c=CARTOES[r.cartao||"naosei"];
+ const trecho=d[r.classe]||0,nT=2*r.pessoas,total=trecho*nT;
+ const mensal=Math.floor(r.gasto/DOLAR*c[1]);
+ const livre=r.quando==="livre";
+ const cheios=livre?null:r.quando-hojeIdx-1;             // meses cheios entre hoje e o mês da viagem
+ const falta=Math.max(0,total-r.pontos);
+ const k=falta===0?0:mensal>0?Math.ceil(falta/mensal):Infinity; // meses para completar
+ const junta=livre?0:mensal*cheios;
+ const tera=r.pontos+junta;
+ let v;
+ if(!total)v="outro";else if(!falta)v="tem";else if(k===Infinity)v="parado";else if(livre)v="livre";
+ else if(cheios-k>=2)v="sim";else if(cheios>=k)v="limite";else v="nao";
+ return{d,c,trecho,nT,total,mensal,livre,cheios,falta,k,junta,tera,v,fim:hojeIdx+k};
+}
+window.raioX={conta};
+
+function saidas(x){ // caminhos quando não fecha
+ const o=[],q=R.pessoas,meu=x.livre?R.pontos+12*x.mensal:x.tera,quando=x.livre?"Em 12 meses":"Até a viagem",ecoT=x.d.eco*x.nT;
+ if(R.classe==="exe"&&meu>=ecoT)o.push(`Na <b>econômica</b>, a mesma viagem pede ${fmt(ecoT)} milhas e fecha.`);
+ const t=Math.floor(meu/x.trecho);
+ if(t>=q)o.push(`As milhas cobrem a <b>ida</b>${q>1?" de todos":""}, e a volta sai em dinheiro.`);
+ else if(t>0)o.push(`As milhas cobrem <b>${pl(t,"trecho","trechos")}</b> dos ${x.nT}, e o resto sai em dinheiro.`);
+ const perto=Object.values(DEST).filter(d=>d.eco&&d!==x.d&&d.eco<x.d.eco&&d.eco*x.nT<=meu).sort((a,b)=>b.eco-a.eco)[0];
+ if(perto)o.push(`${quando}, você teria ${fmt(meu)} milhas. Isso paga <b>${perto.n}</b> na econômica, ida e volta${q>1?` para ${q}`:""}.`);
+ if(!x.livre&&x.k<=60)o.push(`Mantendo o plano, só com o cartão, você completa no fim de <b>${nomeMes(x.fim)}</b>.`);
+ if(o.length<2)o.push("Campanhas de transferência com bônus encurtam o caminho. Elas têm data para acabar e só compensam com o voo em vista.");
+ return o;
+}
+
+function resultado(){
+ const x=conta(R,base),quando=x.livre?"sem mês definido":nomeMes(R.quando),cl=R.classe==="exe"?"executiva":"econômica";
+ const T={
+  tem:["Os seus pontos já chegam lá",`A conta fecha hoje. Agora o que decide é <b>achar a vaga</b>.`],
+  sim:["Dá tempo",`Nesse ritmo, você completa no fim de <b>${nomeMes(x.fim)}</b>, com folga antes da viagem.`],
+  limite:["Dá, mas no limite",`Você só completa no fim de <b>${nomeMes(x.fim)}</b>, em cima da viagem. A vaga pode acabar antes.`],
+  nao:["Só com o cartão, não dá tempo",`Até ${quando}, ainda vão faltar <b>${fmt(x.total-x.tera)} milhas</b>. Mas há outros caminhos.`],
+  livre:[x.k<=24?`Você completa em ${pl(x.k,"mês","meses")}`:"Só com o cartão, vai demorar",x.k<=600?`Nesse ritmo, fecha no fim de <b>${nomeMes(x.fim)}</b>.${x.k<=24?" Marque a viagem para depois disso.":""}`:`Com esse gasto, a conta levaria mais de 50 anos.`],
+  parado:["Falta juntar",`Sem gasto no cartão, o saldo não cresce sozinho. Faltam <b>${fmt(x.falta)} milhas</b>.`],
+  outro:["Esse destino pede uma conta própria",`Aqui a régua desta ferramenta não serve. A gente olha o seu caso e responde <b>com o número certo</b>.`]
+ }[x.v];
+ const mudar=()=>`<p><b>Escolha o que pode mudar:</b></p>${saidas(x).map(s=>`<p>• ${s}</p>`).join("")}`;
+ const P={
+  tem:`<p><b>Não transfira nada ainda.</b></p><p>Primeiro se acha a vaga no voo. Só depois os pontos saem do banco, porque transferência não tem volta.</p>`,
+  sim:`<p><b>Junte tudo em um cartão só.</b></p><p>E deixe os pontos no banco, de olho na validade. Eles só saem de lá quando houver vaga no voo.</p>`,
+  limite:`<p><b>Veja se a data pode andar.</b></p><p>Um ou dois meses a mais já dão folga para achar a vaga com calma.</p>`,
+  nao:x.total?mudar():"",
+  livre:x.total&&x.k>24?mudar():`<p><b>Junte tudo em um cartão só.</b></p><p>E deixe os pontos no banco, de olho na validade. Eles só saem de lá quando houver vaga no voo.</p>`,
+  parado:`<p><b>Comece pelo que você já paga.</b></p><p>Mercado, contas e assinaturas no crédito viram pontos, desde que a fatura seja paga inteira.</p>${R.pontos>0&&x.trecho?`<p>${saidas(x)[0]}</p>`:""}`,
+  outro:`<p><b>Não transfira nada ainda.</b></p><p>Cada programa cobra um valor diferente para esse destino, e transferência não tem volta.</p>`
+ }[x.v];
+ const pct=n=>Math.min(100,n/x.total*100),pTem=x.total?pct(R.pontos):0,pVai=x.total?Math.min(100-pTem,pct(x.junta)):0;
+ const vao=x.total?Math.max(0,x.total-x.tera):0;
+ const quadro=x.total?`<div class="painel"><div class="tot"><span>A viagem pede</span><strong>${fmt(x.total)}</strong></div>
+  <p class="resumo">milhas, ida e volta, ${pl(R.pessoas,"pessoa","pessoas")}</p>
+  <div class="barra" role="img" aria-label="Você tem ${Math.floor(pTem)}% do total"><i class="tem" style="width:${pTem.toFixed(2)}%"></i><i class="vai" style="width:${pVai.toFixed(2)}%"></i></div>
+  <div class="lin" style="--c:var(--gold);--b:var(--gold)"><span>Você já tem</span><b>${fmt(R.pontos)}</b></div>
+  ${x.falta&&!x.livre?`<div class="lin" style="--c:var(--globo);--b:var(--globo)"><span>O cartão junta até lá</span><b>${fmt(x.junta)}</b></div>`:""}
+  ${x.falta&&x.livre&&x.mensal?`<div class="lin" style="--c:var(--globo);--b:var(--globo)"><span>O cartão junta por mês</span><b>${fmt(x.mensal)}</b></div>`:""}
+  <div class="lin"><span>${x.v==="tem"?"Sobram":x.livre?"Falta hoje":vao?"Ainda falta":"Sobram"}</span><b>${fmt(x.v==="tem"?R.pontos-x.total:x.livre?x.falta:vao||x.tera-x.total)}</b></div>
+  <p class="dica">Taxas de embarque à parte, em dinheiro.</p></div>`
+  :`<div class="painel"><div class="lin" style="--c:var(--gold);--b:var(--gold)"><span>Você já tem</span><b>${fmt(R.pontos)}</b></div><div class="lin" style="--c:var(--globo);--b:var(--globo)"><span>O cartão junta por mês</span><b>${fmt(x.mensal)}</b></div></div>`;
+ const msg=["Oi, Jadiel! Fiz o Raio-X da Viagem.","",`Destino: ${x.d.n}${x.total?"":" (vou dizer qual)"}`,`Pessoas: ${R.pessoas}`,`Classe: ${cl}`,`Quando: ${quando}`,`Pontos que tenho: ${fmt(R.pontos)}`,`Gasto no cartão por mês: R$ ${fmt(R.gasto)}`,`Cartão: ${x.c[0]}`,...(x.total?[`A viagem pede: ${fmt(x.total)} milhas`,`Resultado: ${T[0]}`]:[]),"","Quero ajuda para fazer essa viagem acontecer."].join("\n");
+ return`<section class="res"><p class="resumo">${x.d.n}, ${pl(R.pessoas,"pessoa","pessoas")}, ${cl}, ${quando}</p><h2 tabindex="-1">${T[0]}</h2><p class="frase">${T[1]}</p>${quadro}
+ <div class="painel passo"><h3>O seu primeiro passo</h3>${P}</div>
+ <div class="painel vem"><h3>O que a gente faz por você</h3><ul><li>Escolher o programa que pede menos</li><li>Dizer a hora certa de transferir</li><li>Procurar o voo com vaga</li><li>Emitir e acompanhar até a volta</li></ul>
+ <a class="ouro" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Chamar no WhatsApp</a><p class="dica">As suas respostas já vão escritas na mensagem.</p></div>
+ <button class="neutro" id="mudar">Mudar uma resposta</button><button class="neutro" id="novo">Fazer outro Raio-X</button>
+ <div class="painel"><details><summary>De onde vêm os números</summary>${x.total?`<p>${x.d.n}, ${cl}: ${fmt(x.trecho)} milhas por pessoa, por trecho.</p>`:""}<p>Régua: tabela fixa da LATAM Pass para voos de companhias parceiras, saindo do Brasil, em vigor desde 23/11/2026. <a href="https://latampass.latam.com/br/pt/regras-de-resgate" target="_blank" rel="noopener">Ver na página oficial</a>, conferida em 24/12/2026.</p><p>Se a rota passar por outra região, a conta muda. Outros programas podem pedir menos ou mais.</p></details>
+ <details><summary>Como a conta é feita</summary><p>Milhas por trecho × 2 (ida e volta) × pessoas = o que a viagem pede.</p><p>Gasto do mês ÷ dólar de R$ 5,73 × ${x.c[1].toLocaleString("pt-BR")} ${x.c[1]===1?"ponto":"pontos"} por dólar = ${fmt(x.mensal)} pontos por mês.${(R.cartao||"naosei")==="naosei"?" Sem saber o cartão, usamos 1 ponto por dólar.":""}</p><p>Contamos só os meses cheios antes da viagem, 1 ponto como 1 milha e nenhuma campanha de bônus. Antes de contar com isso, confira se o seu banco transfere para a LATAM Pass.</p><p><a href="https://vemmilhas.com.br/cartao/" target="_blank" rel="noopener">Fazer a conta detalhada do cartão</a></p></details>
+ <details><summary>O que este resultado não garante</summary><p>É uma estimativa. Não garante vaga no voo, e os programas podem mudar as regras. Não é recomendação de cartão.</p></details></div></section>`;
+}
+
+function mostra(n,foco=true){
+ passo=n;const res=n===7;
+ $("linha").style.width=$("aviao").style.left=(n-1)/6*100+"%";
+ tela.innerHTML=res?`<div class="top"><button class="volta" id="volta">‹ Voltar</button><span>Resultado</span></div>${resultado()}`
+  :`<div class="top">${n>1?'<button class="volta" id="volta">‹ Voltar</button>':"<span></span>"}<span>Pergunta ${n} de 6</span></div><section class="q">${PERG[n-1]()}</section>`;
+ if(foco){scrollTo(0,0);tela.querySelector("h1,h2")?.focus({preventScroll:true})}
+}
+// cada tela entra no histórico: o "voltar" do celular volta uma pergunta em vez de sair da página
+const nome=n=>n===7?"resultado":"passo-"+n;
+const lido=()=>{const h=location.hash.slice(1);return h==="resultado"?7:/^passo-[1-6]$/.test(h)?+h.slice(6):1};
+const KS=["destino","pessoas","classe","quando","pontos","gasto"];
+const pode=n=>{const i=KS.findIndex(k=>R[k]==null);return i<0?n:Math.min(n,i+1)};
+function vai(n){n=pode(n);guarda();if(lido()!==n)location.hash=nome(n);mostra(n)}
+addEventListener("hashchange",()=>{const n=pode(lido());if(n!==passo)mostra(n)});
+function guarda(){self.claude?.hot?.snapshot?.(()=>({R,passo}))}
+
+tela.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="volta")return vai(passo-1);
+ if(b.id==="mudar")return vai(1);
+ if(b.id==="novo"){R={};return vai(1)}
+ const k=b.dataset.k;if(!k)return;
+ const v=b.dataset.v;R[k]=/^\d+$/.test(v)?+v:v;
+ if(k==="gasto"){ // aqui ainda falta o cartão: marca e espera o botão dourado
+  $("valor").value=fmt(R.gasto);$("erro").hidden=true;
+  for(const o of tela.querySelectorAll(".op"))o.setAttribute("aria-pressed",o===b);
+  return}
+ vai(passo+1);
+});
+tela.addEventListener("input",e=>{if(e.target.id==="valor"){for(const o of tela.querySelectorAll(".op"))o.setAttribute("aria-pressed",false);$("erro").hidden=true}});
+tela.addEventListener("submit",e=>{
+ e.preventDefault();const n=num($("valor").value);
+ if(n==null){$("erro").hidden=false;$("valor").focus();return}
+ if(passo===5)R.pontos=n;else{R.gasto=n;R.cartao=$("cartao").value}
+ vai(passo+1);
+});
+const inicio=d=>{if(d?.R){R=d.R;passo=d.passo||1}mostra(pode(d?.R?passo:lido()),false)};
+self.claude?.hot?.ready?self.claude.hot.ready(inicio):inicio(self.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
