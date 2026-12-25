@@ -75,7 +75,8 @@ dialog[open]{animation:sobe .35s cubic-bezier(.2,.8,.2,1)}
 .pla small{display:block;margin:0 0 6px 1px;font-size:12px;line-height:1;font-weight:600;letter-spacing:.09em;color:#c9d2f2}
 .pla>div{display:flex;gap:2px;perspective:260px}
 .pla i{position:relative;display:grid;place-items:center;width:17px;height:26px;border-radius:3px;background:linear-gradient(#232a46 49%,#05080f 49% 52%,#1a2038 52%);color:#ffd95e;font:700 17px/1 Montserrat,sans-serif;font-style:normal;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-@media(min-width:700px){.pla i{width:23px;height:35px;font-size:23px;border-radius:4px}.pla>div{gap:3px}.pla small{font-size:13px;margin-bottom:8px}.pla{padding:10px 12px 12px;border-radius:15px}}
+.pla.lg i{width:15px;height:25px;font-size:15px}
+@media(min-width:700px){.pla i{width:23px;height:35px;font-size:23px;border-radius:4px}.pla.lg i{width:20px;height:33px;font-size:20px}.pla>div{gap:3px}.pla small{font-size:13px;margin-bottom:8px}.pla{padding:10px 12px 12px;border-radius:15px}}
 .pal::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,20,48,.35),transparent 20%,transparent 45%,rgba(11,20,48,.9) 88%,var(--bg))}
 .tit{position:relative;z-index:2;margin-top:-52px;padding:0 18px}
 h1{font-size:clamp(44px,12.4vw,76px)}.tit p{margin-top:12px;color:var(--mute)}
@@ -198,22 +199,22 @@ const J={
  antes:()=>cap("p-embarque","Antes de usar os pontos")+`<div class="jc"><ul class="ps"><li>Transferência de pontos não tem volta. Primeiro veja o voo com lugar.</li><li>Todo preço em pontos tem taxas de embarque à parte.</li><li>Nem sempre a milha compensa. Às vezes é melhor pagar em dinheiro e guardar os pontos.</li></ul>`+fe,
  fontes:()=>cap("p-aviao","Fontes e limites")+`<div class="jc"><ul class="ps"><li>LATAM Pass: tabela oficial em vigor desde 23/11/2026, lida em 24/12/2026.</li><li>Iberia: valor publicado pelos sites Passageiro de Primeira e Melhores Destinos em 2026, conferido em 06/12/2026.</li><li>Livelo: paridade pelo site Pontos pra Voar. Campanhas pelos sites Melhores Destinos e Cartões e Viagens, em novembro de 2026.</li><li>AwardTool: testado em 24/12/2026.</li><li>Preços e vagas podem mudar sem aviso.</li></ul><div class="ft">${ln("LATAM Pass, regras de resgate","https://latampass.latam.com/br/pt/regras-de-resgate")}</div>`+fe};
 // GLOBO: uma rota por vez; o placar começa na cidade de saída e gira até a de chegada
-{const L0=-1,G0=-28,R=406.7,rd=Math.PI/180,C={SALVADOR:[-12.9,-38.4],"SÃO PAULO":[-23.5,-46.6],LISBOA:[38.7,-9.1],MIAMI:[25.8,-80.2],ROMA:[41.9,12.5],"NOVA YORK":[40.7,-73.9],PARIS:[48.9,2.4],MADRI:[40.4,-3.7]};
-const ROTAS=[["SALVADOR","LISBOA"],["SÃO PAULO","MIAMI"],["SÃO PAULO","ROMA"],["SÃO PAULO","NOVA YORK"],["SALVADOR","PARIS"],["SÃO PAULO","MADRI"]];
+{const L0=-1,G0=-28,R=406.7,rd=Math.PI/180,C={SALVADOR:[-12.9,-38.4],"SÃO PAULO":[-23.5,-46.6],"RIO DE JANEIRO":[-22.9,-43.2],RECIFE:[-8.1,-34.9],LISBOA:[38.7,-9.1],MIAMI:[25.8,-80.2],ROMA:[41.9,12.5],"NOVA YORK":[40.7,-73.9],PARIS:[48.9,2.4],MADRI:[40.4,-3.7]};
+const ROTAS=[["SALVADOR","LISBOA"],["RIO DE JANEIRO","PARIS"],["RECIFE","MADRI"],["SÃO PAULO","MIAMI"],["SALVADOR","PARIS"],["RIO DE JANEIRO","NOVA YORK"],["RECIFE","LISBOA"],["SÃO PAULO","ROMA"]];
 const v3=([a,b])=>{a*=rd;b=(b-G0)*rd;const l=L0*rd,x=Math.cos(a)*Math.sin(b),y=Math.sin(a),z=Math.cos(a)*Math.cos(b);return[x,y*Math.cos(l)-z*Math.sin(l),y*Math.sin(l)+z*Math.cos(l)]},xy=q=>[500+q[0]*R,500-q[1]*R];
 const arco=(a,b)=>{const p=v3(C[a]),q=v3(C[b]),w=Math.acos(p.reduce((s,n,i)=>s+n*q[i],0));let d="";for(let i=0;i<=60;i++){const t=i/60,h=1+.2*w*Math.sin(Math.PI*t),k=p.map((n,j)=>(Math.sin((1-t)*w)*n+Math.sin(t*w)*q[j])/Math.sin(w)*h);d+=(i?"L":"M")+xy(k).map(n=>n.toFixed(1))}return d};
-const pal=document.querySelector(".pal"),gl=$("gl"),rt=$("rt"),av=$("av"),pla=$("pla"),cs=pla.lastChild,N=9,AZ="ABCDEGHIKLMNOPRSTUVZ",calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
-cs.innerHTML="<i></i>".repeat(N);let vez=0,vivo=false,corre=0;
+const pal=document.querySelector(".pal"),gl=$("gl"),rt=$("rt"),av=$("av"),pla=$("pla"),cs=pla.lastChild,AZ="ABCDEGHIKLMNOPRSTUVZ",calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let N=9;const casas=(a,b)=>{N=Math.max(a.length,b.length);cs.innerHTML="<i></i>".repeat(N);pla.classList.toggle("lg",N>9)};casas("","");let vez=0,vivo=false,corre=0;
 const meio=s=>" ".repeat(Math.floor((N-s.length)/2)).concat(s).padEnd(N),poe=(e,c)=>{e.textContent=c},escreve=s=>[...meio(s)].forEach((c,i)=>poe(cs.children[i],c));
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
 function lugar(b){const[x,y]=xy(v3(C[b])),g=gl.getBoundingClientRect(),p=pal.getBoundingClientRect(),w=pla.offsetWidth,h=pla.offsetHeight,X=g.left-p.left+x/1000*g.width,Y=g.top-p.top+y/1000*g.height,e=Math.max(8,8-p.left),d=Math.min(p.width-8,document.documentElement.clientWidth-p.left-8);
  pla.style.left=Math.min(Math.max(X-w/2,e),d-w)+"px";pla.style.top=Math.max(Y-h-14,document.querySelector(".topo").getBoundingClientRect().bottom-p.top-6)+"px"}
-async function gira(s){const f=[...meio(s)];await Promise.all(f.map(async(c,i)=>{const e=cs.children[i];if(c===" "&&e.textContent.trim()==="")return;const n=7+i*2;for(let k=0;k<=n;k++){poe(e,k===n?c:AZ[Math.random()*AZ.length|0]);e.animate([{transform:"rotateX(-88deg)",filter:"brightness(.5)"},{transform:"none",filter:"none"}],{duration:70,easing:"ease-out"});await espera(74)}}))}
+async function gira(s){const f=[...meio(s)];await Promise.all(f.map(async(c,i)=>{const e=cs.children[i];if(c===" "&&e.textContent.trim()==="")return;const n=7+Math.round(i*18/N);for(let k=0;k<=n;k++){poe(e,k===n?c:AZ[Math.random()*AZ.length|0]);e.animate([{transform:"rotateX(-88deg)",filter:"brightness(.5)"},{transform:"none",filter:"none"}],{duration:70,easing:"ease-out"});await espera(74)}}))}
 async function voo(meu){const[a,b]=ROTAS[vez++%ROTAS.length],d=arco(a,b),[p,q]=[a,b].map(k=>xy(v3(C[k])));
  const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","r");g.innerHTML=`<path class="rg" d="${d}"/><path class="rl" d="${d}"/><circle class="pt" cx="${p[0]}" cy="${p[1]}" r="6"/><circle class="on" cx="${p[0]}" cy="${p[1]}" r="8"/>`;
  [...rt.children].forEach((o,i,l)=>{o.style.opacity=i===l.length-1?.3:0;if(i<l.length-1)setTimeout(()=>o.remove(),1700)});rt.append(g);
  const ls=g.querySelectorAll("path"),l=ls[1],T=l.getTotalLength();ls.forEach(o=>{o.style.strokeDasharray=T;o.style.strokeDashoffset=T});
- pla.firstChild.textContent="PARTIDA";escreve(a);lugar(b);pla.classList.add("ve");await espera(1100);if(meu!==corre)return;
+ pla.firstChild.textContent="PARTIDA";casas(a,b);escreve(a);lugar(b);pla.classList.add("ve");await espera(1100);if(meu!==corre)return;
  av.setAttribute("opacity",1);const t0=performance.now(),D=2400;
  await new Promise(r=>{const f=n=>{if(meu!==corre)return r();let t=Math.min(1,(n-t0)/D);t=t<.5?2*t*t:1-(2-2*t)**2/2;const s=T*t,m=l.getPointAtLength(s),k=l.getPointAtLength(Math.max(0,s-3)),j=l.getPointAtLength(Math.min(T,s+3));ls.forEach(o=>o.style.strokeDashoffset=T-s);av.setAttribute("transform",`translate(${m.x} ${m.y}) rotate(${Math.atan2(j.y-k.y,j.x-k.x)/rd})`);t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
  if(meu!==corre)return;av.setAttribute("opacity",0);g.insertAdjacentHTML("beforeend",`<circle class="pt" cx="${q[0]}" cy="${q[1]}" r="7"/><circle class="on" cx="${q[0]}" cy="${q[1]}" r="8"/>`);
