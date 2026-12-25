@@ -221,6 +221,87 @@ form.pronto .ouro{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom)
 .rodape .mr img{display:block;width:96px;height:30px;filter:drop-shadow(0 0 10px rgba(255,190,30,.45))}
 .rodape small{display:block;margin-top:14px;font-size:12px;line-height:19px;color:#b9c1dc;text-wrap:balance}
 .rodape small i{display:block;font-style:normal}
+/* visual de cinema: céu ao fundo, metal e fotos em cada bloco (25/12/2026) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#0b143066,#0b143099 55%,#0b1430d9),url(ceu.webp) 50% 100%/cover #0b1430}
+body{background:none}html{background:#0b1430}
+.ouro{background:linear-gradient(#fff0b8 0,#f6cf5a 14%,#e2ab2b 52%,#c98f1c 86%,#e9c050);box-shadow:inset 0 1px 0 #fffbe6,inset 0 -2px 3px #7a530a80,0 10px 24px #000a,0 0 26px #f2c23033;text-shadow:0 1px 0 #fff3c4a6}
+.ouro:active{filter:brightness(.93)}
+.neutro,.op,.campo select{background-color:#111d42cc;border-color:#c79a2a80;box-shadow:inset 0 1px 0 #ffffff1f}
+.painel{background:linear-gradient(160deg,#1c2c66e6,#0e1839f2 60%);border-color:#c79a2a73;box-shadow:inset 0 1px 0 #ffffff26,0 18px 34px #0009}
+h1,h2{outline:0!important}
+/* abertura do resultado */
+.cine{position:relative;margin:0 -16px;aspect-ratio:1/1.02;display:flex;flex-direction:column;justify-content:flex-end;padding:0 16px 4px;overflow:hidden}
+.cine i{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000)}.cine img{width:100%;height:100%;object-fit:cover;display:block}
+@media(prefers-reduced-motion:no-preference){.cine img{animation:zoom 9s ease-out both}}
+@keyframes zoom{from{transform:scale(1.12)}}
+.cine i::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b143073,#0b143000 24% 34%,#0b1430c7 74%)}
+.cine>:not(i){position:relative;z-index:1;text-shadow:0 2px 10px #000c}
+.cine .resumo{color:#f3e3b4;font-weight:600;margin:0 0 4px;text-wrap:balance}
+.res .cine h2{font-size:clamp(36px,10.6vw,50px);margin:0 0 6px}
+.res .cine+.frase{margin-top:2px}
+/* placa de metal com o total */
+.placa{position:relative;overflow:hidden;aspect-ratio:1.85;border-radius:5%/9%;margin-top:18px;padding:0 7%;display:flex;flex-direction:column;justify-content:center;background:url(cartao-azul.webp) center/100% 100%;box-shadow:0 2px 3px #000a,0 24px 40px #000c,0 0 60px #3e5cb440}
+.placa::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:42%;background:linear-gradient(90deg,#fff0,#ffffff4d,#fff0);transform:skewX(-24deg);animation:brilho 1.6s .5s ease-out both}
+.placa span{font-weight:600;color:#f3e3b4;text-shadow:0 1px 2px #000}
+.placa strong{font:700 clamp(58px,18vw,92px)/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:#f0c453;background:linear-gradient(178deg,#fffbe6 18%,#ffe291 38%,#c98f1c 56%,#f8d978 70%,#9c6a10 92%) text;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #5d3e06) drop-shadow(0 4px 4px #000b)}
+.placa strong.longo{font-size:clamp(48px,14.4vw,76px)}
+.painel.conta{margin-top:14px}
+.barra{height:22px;border-radius:11px;border-color:#6b5a2a;background:repeating-linear-gradient(90deg,#f2c2302e 0 1px,#0000 1px 5%) #070d22;box-shadow:inset 0 3px 6px #000d,0 1px 0 #ffffff1f;margin:2px 0 12px}
+.barra .tem{background:linear-gradient(#ffffff73,#fff0 45%),linear-gradient(90deg,#8f6410,#e3b02a 55%,#ffe795)}
+.barra .vai{background:linear-gradient(#ffffff73,#fff0 45%),linear-gradient(90deg,#28509c,#7fb2ff)}
+.lin{padding:10px 0;font-size:16px}.lin+.lin{border-top:1px solid #c79a2a40}
+.lin b{flex:none;font:700 25px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:#ffdf78}
+/* bloco com foto grande */
+.foto-p{position:relative;overflow:hidden;margin-top:18px;border-radius:22px;border:1px solid #c79a2a;background:#0b1430;box-shadow:0 22px 40px #000b}
+.foto-p>img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
+.foto-p>div{position:relative;margin-top:-92px;padding:46px 18px 18px;background:linear-gradient(#0b143000,#0b1430e6 60px,#0b1430 100px)}
+.foto-p h3,.tit{font:700 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;text-shadow:0 2px 10px #000}
+.foto-p p+p{margin-top:8px}.foto-p p b{color:#ffdf78}
+.tit{margin:30px 0 12px}
+.faz{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.faz li{position:relative;overflow:hidden;aspect-ratio:1/1.12;border-radius:18px;border:1px solid #c79a2aa6;box-shadow:0 14px 26px #0009;display:flex;align-items:flex-end;padding:12px;font-weight:600;font-size:16px;line-height:1.25;text-shadow:0 1px 5px #000}
+.faz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.faz li:nth-child(3) img{object-position:20% 0}.faz li:nth-child(4) img{object-position:24% 0}.tit,.neutro{position:relative;z-index:1}
+.faz li::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#0b143000 40%,#0b1430d9 72%,#0b1430f7);box-shadow:inset 0 1px 0 #ffffff40}
+.faz span{position:relative;z-index:1}
+.zap>img{aspect-ratio:1.114}
+.zap .balao{white-space:nowrap;position:absolute;margin:0;padding:8px 9px;left:30.6%;width:36.6%;top:25%;background:#1d5a45;border-radius:10px 10px 2px 10px;font-size:clamp(13px,3.5vw,18px);line-height:1.28;color:#fff;box-shadow:0 2px 8px #000a}
+.zap>div:last-child .ouro{margin-top:0}
+@media(min-width:592px){.cine{margin:0;aspect-ratio:1.5;border-radius:22px 22px 0 0;padding:0 22px 4px}.foto-p>div:last-child{padding-inline:26px}.faz li{font-size:19px;padding:16px;aspect-ratio:1.25}.foto-p>img{aspect-ratio:1.75}.zap>img{aspect-ratio:1.114}}
+/* poltronas de verdade */
+.cabine{background:#000;border-color:#c79a2a;gap:6px 2px;padding:14px 8px;box-shadow:0 18px 34px #000b,inset 0 0 0 1px #ffffff14}
+.pol{aspect-ratio:.715;border-radius:10px}
+.pol i{position:absolute;inset:0;background:url(pol-azul.webp) center/cover;filter:brightness(1.15);transition:opacity .35s}
+.pol i+i{background-image:url(pol-ouro.webp);opacity:0;filter:none}
+.pol.on i{opacity:0}.pol.on i+i{opacity:1}
+.pol b{top:27%;font-size:34px;color:#fff;text-shadow:0 2px 6px #000,0 0 12px #000}
+.pol.on b{color:#14204a;text-shadow:0 1px 0 #fff6d8}
+/* atendimento em cada etapa */
+.fala{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;padding:8px 16px;border-radius:24px;border:1.5px solid var(--gold);color:#ffe08a;font-weight:700;font-size:16px;text-align:center;text-decoration:none;background:linear-gradient(#22336fcc,#0f1a40cc);box-shadow:inset 0 1px 0 #ffffff30,0 8px 18px #0008}
+.fala:active{background:var(--gold);color:#0b1430}
+.ajuda{position:relative;overflow:hidden;display:grid;grid-template-columns:34% minmax(0,1fr);margin-top:26px;border-radius:20px;border:1px solid #c79a2a;background:linear-gradient(120deg,#1c2c66,#0b1430 75%);box-shadow:0 18px 34px #000a}
+.ajuda img{width:100%;height:100%;min-height:190px;object-fit:cover;object-position:50% 20%;-webkit-mask-image:linear-gradient(90deg,#000 62%,#0000);mask-image:linear-gradient(90deg,#000 62%,#0000)}
+.ajuda div{padding:16px 16px 16px 6px;align-self:center}
+.pt h3,h3{text-wrap:balance}
+.ajuda h3{font:700 24px/1.08 "Cormorant Garamond",Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.ajuda p{font-size:14px;line-height:1.45;color:#dfe2f0}
+.ajuda .fala{margin-top:12px;padding:8px 6px;white-space:nowrap}
+@media(max-width:350px){.ajuda .fala{font-size:14.5px}}
+.faz a{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.faz a::after{content:"";position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff0b8,#e2ab2b 60%,#c98f1c);box-shadow:0 3px 8px #0009}
+.faz a::before{content:"";position:absolute;z-index:1;right:23px;top:21px;width:8px;height:8px;border:solid #14204a;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+@media(min-width:592px){.ajuda h3{font-size:30px}.ajuda p{font-size:16px}}
+/* fotos do Jadiel */
+.gal{position:relative;margin:0 -16px}
+.trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;padding:2px 16px 14px;scrollbar-width:none}.trilho::-webkit-scrollbar{display:none}
+.trilho figure{position:relative;flex:none;width:min(74%,300px);aspect-ratio:4/5;margin:0;scroll-snap-align:start;border-radius:20px;overflow:hidden;border:1px solid #c79a2a;box-shadow:0 16px 28px #000a;background:#111d42}
+.trilho img{width:100%;height:100%;object-fit:cover;display:block}
+.trilho figcaption{position:absolute;inset:auto 0 0;padding:44px 16px 13px;background:linear-gradient(#0b143000,#0b1430f2);font:700 25px/1.05 "Cormorant Garamond",Georgia,serif;color:#fff8e6;text-shadow:0 1px 6px #000}
+.trilho small{display:block;font:500 14px/1.3 Montserrat,system-ui,sans-serif;margin-top:3px;color:#f1ede2}
+.tit+.sub2{color:var(--mute);font-size:15px;margin:-6px 0 12px;position:relative;z-index:1}
+.setas{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:-2px}.setas span{margin-right:auto;font-size:14px;color:var(--mute)}
+.setas button{width:46px;height:46px;border-radius:50%;border:1px solid #c79a2a;background:#111d42;padding:0}.setas button::before{content:"";display:block;width:10px;height:10px;margin:auto;border:solid var(--gold);border-width:0 0 3px 3px;transform:translateX(2px) rotate(45deg)}.setas button+button::before{transform:translateX(-2px) rotate(225deg)}
+@media(min-width:592px){.gal{margin:0}.trilho{padding-inline:0;scroll-padding-left:0}}
 </style>
 </head>
 <body>
@@ -228,7 +309,7 @@ form.pronto .ouro{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom)
 <div class="brand"><img src="logo-vem.webp" alt="VEM, Viagens e Experiências com Milhas" width="440" height="248"><b>Raio-X da Viagem</b></div>
 <div class="rota" aria-hidden="true"><i id="linha"></i><svg id="aviao" viewBox="0 0 24 24"><path d="M22 12c0-.9-.8-1.6-1.8-1.6h-5.4L9.6 2H7.7l2.6 8.4H5.4L3.6 8H2.1l1.1 4-1.1 4h1.5l1.8-2.4h4.9L7.7 22h1.9l5.2-8.4h5.4c1 0 1.8-.7 1.8-1.6z"/></svg></div>
 <div id="tela"></div>
-<footer class="rodape"><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248"><span>Viagens &amp; Experiências com Milhas</span><span class="mr">Método <img src="rota-ouro.webp" alt="ROTA" width="620" height="193"></span><span>Agência cadastrada no Cadastur</span><span>@jadielvarges</span><small><i>Imagens ilustrativas</i></small></footer>
+<footer class="rodape"><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248"><span>Viagens &amp; Experiências com Milhas</span><span class="mr">Método <img src="rota-ouro.webp" alt="ROTA" width="620" height="193"></span><span>Agência cadastrada no Cadastur</span><span>@jadielvarges</span><small><i>Fotos do Jadiel: reais</i><i>Outras imagens: ilustrativas</i></small></footer>
 </main>
 
 <script>
@@ -331,7 +412,22 @@ const folha=()=>`<div class="ano"><button type="button" id="menos" aria-label="A
 const op=(k,v,t,s="",c="")=>`<button class="op ${c}" data-k="${k}" data-v="${v}" aria-pressed="${String(R[k])===String(v)}">${t}${s?`<small>${s}</small>`:""}</button>`;
 const ft=(k,v,f,n,s)=>`<button type="button" class="ft" data-k="${k}" data-v="${v}" aria-pressed="${R[k]===v}"><img src="${f}.webp" alt="" width="480" height="360"><span>${n}</span><small>${s}</small></button>`;
 const fotoLarga=()=>R.destino==="outro"?"voo.webp":`f-${R.destino}.webp`;
-const pol=n=>`<button type="button" class="pol${R.pessoas>=n?" on":""}" data-k="pessoas" data-v="${n}" aria-pressed="${R.pessoas===n}" aria-label="${pl(n,"pessoa","pessoas")}"><svg viewBox="0 0 100 112" aria-hidden="true"><defs><linearGradient id="g${n}" x1="0" y1="0" x2="1" y2="1"><stop style="stop-color:var(--a)"/><stop offset="1" style="stop-color:var(--b)"/></linearGradient></defs><rect x="4" y="50" width="17" height="48" rx="8" style="fill:var(--c)"/><rect x="79" y="50" width="17" height="48" rx="8" style="fill:var(--c)"/><rect x="17" y="18" width="66" height="66" rx="15" fill="url(#g${n})"/><rect x="27" y="4" width="46" height="23" rx="10" fill="url(#g${n})" stroke="#0b143066"/><path d="M27 34v38M73 34v38" stroke="#0b143040" stroke-width="2"/><rect x="14" y="76" width="72" height="26" rx="11" fill="url(#g${n})" stroke="#0b143066"/></svg><b>${n}</b></button>`;
+const pol=n=>`<button type="button" class="pol${R.pessoas>=n?" on":""}" data-k="pessoas" data-v="${n}" aria-pressed="${R.pessoas===n}" aria-label="${pl(n,"pessoa","pessoas")}"><i></i><i></i><b>${n}</b></button>`;
+// ===== ATENDIMENTO EM CADA ETAPA: título, texto e a dúvida que já vai escrita no WhatsApp =====
+const AJUDA=[
+ ["Ainda sem destino?","Conte o que você gosta e a gente sugere lugares que cabem nos seus pontos.","ainda não sei para onde ir","roma1",55],
+ ["Grupo grande ou crianças?","Achar vaga para todos no mesmo voo tem jeito certo. A gente procura para você.","quero ajuda para achar vaga para o grupo","milao3",25],
+ ["Em dúvida na classe?","A gente compara a econômica e a executiva para a sua viagem.","estou em dúvida entre econômica e executiva","porto1",42],
+ ["Sem data certa?","Mudar a data pode mudar tudo. A gente procura os dias com vaga.","quero ajuda para escolher a data","veneza2",45],
+ ["Pontos em vários lugares?","Smiles, Azul, Livelo, Esfera: a gente diz qual usar e qual guardar.","tenho pontos em mais de um programa","casablanca3",48],
+ ["O seu cartão rende pouco?","A gente mostra como juntar mais com o que você já gasta.","quero juntar mais pontos no cartão","marrakech6",45]
+];
+const zap=duvida=>{const l=["Oi, Jadiel! Estou no Raio-X da Viagem.","",`Minha dúvida: ${duvida}.`];
+ if(R.destino)l.push("",`Destino: ${DEST[R.destino].n}`);if(R.pessoas)l.push(`Pessoas: ${R.pessoas}`);if(R.classe)l.push(`Classe: ${R.classe==="exe"?"executiva":"econômica"}`);
+ if(R.quando)l.push(`Quando: ${R.quando==="livre"?"sem mês definido":nomeMes(R.quando)}`);if(R.pontos!=null)l.push(`Pontos que tenho: ${fmt(R.pontos)}`);if(R.gasto!=null)l.push(`Gasto no cartão por mês: R$ ${fmt(R.gasto)}`);
+ return`https://wa.me/${WA}?text=${encodeURIComponent(l.join("\n"))}`};
+const ligaZap=duvida=>`href="${zap(duvida)}" data-duvida="${duvida}" target="_blank" rel="noopener"`;
+const ajuda=n=>{const[t,x,d,f,p]=AJUDA[n-1];return`<aside class="ajuda"><img src="j-${f}.webp" style="object-position:${p}% 30%" alt="Jadiel Varges" width="560" height="700"><div><h3>${t}</h3><p>${x}</p><a class="fala" ${ligaZap(d)}>Falar no WhatsApp</a></div></aside>`};
 const PERG=[
  ()=>`<h1 tabindex="-1">Para onde você quer ir?</h1><p class="sub">Toque no mapa ou na foto.</p>${mapaHTML()}<div class="fotos">${Object.entries(DEST).map(([k,d])=>ft("destino",k,"d-"+k,d.n,d.ex)).join("")}</div>`,
  ()=>`<h2 tabindex="-1">Quantas pessoas vão?</h2><p class="sub">Conte você e todos que vão ocupar um assento.</p><div class="cabine">${[1,2,3,4,5,6,7,8].map(pol).join("")}</div><p class="ass" id="ass">Toque na quantidade: as poltronas acendem.</p>`,
@@ -379,6 +475,19 @@ function saidas(x){ // caminhos quando não fecha
  return o;
 }
 
+// fotos reais do Jadiel (álbuns Europa 2026, Google Fotos): lugar, detalhe, arquivo
+const MINHAS={
+ europa:[["Roma","Coliseu","roma1"],["Roma","Fontana di Trevi","roma2"],["Roma","Castelo de Santo Ângelo","roma3"],["Vaticano","Praça de São Pedro","vaticano1"],["Florença","Batistério","florenca1"],["Veneza","Torre do Relógio","veneza1"],["Veneza","Praça de São Marcos","veneza2"],["Milão","Duomo","milao1"],["Milão","Galeria Vittorio Emanuele","milao2"],["Milão","Navigli","milao3"],["Porto","Portugal","porto1"],["Porto","Vista do rio Douro","porto2"]],
+ africa:[["Marrakech","Passeio de camelo","marrakech4"],["Marrakech","Pátio de um palácio","marrakech5"],["Marrakech","Tarde no deserto","marrakech6"],["Marrakech","Passeio no deserto","marrakech3"],["Casablanca","Marrocos","casablanca1"],["Casablanca","Mesquita Hassan II","casablanca2"],["Casablanca","À beira do Atlântico","casablanca3"]]
+};
+function galeria(){
+ const la=MINHAS[R.destino],f=la||[MINHAS.europa[0],MINHAS.africa[0],MINHAS.europa[7],MINHAS.europa[10]];
+ return`<h3 class="tit">${la?"Eu já estive lá":"Quem cuida da sua viagem"}</h3><p class="sub2">${la?`Fotos minhas${R.destino==="africa"?" no Marrocos":""}, de 2026.`:"Jadiel Varges, em viagens de 2026."}</p>
+ <div class="gal"><div class="trilho" id="trilho" tabindex="0" role="region" aria-label="Fotos do Jadiel">${f.map(([l,d,a])=>`<figure><img src="j-${a}.webp" alt="Jadiel: ${l}, ${d}" width="560" height="700" loading="lazy"><figcaption>${l}<small>${d}</small></figcaption></figure>`).join("")}</div></div>
+ <div class="setas"><span>${f.length} fotos. Arraste para o lado.</span><button type="button" data-gal="-1" aria-label="Foto anterior"></button><button type="button" data-gal="1" aria-label="Próxima foto"></button></div>`;
+}
+// foto do 1º passo conforme o resultado
+const FOTO_PASSO={tem:"p-cofre",outro:"p-cofre",sim:"p-pagar",parado:"p-pagar",livre:"p-pagar",limite:"p-saguao",nao:"p-saguao"};
 function resultado(){
  const x=conta(R,base),quando=x.livre?"sem mês definido":nomeMes(R.quando),cl=R.classe==="exe"?"executiva":"econômica";
  const T={
@@ -402,8 +511,8 @@ function resultado(){
  }[x.v];
  const pct=n=>Math.min(100,n/x.total*100),pTem=x.total?pct(R.pontos):0,pVai=x.total?Math.min(100-pTem,pct(x.junta)):0;
  const vao=x.total?Math.max(0,x.total-x.tera):0;
- const quadro=x.total?`<div class="painel"><div class="tot"><span>A viagem pede</span><strong>${fmt(x.total)}</strong></div>
-  <p class="resumo">milhas, ida e volta, ${pl(R.pessoas,"pessoa","pessoas")}</p>
+ const quadro=x.total?`<div class="placa"><span>A viagem pede</span><strong${x.total>=1e6?' class="longo"':""}>${fmt(x.total)}</strong><span>milhas, ida e volta, ${pl(R.pessoas,"pessoa","pessoas")}</span></div>
+  <div class="painel conta">
   <div class="barra" role="img" aria-label="Você tem ${Math.floor(pTem)}% do total"><i class="tem" style="width:${pTem.toFixed(2)}%"></i><i class="vai" style="width:${pVai.toFixed(2)}%"></i></div>
   <div class="lin" style="--c:var(--gold);--b:var(--gold)"><span>Você já tem</span><b>${fmt(R.pontos)}</b></div>
   ${x.falta&&!x.livre?`<div class="lin" style="--c:var(--globo);--b:var(--globo)"><span>O cartão junta até lá</span><b>${fmt(x.junta)}</b></div>`:""}
@@ -412,10 +521,11 @@ function resultado(){
   <p class="dica">Taxas de embarque à parte, em dinheiro.</p></div>`
   :`<div class="painel"><div class="lin" style="--c:var(--gold);--b:var(--gold)"><span>Você já tem</span><b>${fmt(R.pontos)}</b></div><div class="lin" style="--c:var(--globo);--b:var(--globo)"><span>O cartão junta por mês</span><b>${fmt(x.mensal)}</b></div></div>`;
  const msg=["Oi, Jadiel! Fiz o Raio-X da Viagem.","",`Destino: ${x.d.n}${x.total?"":" (vou dizer qual)"}`,`Pessoas: ${R.pessoas}`,`Classe: ${cl}`,`Quando: ${quando}`,`Pontos que tenho: ${fmt(R.pontos)}`,`Gasto no cartão por mês: R$ ${fmt(R.gasto)}`,`Cartão: ${x.c[0]}`,...(x.total?[`A viagem pede: ${fmt(x.total)} milhas`,`Resultado: ${T[0]}`]:[]),"","Quero ajuda para fazer essa viagem acontecer."].join("\n");
- return`<section class="res"><img class="topo" src="${fotoLarga()}" alt="" width="1120" height="467"><p class="resumo">${x.d.n}, ${pl(R.pessoas,"pessoa","pessoas")}, ${cl}, ${quando}</p><h2 tabindex="-1">${T[0]}</h2><p class="frase">${T[1]}</p>${quadro}
- <div class="painel passo"><h3>O seu primeiro passo</h3>${P}</div>
- <div class="painel vem"><h3>O que a gente faz por você</h3><ul><li>Escolher o programa que pede menos</li><li>Dizer a hora certa de transferir</li><li>Procurar o voo com vaga</li><li>Emitir e acompanhar até a volta</li></ul>
- <a class="ouro" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Chamar no WhatsApp</a><p class="dica">As suas respostas já vão escritas na mensagem.</p></div>
+ return`<section class="res"><div class="cine"><i><img src="${fotoLarga()}" alt=""></i><p class="resumo">${x.d.n}, ${pl(R.pessoas,"pessoa","pessoas")}, ${cl}, ${quando}</p><h2 tabindex="-1">${T[0]}</h2></div><p class="frase">${T[1]}</p>${quadro}
+ <div class="foto-p"><img src="${FOTO_PASSO[x.v]}.webp" alt=""><div><h3>O seu primeiro passo</h3>${P}<a class="fala" ${ligaZap("quero ajuda com o meu primeiro passo")}>Quero ajuda com este passo</a></div></div>
+ <h3 class="tit">O que a gente faz por você</h3><p class="sub2">Toque no que você precisa.</p><ul class="faz">${[["programa","Escolher o programa que pede menos"],["hora","Dizer a hora certa de transferir"],["vaga","Procurar o voo com vaga"],["volta","Emitir e acompanhar até a volta"]].map(([f,t])=>`<li><img src="s-${f}.webp" alt=""><span>${t}</span><a ${ligaZap("quero ajuda para "+t.replace(/^Dizer/,"saber").replace(/^./,x=>x.toLowerCase()))} aria-label="${t}: falar no WhatsApp"></a></li>`).join("")}</ul>
+ ${galeria()}
+ <div class="foto-p zap"><img src="zap.webp" alt=""><p class="balao" aria-hidden="true">Oi, Jadiel!<br>Fiz o Raio-X<br>da Viagem.</p><div><a class="ouro" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Chamar no WhatsApp</a><p class="dica">As suas respostas já vão escritas na mensagem.</p></div></div>
  <button class="neutro" id="mudar">Mudar uma resposta</button><button class="neutro" id="novo">Fazer outro Raio-X</button>
  <div class="painel"><details><summary>De onde vêm os números</summary>${x.total?`<p>${x.d.n}, ${cl}: ${fmt(x.trecho)} milhas por pessoa, por trecho.</p>`:""}<p>Régua: tabela fixa da LATAM Pass para voos de companhias parceiras, saindo do Brasil, em vigor desde 23/11/2026. <a href="https://latampass.latam.com/br/pt/regras-de-resgate" target="_blank" rel="noopener">Ver na página oficial</a>, conferida em 24/12/2026.</p><p>Se a rota passar por outra região, a conta muda. Outros programas podem pedir menos ou mais.</p></details>
  <details><summary>Como a conta é feita</summary><p>Milhas por trecho × 2 (ida e volta) × pessoas = o que a viagem pede.</p><p>Gasto do mês ÷ dólar de R$ 5,73 × ${x.c[1].toLocaleString("pt-BR")} ${x.c[1]===1?"ponto":"pontos"} por dólar = ${fmt(x.mensal)} pontos por mês.${(R.cartao||"naosei")==="naosei"?" Sem saber o cartão, usamos 1 ponto por dólar.":""}</p><p>Contamos só os meses cheios antes da viagem, 1 ponto como 1 milha e nenhuma campanha de bônus. Antes de contar com isso, confira se o seu banco transfere para a LATAM Pass.</p><p><a href="https://vemmilhas.com.br/cartao/" target="_blank" rel="noopener">Fazer a conta detalhada do cartão</a></p></details>
@@ -427,7 +537,7 @@ function mostra(n,foco=true){
  rascunho();passo=n;voando=0;const res=n===7;
  $("linha").style.width=$("aviao").style.left=(n-1)/6*100+"%";
  tela.innerHTML=res?`<div class="top"><button class="volta" id="volta">Voltar</button><span>Resultado</span></div>${resultado()}`
-  :`<div class="top">${n>1?'<button class="volta" id="volta">Voltar</button>':"<span></span>"}<span>Pergunta ${n} de 6</span></div><section class="q">${PERG[n-1]()}</section>`;
+  :`<div class="top">${n>1?'<button class="volta" id="volta">Voltar</button>':"<span></span>"}<span>Pergunta ${n} de 6</span></div><section class="q">${PERG[n-1]()}</section>${ajuda(n)}`;
  if(n===5||n===6){V=R[KS[n-1]]||0;pinta(KS[n-1])}
  salva();
  if(foco){scrollTo(0,0);tela.querySelector("h1,h2")?.focus({preventScroll:true})}
@@ -457,10 +567,12 @@ function escolhe(k){if(voando)return;R.destino=k;
  voa(k,()=>vai(2))}
 tela.addEventListener("mouseover",e=>{const k=(e.target.closest("[data-r]")?.dataset.r)||(passo===1&&e.target.closest(".ft")?.dataset.v);for(const p of tela.querySelectorAll(".r"))p.classList.toggle("sobre",p.dataset.r===k)});
 tela.addEventListener("click",e=>{
+ const z=e.target.closest("[data-duvida]");if(z){rascunho();z.href=zap(z.dataset.duvida);return}
  const reg=e.target.closest("[data-r]");
  if(reg)return escolhe(reg.dataset.r);
  const b=e.target.closest("button");if(!b||voando)return;
  if(b.id==="menos"||b.id==="mais"){anoV+=b.id==="mais"?1:-1;const f=$("folha");f.innerHTML=folha();f.classList.remove("chega");void f.offsetWidth;f.classList.add("chega");(f.querySelector("#"+b.id+":not(:disabled)")||f.querySelector(".ano button:not(:disabled)"))?.focus({preventScroll:true});return}
+ if(b.dataset.gal){const t=$("trilho");return t.scrollBy({left:b.dataset.gal*(t.firstElementChild.offsetWidth+12),behavior:"smooth"})}
  if(b.id==="volta")return vai(passo-1);
  if(b.id==="mudar")return vai(1);
  if(b.id==="novo"){R={};return vai(1)}
