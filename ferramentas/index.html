@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit VEM de viagem</title>
-<meta name="claude:search" content="Página com as ferramentas grátis da VEM para usar pontos e milhas: raio-x da viagem, cartão, milhas ou dinheiro, mapa dos pontos, checklist e conferência de uma oferta de viagem. A pessoa escolhe uma e abre. Fundo azul-marinho com detalhes dourados.">
+<meta name="claude:search" content="Página com as ferramentas grátis da VEM para usar pontos e milhas: raio-x da viagem, cartão, milhas ou dinheiro, mapa dos pontos, semáforo da transferência, checklist e conferência de uma oferta de viagem. A pessoa escolhe uma e abre. Fundo azul-marinho com detalhes dourados.">
 <meta name="description" content="Ferramentas grátis da VEM para usar os seus pontos do jeito certo.">
 <meta name="theme-color" content="#0b1430">
 <meta name="robots" content="noindex">
@@ -54,13 +54,15 @@ const I={
  calc:'<rect x="5" y="2.500" width="14" height="19" rx="2.500"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01"/>',
  map:'<path d="M9 4L3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500z"/><path d="M9 4v13.500M15 6.500V20"/>',
  check:'<rect x="4" y="3" width="16" height="18" rx="2.500"/><path d="M8 9l1.500 1.500L12 8M8 15.500l1.500 1.500 2.500-2.500M15 9.500h1.500M15 16h1.500"/>',
+ signal:'<rect x="7" y="2.500" width="10" height="19" rx="5"/><circle cx="12" cy="7.500" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="12" cy="16.500" r="1.500"/>',
  shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'};
 const F=[
  ["plane","Raio-X da Viagem","Quantas milhas faltam","https://vemmilhas.com.br/raio-x/"],
  ["card","Pontos do cartão","Seus pontos em um ano","https://vemmilhas.com.br/cartao/"],
  ["calc","Milhas ou dinheiro?","A conta do seu voo","https://vemmilhas.com.br/calculadora/"],
  ["map","Mapa dos pontos","Para onde cada um vai","https://claude.ai/artifact/58vfoxrSVXpRj9sUf6jfDg"],
- ["check","Antes de transferir","7 perguntas essenciais","https://drive.google.com/file/d/1sIZ8c0SFvFjF8_If6bgJ_MkQmeqypj5o/view"],
+ ["signal","Transfiro agora ou espero?","5 perguntas e um sinal","https://vemmilhas.com.br/transferir/"],
+ ["check","Checklist para guardar","7 perguntas antes de transferir","https://drive.google.com/file/d/1sIZ8c0SFvFjF8_If6bgJ_MkQmeqypj5o/view"],
  ["shield","Confira antes de pagar","8 perguntas sobre a oferta","https://vemmilhas.com.br/confira/"]];
 document.getElementById("lista").innerHTML=F.map(f=>`<a class="it" href="${f[3]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${I[f[0]]}</svg><div><strong>${f[1]}</strong><span>${f[2]}</span></div><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`).join("");
 document.getElementById("wa").href="https://wa.me/5571982758060?text="+encodeURIComponent("Oi, Jadiel! Vim pelo Kit VEM.\nQuero que a VEM faça a conta da minha viagem.");
