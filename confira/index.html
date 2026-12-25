@@ -291,7 +291,7 @@ try{R=JSON.parse(sessionStorage.getItem("confira")||"{}")||{}}catch{}
 $("rota").insertAdjacentHTML("afterbegin",Array.from({length:N+1},(_,i)=>`<u style="left:${i/N*100}%"></u>`).join(""));
 
 const QF={cadastur:"p-lista",cnpj:"p-lupa",paga:"p-pagar",preco:"p-balanca",pressa:"p-ampulheta",contrato:"p-papel",local:"p-mala",perfil:"p-celular"};
-const cota=x=>`Oi, Jadiel! Vim pelo Confira antes de pagar.\n${x}\n\nDestino:\nDatas:\nQuantas pessoas:\nQuanto imagino gastar:`;
+const cota=x=>`Oi, Jadiel!\nVim pelo Confira antes de pagar.\n${x}\n\nDestino:\nDatas:\nQuantas pessoas:\nQuanto imagino gastar:`;
 const zap=p=>`<a class="liga" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(cota("Quero cotar a minha viagem com a VEM."))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.13-1.460-.72-1.690-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.3-.02-.43-.06-.12-.56-1.340-.76-1.840-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050s.88 2.380 1 2.550c.13.16 1.740 2.650 4.210 3.720.59.25 1.050.4 1.410.52.59.19 1.130.16 1.550.1.48-.07 1.460-.6 1.670-1.180.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28z"/></svg>${p.k==="preco"?"Quero comparar com a VEM":"Quero cotar com a VEM"}</a>`;
 const pergunta=n=>{const p=P[n-1],h=n===1?"h1":"h2";return`<div class="cena c-${p.k}"><img src="${QF[p.k]}.webp" alt=""><div class="selo">${ic(p.k,30)}</div></div><${h} tabindex="-1">${p.t}</${h}><p class="sub">${fr(p.s)}</p>
  <div class="ops">${p.ops.map(([v,t])=>`<button class="op" data-k="${p.k}" data-v="${v}" aria-pressed="${R[p.k]===v}"><span>${ic(v,22)}</span>${t}</button>`).join("")}</div>
@@ -331,7 +331,7 @@ function resultado(){
  const T=a?[pl(a,"sinal de alerta","sinais de alerta"),`Não pague enquanto ${a===1?"esse ponto não for resolvido":"esses pontos não forem resolvidos"}. Isso <b>não prova nada contra a empresa</b>. Mostra o que falta explicar antes de o dinheiro sair.`]
   :d?[pl(d,"conferência pela frente","conferências pela frente"),`Nenhum sinal de alerta no que você já respondeu. Termine de conferir <b>antes de pagar</b>.`]
   :["Nenhum sinal de alerta nas suas respostas","Bom começo, mas <b>não é garantia</b>. Guarde o contrato, a conversa e os comprovantes."];
- const wa="Oi, Jadiel! Fiz o Confira antes de pagar e quero uma cotação para comparar.\n\nDestino:\nDatas:\nQuantas pessoas:";
+ const wa="Oi, Jadiel!\nVim pelo Confira antes de pagar.\nQuero que a VEM faça uma cotação para comparar.\n\nDestino:\nDatas:\nQuantas pessoas:";
  const ab=[["fazer",tem?"O que fazer":"Conferidos"],...(tem?[["msg","Mensagem"]]:[]),["vem","Teste a VEM"]];
  return`<section class="res"><div class="rf"><img src="${a?"p-cofre":d?"p-lupa":"p-lista"}.webp" alt=""></div><div class="anel"><svg class="g" viewBox="0 0 200 200" role="img" aria-label="${pl(x.ok.length,"ponto certo","pontos certos")}, ${pl(a,"sinal de alerta","sinais de alerta")}, ${d} por conferir">${P.map((p,i)=>`<circle class="${R[p.k]}" cx="100" cy="100" r="80" transform="rotate(${i*45+5.7} 100 100)" style="animation-delay:${i*.07}s"/>`).join("")}</svg><div><strong>${x.ok.length}</strong>de ${N} sem alerta</div></div>
  <h2 tabindex="-1">${T[0]}</h2><p class="frase">${fr(T[1])}</p>

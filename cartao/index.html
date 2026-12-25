@@ -221,16 +221,16 @@ function calc(){
  $("h1").textContent=outro?"Seu cartão":c.nome.replace(" Mastercard Black","").replace("Personnalité ","");$("h2").textContent=outro?fmt1(nac)+" pontos por dólar":ppd(c);
  const L=[["Milhas por ano",bonus?`com bônus de ${fmt1(bonus*100)}%`:"",fmt(milAno),"g"],["Pontos por ano","",fmt(ano)],["Pontos por mês","",fmt(mes)],["Trechos para a Europa por ano","econômica, tabela fixa",fmt1(milAno/96840)]];
  $("painel").innerHTML=L.map(([t,s,v,g],i)=>`<div class="lin ${g||""}"><b>${t}${s?`<small>${s}</small>`:""}</b>${placa(i,v)}</div>`).join("");
- const resumo=`Oi, Jadiel! Vim pela calculadora do cartão.\nGasto por mês: R$ ${fmt(gasto)}\nCartão: ${outro?"outro, "+fmt1(nac)+" pontos por dólar":c.nome}\nPontos por ano (estimativa): ${fmt(ano)}`;
+ const resumo=q=>`Oi, Jadiel!\nVim pela calculadora do cartão.\n${q}\n\nGasto por mês: R$ ${fmt(gasto)}\nCartão: ${outro?"outro, "+fmt1(nac)+" pontos por dólar":c.nome}\nPontos por ano (estimativa): ${fmt(ano)}`;
  if(!$("ds").children.length)$("ds").innerHTML=EXS.map(([t,,f])=>`<a class="d" target="_blank" rel="noopener"><img class="pb" src="${f}.webp" alt=""><img class="cor" src="${f}.webp" alt=""><em></em><div><h3>${t}</h3><p></p><u>Quero ir</u></div></a>`).join("");
  EXS.forEach(([t,m],i)=>{const e=$("ds").children[i],para=i<2?"a "+t:"a Europa",p=Math.min(100,milAno/m*100),meses=milMes>0?m/milMes:Infinity,x=milAno/m;
-  e.href=zap(resumo+`\n\nQuero ir para ${para}.`+CAMPOS.replace("Destino:","Cidade:"));
+  e.href=zap(resumo(`Quero ir para ${para}.`)+CAMPOS.replace("Destino:","Cidade:"));
   e.style.setProperty("--p",p.toFixed(1)+"%");e.classList.toggle("cheio",p>=100);
   e.querySelector("em").textContent=x>=2?`${fmt1(Math.floor(x))} trechos`:x>=1?"Já paga 1 trecho":`${Math.floor(p)}% do trecho`;
   e.querySelector("p").innerHTML=`<b>${fmt(m)} milhas</b><br>${!isFinite(meses)?"Informe o gasto para ver o tempo":meses<=12?`Você junta em cerca de ${fmt1(meses)} ${meses<1.05?"mês":"meses"}`:`Leva cerca de ${fmt1(meses/12)} ${fmt1(meses/12)==="1"?"ano":"anos"}`}`});
- $("wa").href=`https://wa.me/${WA}?text=${encodeURIComponent(`Oi, Jadiel! Vim pela calculadora do cartão.\nGasto por mês: R$ ${fmt(gasto)}\nCartão: ${outro?"outro, "+fmt1(nac)+" pontos por dólar":c.nome}\nPontos por ano (estimativa): ${fmt(ano)}\nQuero saber que viagem isso paga.`)}`;
- $("flu").href=$("wa").href;$("wa1").href=zap(resumo+"\nQuero juntar mais rápido. Como a VEM pode me ajudar?");
- ["Quero chegar em menos tempo, com os bônus que servem para o meu cartão.","Quero saber para qual programa mandar os meus pontos.","Quero que a VEM procure um voo com vaga."].forEach((t,i)=>document.querySelector(`[data-z="${i}"]`).href=zap(resumo+"\n\n"+t+CAMPOS));
+ $("wa").href=zap(resumo("Quero que a VEM veja que viagem os meus pontos pagam."));
+ $("flu").href=$("wa").href;$("wa1").href=zap(resumo("Quero que a VEM me ajude a juntar mais rápido."));
+ ["Quero chegar em menos tempo, com os bônus que servem para o meu cartão.","Quero saber para qual programa mandar os meus pontos.","Quero que a VEM procure um voo com vaga."].forEach((t,i)=>document.querySelector(`[data-z="${i}"]`).href=zap(resumo(t)+CAMPOS));
  window.vem={mes,ano,milAno};
 }
 const cap=(f,t)=>`<div class="cap"><img src="${f}.webp" alt=""><h2 id="jt">${t}</h2></div>`;

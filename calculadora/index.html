@@ -152,27 +152,26 @@ function passo(){vel+=(alvo-pos)*.022;vel*=.93;pos+=vel;if(Math.abs(alvo-pos)<.0
 function pende(g){alvo=g;if(calmo){pos=g;return pinta()}if(!anda){anda=true;requestAnimationFrame(passo)}}
 function calc(){
  const d=num($('din').value),m=num($('mil').value),tv=num($('tax').value),t=tv||0,c=num($('cus').value);
- let h='',msg='Olá!\nUsei a Calculadora VEM e quero ajuda com a conta da minha viagem.',win='';
+ let h='',dados='',win='';
  $("vd").textContent=d>0?curto(d):"R$ 0";$("vm").textContent="R$ 0";
  if(!(d>0)||!(m>0)||isNaN(tv)){pende(0);h='<h2>Coloque os números do voo</h2><p>O lado mais caro desce.</p>'}
  else{
   const v=(d-t)/m*1000;
-  msg='Olá!\nUsei a Calculadora VEM.\n\nPassagem em dinheiro: '+brl(d)+'\nCom milhas: '+int(m)+' milhas + '+brl(t)+' de taxas\nCada mil milhas vale: '+brl(Math.max(v,0));
+  dados='\n\nPassagem em dinheiro: '+brl(d)+'\nCom milhas: '+int(m)+' milhas + '+brl(t)+' de taxas\nCada mil milhas vale: '+brl(Math.max(v,0));
   if(v<=0){$("vm").textContent=curto(t)+" ou mais";pende(-9);win="d";h='<h2 class="cx">Pague em dinheiro</h2><p>As taxas já passam do preço da passagem. Guarde as milhas.</p>'}
   else if(c>0){
    const custo=m/1000*c+t,eco=d-custo,p=eco/d*100;$("vm").textContent=curto(custo);pende(9*Math.tanh(eco/Math.max(d,custo)*2.2));
    if(eco>0){win="m";h=`<h2 class="bom">Use as milhas: ${brl(eco)} a menos</h2><p>Economia de ${p.toLocaleString('pt-BR',{maximumFractionDigits:0})}%. Cada mil milhas vale ${brl(v)} e custou ${brl(c)} para você.</p>`}
    else{win="d";h=eco<0?`<h2 class="cx">Pague em dinheiro</h2><p>As milhas sairiam ${brl(-eco)} mais caras. Cada mil vale ${brl(v)} e custou ${brl(c)}.</p>`:'<h2 class="cx">Deu empate</h2><p>Os dois saem pelo mesmo preço.</p>'}
    if(eco===0)win="";
-   msg+='\nMeu custo por mil milhas: '+brl(c)+'\nResultado: '+(eco>0?'milhas saem '+brl(eco)+' mais barato':eco<0?'dinheiro sai '+brl(-eco)+' mais barato':'mesmo preço');
+   dados+='\nMeu custo por mil milhas: '+brl(c)+'\nResultado: '+(eco>0?'milhas saem '+brl(eco)+' mais barato':eco<0?'dinheiro sai '+brl(-eco)+' mais barato':'mesmo preço');
   }else{$("vm").textContent=int(m)+" mil.";$("vm").textContent=int(m)+" milhas";pende(0);h=`<h2>Cada mil milhas vale ${brl(v)}</h2><p>Se custaram menos que isso, use as milhas. Se custaram mais, pague em dinheiro.</p>`}
-  msg+='\n\nQuero que a VEM confira a minha conta.';
  }
  $("pm").classList.toggle("v",win==="m");$("pd").classList.toggle("v",win==="d");
- const base=msg.replace('\n\nQuero que a VEM confira a minha conta.','');
+ const base=q=>'Oi, Jadiel!\nVim pela Calculadora VEM.\n'+q+dados,msg=base(dados?'Quero que a VEM confira a minha conta.':'Quero que a VEM faça a conta da minha viagem.');
  $('t1').textContent=win==='m'?'Quero emitir com milhas':win==='d'?'Quero procurar um preço melhor':d>0&&m>0?'Quero saber se vale para mim':'Não sei preencher, quero ajuda';
- $('wa1').href=zap(base+(win==='m'?'\n\nQuero emitir com milhas.':win==='d'?'\n\nQuero que a VEM procure um preço melhor.':'\n\nQuero saber se vale usar as minhas milhas.')+CAMPOS);
- ['Quero saber se outro programa pede menos milhas.','Quero que a VEM confira a vaga para todos.','Quero emitir com o acompanhamento da VEM.'].forEach((t,i)=>document.querySelector(`[data-z="${i}"]`).href=zap(base+'\n\n'+t+CAMPOS));
+ $('wa1').href=zap(base(win==='m'?'Quero emitir com milhas.':win==='d'?'Quero que a VEM procure um preço melhor.':'Quero saber se vale usar as minhas milhas.')+CAMPOS);
+ ['Quero saber se outro programa pede menos milhas.','Quero que a VEM confira a vaga para todos.','Quero emitir com o acompanhamento da VEM.'].forEach((t,i)=>document.querySelector(`[data-z="${i}"]`).href=zap(base(t)+CAMPOS));
  $('ver').innerHTML=h;$('flu').href=$('cta').href=WA+encodeURIComponent(msg);
 }
 const cap=(f,t)=>`<div class="cap"><img src="${f}.webp" alt=""><h2 id="jt">${t}</h2></div>`,fe='<button class="fechar" data-fecha>Fechar</button></div>';
