@@ -49,7 +49,9 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
 .rota u.f{background:var(--gold);border-color:var(--gold)}
 .rota svg{position:absolute;top:3px;width:30px;height:30px;margin-left:-15px;fill:var(--claro);filter:drop-shadow(0 0 8px rgba(242,194,48,.8));transition:left .5s cubic-bezier(.3,.8,.3,1)}
 .top{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin:8px 0 16px;font-size:16px;font-weight:600}
-.volta{background:rgba(242,194,48,.10);border:2px solid var(--gold);border-radius:999px;padding:0 22px 0 18px;min-height:48px;color:var(--claro);font-size:17px;font-weight:700}
+.top{position:sticky;top:0;z-index:5;margin-inline:-16px;padding:8px 16px}
+.rolou .top{background:#101a44;box-shadow:0 0 0 100vmax #101a44;clip-path:inset(0 -100vmax)}
+.volta{background:#2a2c48;border:2px solid var(--gold);border-radius:999px;padding:0 22px 0 18px;min-height:48px;color:var(--claro);font-size:17px;font-weight:700}
 
 /* pergunta */
 .q>*,.res>*{animation:sobe .5s cubic-bezier(.2,.8,.2,1) backwards}
@@ -290,10 +292,11 @@ $("rota").insertAdjacentHTML("afterbegin",Array.from({length:N+1},(_,i)=>`<u sty
 
 const QF={cadastur:"p-lista",cnpj:"p-lupa",paga:"p-pagar",preco:"p-balanca",pressa:"p-ampulheta",contrato:"p-papel",local:"p-mala",perfil:"p-celular"};
 const cota=x=>`Oi, Jadiel! Vim pelo Confira antes de pagar.\n${x}\n\nDestino:\nDatas:\nQuantas pessoas:\nQuanto imagino gastar:`;
+const zap=p=>`<a class="liga" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(cota("Quero cotar a minha viagem com a VEM."))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.13-1.460-.72-1.690-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.3-.02-.43-.06-.12-.56-1.340-.76-1.840-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050s.88 2.380 1 2.550c.13.16 1.740 2.650 4.210 3.720.59.25 1.050.4 1.410.52.59.19 1.130.16 1.550.1.48-.07 1.460-.6 1.670-1.180.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28z"/></svg>${p.k==="preco"?"Quero comparar com a VEM":"Quero cotar com a VEM"}</a>`;
 const pergunta=n=>{const p=P[n-1],h=n===1?"h1":"h2";return`<div class="cena c-${p.k}"><img src="${QF[p.k]}.webp" alt=""><div class="selo">${ic(p.k,30)}</div></div><${h} tabindex="-1">${p.t}</${h}><p class="sub">${fr(p.s)}</p>
  <div class="ops">${p.ops.map(([v,t])=>`<button class="op" data-k="${p.k}" data-v="${v}" aria-pressed="${R[p.k]===v}"><span>${ic(v,22)}</span>${t}</button>`).join("")}</div>
  <button class="fio" data-j="como">${ic("como",20)}Como conferir</button>
- <a class="liga" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(cota("Quero cotar a minha viagem com a VEM."))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.13-1.460-.72-1.690-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.3-.02-.43-.06-.12-.56-1.340-.76-1.840-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050s.88 2.380 1 2.550c.13.16 1.740 2.650 4.210 3.720.59.25 1.050.4 1.410.52.59.19 1.130.16 1.550.1.48-.07 1.460-.6 1.670-1.180.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28z"/></svg>${p.k==="preco"?"Quero comparar com a VEM":"Quero cotar com a VEM"}</a>
+ ${zap(p)}
  ${n===1?`<p class="nota">${fr("São oito perguntas sobre a oferta que você recebeu. Não pedimos o nome da empresa nem os seus dados.")}</p>`:""}`};
 
 const conta=r=>{const g=v=>P.filter(p=>r[p.k]===v);return{al:g("al"),nd:g("nd"),ok:g("ok")}};
@@ -311,7 +314,7 @@ const JANELAS={
 function abre(k){jan.innerHTML=JANELAS[k]()+'<button class="fechar" data-fecha>Fechar</button></div>';jan.showModal();jan.scrollTop=0}
 jan.addEventListener("click",e=>{if(e.target===jan||e.target.closest("[data-fecha]"))jan.close()});
 
-const lista=(ps,t,c)=>ps.length?`<h3>${t}</h3>${ps.map((p,i)=>`<details class="${c}"${i===0&&c==="al"?" open":""}><summary><span>${ic(p.k,21)}</span>${p[c]}</summary><div class="corpo"><p>${fr(c==="nd"?p.como:p.faz)}</p>${links(p)}${fontes(p.f)}</div></details>`).join("")}`:"";
+const lista=(ps,t,c)=>ps.length?`<h3>${t}</h3>${ps.map((p,i)=>`<details class="${c}"${i===0&&c==="al"?" open":""}><summary><span>${ic(p.k,21)}</span>${p[c]}</summary><div class="corpo"><img class="tira c-${p.k}" src="${QF[p.k]}.webp" alt="" loading="lazy"><p>${fr(c==="nd"?p.como:p.faz)}</p>${links(p)}${zap(p)}${fontes(p.f)}</div></details>`).join("")}`:"";
 const ABAS={
  fazer:x=>lista(x.al,"Resolva antes de pagar","al")+lista(x.nd,"Ainda falta conferir","nd")||`<h3>O que você conferiu</h3>${P.map(p=>`<div class="feito">${ic("ok",22)}${FEITO[p.k]}</div>`).join("")}`,
  msg:x=>`<h3>Peça isso à empresa</h3><p>Copie e mande na conversa com ela.</p><div class="msg" id="msg">${textoEmpresa(x)}</div><button class="ouro" id="copia">Copiar a mensagem</button>`,
@@ -350,6 +353,7 @@ function mostra(n,foco=true){
   :`<div class="top">${n>1?'<button class="volta" id="volta">‹ Voltar</button>':'<a class="volta" href="https://vemmilhas.com.br/ferramentas/">‹ Voltar ao Kit</a>'}<span>Pergunta ${n} de ${N}</span></div><section class="q">${pergunta(n)}</section>`;
  if(foco){scrollTo(0,0);tela.querySelector("h1,h2")?.focus({preventScroll:true})}
 }
+addEventListener("scroll",()=>document.body.classList.toggle("rolou",scrollY>120),{passive:true});
 // cada tela entra no histórico: o "voltar" do celular volta uma pergunta em vez de sair da página
 const nome=n=>n===N+1?"resultado":"passo-"+n;
 const lido=()=>{const h=location.hash.slice(1);return h==="resultado"?N+1:/^passo-[1-8]$/.test(h)?+h.slice(6):1};
