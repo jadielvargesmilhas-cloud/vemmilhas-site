@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit VEM de viagem</title>
-<meta name="claude:search" content="Página com as ferramentas grátis da VEM para usar pontos e milhas: raio-x da viagem, cartão, milhas ou dinheiro, mapa dos pontos, semáforo da transferência, checklist e conferência de uma oferta. A pessoa escolhe uma e abre. Globo com rotas douradas sobre azul-marinho.">
+<meta name="claude:search" content="Página com as ferramentas grátis da VEM para usar pontos e milhas: raio-x da viagem, cartão, milhas ou dinheiro, mapa dos pontos, semáforo da transferência, checklist, conferência de uma oferta e demonstração da Torre. A pessoa escolhe uma e abre. Globo com rotas douradas sobre azul-marinho.">
 <meta name="description" content="Ferramentas grátis da VEM para usar os seus pontos do jeito certo.">
 <meta name="theme-color" content="#0b1430">
 <meta name="robots" content="noindex">
@@ -99,7 +99,8 @@ const F=[
  ["k-terra","Mapa dos<br>pontos","Para onde cada um vai","https://vemmilhas.com.br/mapa/",""],
  ["k-pista","Transfiro agora<br>ou espero?","5 perguntas e um sinal","https://vemmilhas.com.br/transferir/",""],
  ["k-lista","Checklist para guardar","7 perguntas antes de transferir","https://drive.google.com/file/d/1sIZ8c0SFvFjF8_If6bgJ_MkQmeqypj5o/view","h"],
- ["k-lupa","Confira antes de pagar","8 perguntas sobre a oferta","https://vemmilhas.com.br/confira/","h"]];
+ ["k-lupa","Confira antes de pagar","8 perguntas sobre a oferta","https://vemmilhas.com.br/confira/","h"],
+ ["k-cofre","Torre em 2 minutos","Uma demonstração para tocar","https://vemmilhas.com.br/torre/","h"]];
 const lista=document.getElementById("lista");
 lista.innerHTML=F.map((f,i)=>`<a class="t ${f[4]}" href="${f[3]}" target="_blank" rel="noopener"><img class="f" src="${f[0]}.webp" alt="" ${i>2?'loading="lazy"':''} decoding="async"><strong>${f[1]}</strong><span>${f[2]}</span></a>`).join("");
 document.getElementById("wa").href="https://wa.me/5571982758060?text="+encodeURIComponent("Oi, Jadiel!\nVim pelo Kit VEM.\nQuero que a VEM faça a conta da minha viagem.");
