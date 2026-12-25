@@ -136,6 +136,31 @@ footer{text-align:center;font-size:13px;color:var(--ink);text-shadow:0 1px 8px #
 footer img{height:22px;width:auto;vertical-align:middle}
 footer .lg{display:block;height:62px;width:auto;margin:0 auto 6px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
 footer .rt{height:30px;width:auto;vertical-align:middle;margin-left:5px;filter:drop-shadow(0 0 10px rgba(255,190,30,.5))}
+
+/* janelas com foto */
+dialog{padding:0!important;background:#0e1a42!important}dialog::before{display:none!important}
+.cap{position:relative;height:190px;overflow:hidden}
+.cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,66,.1) 30%,#0e1a42 98%)}
+dialog .cap h2{margin:0;position:absolute;z-index:1;left:20px;right:20px;bottom:12px;font-size:36px;text-shadow:0 2px 18px #060c22}
+.jc{padding:8px 20px 22px}
+dialog .jc h3{font-size:25px;margin:18px 0 10px}
+.ps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ps li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:13px 14px;border-radius:16px;background:rgba(140,165,240,.1);font-size:15.5px;line-height:1.42}
+.ps li::before{content:"";width:26px;height:26px;margin-top:-2px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff3c4,#f2c230 48%,#b9800c);-webkit-mask:none;box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 -2px 3px rgba(90,55,0,.4)}
+.ft{display:grid;gap:8px;margin-top:16px;font-size:13px;color:var(--mute)}
+.ft a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:8px 14px;border-radius:14px;border:1px solid rgba(242,194,48,.4);color:var(--claro);font-size:14px;font-weight:600;line-height:1.3;text-decoration:none}
+.ft a::after{content:"";flex:none;width:8px;height:8px;border:solid var(--gold);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.liga{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:14px;padding:10px 16px;border-radius:18px;border:1.5px solid var(--gold);background:rgba(242,194,48,.1);color:var(--claro);font-weight:600;font-size:15.5px;line-height:1.25;text-align:center;text-decoration:none;text-wrap:balance}
+.liga svg{width:21px;height:21px;flex:none;fill:currentColor}
+.jc .abas{margin:2px 0 14px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pg a{display:block;padding:10px 10px 14px;border-radius:20px;background:rgba(140,165,240,.1);box-shadow:inset 0 0 0 1px var(--fio);text-decoration:none;font-weight:500;font-size:14px;line-height:1.35}
+.pg b{display:block;margin:10px 2px 3px;font:700 21px/1.05 var(--serifa);color:var(--claro)}.pg a>span:not(.lp){display:block;padding:0 2px}
+.lp{display:grid;place-items:center;height:58px;border-radius:13px;background:linear-gradient(170deg,#fff,#dfe3ee)}.lp img{max-width:78%;max-height:30px;object-fit:contain}
+summary .lp{display:grid;flex:none;width:92px;height:44px;border-radius:11px;background:linear-gradient(170deg,#fff,#dfe3ee)!important}.nd summary .lp img{max-width:74px;max-height:26px}
+footer .lg{display:block;height:62px!important;margin:0 auto 6px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+footer .rt{height:30px!important;margin-left:5px;filter:drop-shadow(0 0 10px rgba(255,190,30,.5))}
 </style>
 </head>
 <body>
@@ -246,14 +271,20 @@ const COR={verde:"#58d68d",amarelo:"#ffc93c",vermelho:"#ff6f61"};
 const textoWa=()=>["Oi, Jadiel! Fiz o teste Transfiro agora ou espero e quero ajuda para decidir.","",`Resultado: sinal ${decide(R).c}`,...P.map(p=>`${NOME[p.k]}: ${rot(p)}`),"","Destino:","Data:","Quantas pessoas:","Onde estão os meus pontos:"].join("\n");
 window.transfiro={P,decide,pend};
 
+const cap=(f,x)=>`<div class="cap"><img src="${f}.webp" alt=""><h2 id="jt">${x}</h2></div>`;
+const li=x=>`<ul class="ps">${x.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú“])/).map(y=>`<li>${y}</li>`).join("")}</ul>`;
+const ft=f=>f.length?`<div class="ft">Fonte oficial${f.map(x=>`<a href="${F[x][1]}" target="_blank" rel="noopener">${F[x][0]}</a>`).join("")}</div>`:"";
+const pede=(x,m)=>`<a class="liga" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Oi, Jadiel! Vim pela ferramenta Transfiro agora ou espero.\n"+m+"\n\nDestino:\nData:\nQuantas pessoas:\nOnde estão os meus pontos:")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.13-1.460-.72-1.690-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.3-.02-.43-.06-.12-.56-1.340-.76-1.840-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050s.88 2.380 1 2.550c.13.16 1.740 2.650 4.210 3.720.59.25 1.050.4 1.410.52.59.19 1.130.16 1.550.1.48-.07 1.460-.6 1.670-1.180.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28z"/></svg>${x}</a>`;
+const CJ={voo:["p-aviao","Quero ajuda para escolher","Quero ajuda para escolher o voo e o programa."],vaga:["p-executiva","Quero que a VEM procure a vaga","Quero que a VEM procure a vaga com milhas."],bonus:["p-presente","Quero saber se há bônus para mim","Quero saber se há bônus aberto para os meus pontos."],quando:["p-pista","Quero ajuda com a data","Quero ajuda para escolher a data da viagem."],vence:["p-ampulheta","Os meus pontos vão vencer","Os meus pontos vencem logo e quero ajuda para usar."]};
+let abaJa="desfaz";
+const LG={Livelo:"livelo.svg",Esfera:"esfera.webp","LATAM Pass":"latam.webp",Smiles:"smiles.webp","Azul Fidelidade":"azul.webp"};
 const JANELAS={
- como:()=>{const p=P[passo-1];return`<h2 id="jt">Como descobrir</h2><p>${fr(p.como)}</p>${fontes(p.f)}`},
- ja:()=>`<h2 id="jt">Já transferiu?</h2><h3>Dá para desfazer?</h3><p>${fr("Em regra, não. A Livelo não aceita cancelar depois de efetivada, salvo nos casos previstos em lei. A Esfera diz que não cancela e orienta falar com o programa que recebeu os pontos. A LATAM Pass trata a transferência como definitiva. A Azul só estorna quando o erro é dela.")}</p>
-  <h3>O que fazer agora</h3><p>${fr("Veja no extrato do programa quando as milhas vencem. Procure um voo que caiba nesse prazo. Se o bônus não caiu, confira a data de crédito no regulamento. Guarde o comprovante e a tela do cadastro.")}</p>${fontes(["livelo","esfera","latam","azul"])}`,
- limites:()=>`<h2 id="jt">Fontes e limites</h2><h3>O que é regra e o que é opinião</h3><p>${fr("Os prazos e as regras vêm das páginas oficiais dos programas. O semáforo e o corte de 3 meses são critério da VEM. Eles ajudam a decidir, mas não garantem vaga, preço nem bônus.")}</p><h3>O que pode mudar</h3><p>${fr("Cada campanha tem o seu regulamento. Leia o da campanha aberta antes de transferir. As páginas abaixo foram lidas em 24/12/2026.")}</p>${Object.values(F).map(ext).join("")}`
+ como:()=>{const p=P[passo-1],c=CJ[p.k];return cap(c[0],"Como descobrir")+`<div class="jc">${li(p.como)}${ft(p.f)}${pede(c[1],c[2])}`},
+ ja:()=>cap("p-embarque","Já transferiu?")+`<div class="jc"><div class="abas" role="tablist">${[["desfaz","Dá para desfazer?"],["agora","O que fazer agora"]].map(([k,x])=>`<button role="tab" data-ja="${k}" aria-selected="${abaJa===k}">${x}</button>`).join("")}</div>${abaJa==="desfaz"?`<h3>Em regra, não</h3><div class="pg">${[["Livelo","livelo","Não cancela","Salvo nos casos previstos em lei."],["Esfera","esfera","Não cancela","Ela orienta falar com o programa que recebeu os pontos."],["LATAM Pass","latam","É definitiva","Depois de confirmada, não volta."],["Azul Fidelidade","azul","Só por erro dela","Fora disso, não há estorno."]].map(([n,f,b,x])=>`<a href="${F[f][1]}" target="_blank" rel="noopener"><span class="lp"><img src="${LG[n]}" alt="${n}"></span><b>${b}</b><span>${x}</span></a>`).join("")}</div><div class="ft">Toque no programa para ler a regra oficial.</div>`:li("Veja no extrato do programa quando as milhas vencem. Procure um voo que caiba nesse prazo. Se o bônus não caiu, confira a data de crédito no regulamento. Guarde o comprovante e a tela do cadastro.")}${pede("Quero usar as milhas que já transferi","Já transferi os pontos e quero achar um voo.")}`,
+ limites:()=>cap("p-lupa","Fontes e limites")+`<div class="jc"><h3>O que é regra e o que é opinião</h3>${li("Os prazos e as regras vêm das páginas oficiais dos programas. O semáforo e o corte de 3 meses são critério da VEM. Eles ajudam a decidir, mas não garantem vaga, preço nem bônus.")}<h3>O que pode mudar</h3>${li("Cada campanha tem o seu regulamento. Leia o da campanha aberta antes de transferir.")}<div class="ft">Páginas lidas em 24/12/2026${Object.values(F).map(([x,u])=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`).join("")}</div>`
 };
-function abre(k){jan.innerHTML=JANELAS[k]()+'<button class="fechar" data-fecha>Fechar</button>';jan.showModal();jan.scrollTop=0}
-jan.addEventListener("click",e=>{if(e.target===jan||e.target.closest("[data-fecha]"))jan.close()});
+function abre(k){jan.innerHTML=JANELAS[k]()+'<button class="fechar" data-fecha>Fechar</button></div>';if(!jan.open)jan.showModal();jan.scrollTop=0}
+jan.addEventListener("click",e=>{const a=e.target.closest("[data-ja]");if(a){abaJa=a.dataset.ja;return abre("ja")}if(e.target===jan||e.target.closest("[data-fecha]"))jan.close()});
 
 const ABAS={
  fazer:()=>{const q=pend(R);return q.length?`<h3>${q.length>1?"Resolva nesta ordem":"Resolva antes"}</h3>${q.map((p,i)=>{const v=R[p.k];return`<details class="in"${i===0?" open":""}><summary><span>${ic(p.k,21)}</span>${p.tit[v]}</summary><div class="corpo"><p>${fr(typeof p.faz==="string"?p.faz:p.faz[v])}</p>${fontes(p.f)}</div></details>`}).join("")}`
@@ -262,7 +293,7 @@ const ABAS={
   ["Escolha o voo","Destino, data e companhia.",v],["Ache a vaga com milhas","No programa que vai receber os pontos.",g],["Veja se há bônus","Faça o cadastro e guarde a tela.",R.bonus==="ok"],
   ["Confira o titular","As duas contas precisam ser da mesma pessoa."],["Olhe a vaga de novo","E transfira só o que vai usar."],["Emita quando os pontos caírem","A vaga não fica guardada para você."]]
   .map(([t,s,f],i)=>`<li${f?' class="f"':""}><i>${f?ic("ok",20):i+1}</i><div><b>${t}</b><span>${s}</span></div></li>`).join("")}</ol>`},
- regras:()=>REGRAS.map(([t,l])=>`<h3>${t}</h3>${l.map(([n,i,x,f])=>`<details class="nd"><summary><span>${ic(i,21)}</span>${n}</summary><div class="corpo">${x.map(y=>`<span class="l">${y}</span>`).join("")}${fontes(f)}</div></details>`).join("")}`).join("")
+ regras:()=>REGRAS.map(([t,l])=>`<h3>${t}</h3>${l.map(([n,i,x,f])=>`<details class="nd"><summary><span class="lp"><img src="${LG[n]}" alt=""></span>${n}</summary><div class="corpo">${x.map(y=>`<span class="l">${y}</span>`).join("")}${fontes(f)}</div></details>`).join("")}`).join("")
 };
 function resultado(){
  const d=decide(R),n=pend(R).length;

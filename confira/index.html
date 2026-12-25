@@ -139,6 +139,31 @@ footer{text-align:center;font-size:13px;color:var(--ink);text-shadow:0 1px 8px #
 footer img{height:22px;width:auto;vertical-align:middle}
 footer .lg{display:block;height:62px;width:auto;margin:0 auto 6px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
 footer .rt{height:30px;width:auto;vertical-align:middle;margin-left:5px;filter:drop-shadow(0 0 10px rgba(255,190,30,.5))}
+
+/* janelas com foto */
+dialog{padding:0!important;background:#0e1a42!important}dialog::before{display:none!important}
+.cap{position:relative;height:190px;overflow:hidden}
+.cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,66,.1) 30%,#0e1a42 98%)}
+dialog .cap h2{margin:0;position:absolute;z-index:1;left:20px;right:20px;bottom:12px;font-size:36px;text-shadow:0 2px 18px #060c22}
+.jc{padding:8px 20px 22px}
+dialog .jc h3{font-size:25px;margin:18px 0 10px}
+.ps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ps li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:13px 14px;border-radius:16px;background:rgba(140,165,240,.1);font-size:15.5px;line-height:1.42}
+.ps li::before{content:"";width:26px;height:26px;margin-top:-2px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff3c4,#f2c230 48%,#b9800c);-webkit-mask:none;box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 -2px 3px rgba(90,55,0,.4)}
+.ft{display:grid;gap:8px;margin-top:16px;font-size:13px;color:var(--mute)}
+.ft a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:8px 14px;border-radius:14px;border:1px solid rgba(242,194,48,.4);color:var(--claro);font-size:14px;font-weight:600;line-height:1.3;text-decoration:none}
+.ft a::after{content:"";flex:none;width:8px;height:8px;border:solid var(--gold);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.liga{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:14px;padding:10px 16px;border-radius:18px;border:1.5px solid var(--gold);background:rgba(242,194,48,.1);color:var(--claro);font-weight:600;font-size:15.5px;line-height:1.25;text-align:center;text-decoration:none;text-wrap:balance}
+.liga svg{width:21px;height:21px;flex:none;fill:currentColor}
+.jc .abas{margin:2px 0 14px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pg a{display:block;padding:10px 10px 14px;border-radius:20px;background:rgba(140,165,240,.1);box-shadow:inset 0 0 0 1px var(--fio);text-decoration:none;font-weight:500;font-size:14px;line-height:1.35}
+.pg b{display:block;margin:10px 2px 3px;font:700 21px/1.05 var(--serifa);color:var(--claro)}.pg a>span:not(.lp){display:block;padding:0 2px}
+.lp{display:grid;place-items:center;height:58px;border-radius:13px;background:linear-gradient(170deg,#fff,#dfe3ee)}.lp img{max-width:78%;max-height:30px;object-fit:contain}
+summary .lp{display:grid;flex:none;width:92px;height:44px;border-radius:11px;background:linear-gradient(170deg,#fff,#dfe3ee)!important}.nd summary .lp img{max-width:74px;max-height:26px}
+footer .lg{display:block;height:62px!important;margin:0 auto 6px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+footer .rt{height:30px!important;margin-left:5px;filter:drop-shadow(0 0 10px rgba(255,190,30,.5))}
 </style>
 </head>
 <body>
@@ -245,13 +270,15 @@ const conta=r=>{const g=v=>P.filter(p=>r[p.k]===v);return{al:g("al"),nd:g("nd"),
 const textoEmpresa=x=>{const q=[...x.al,...x.nd];return q.length?["Oi! Antes de fechar a viagem, preciso conferir alguns pontos.","Pode me mandar, por favor:","",...q.map(p=>`• ${p.msg}`),"","Assim que eu conferir, retorno."].join("\n"):""};
 window.confira={P,conta,textoEmpresa};
 
+const cap=(f,x)=>`<div class="cap"><img src="${f}.webp" alt=""><h2 id="jt">${x}</h2></div>`;
+const li=x=>`<ul class="ps">${x.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú“])/).map(y=>`<li>${y}</li>`).join("")}</ul>`;
+const ft=l=>`<div class="ft">Fonte oficial${l.map(([x,u])=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`).join("")}</div>`;
 const JANELAS={
- como:()=>{const p=P[passo-1];return`<h2 id="jt">Como conferir</h2><p>${fr(p.como)}</p>${links(p)}${fontes(p.f)}`},
- pagou:()=>`<h2 id="jt">Já pagou e desconfiou?</h2><h3>Se foi por Pix</h3><p>${fr("Com suspeita de fraude, conteste no aplicativo do seu banco o quanto antes. O prazo é de até 80 dias depois do Pix. A devolução não é garantida. Não vale para desacordo comercial.")}</p>${ext(["Ver no Banco Central",F.bc[1]])}
-  <h3>Se foi no cartão</h3><p>${fr("Peça a contestação à operadora do cartão.")}</p><h3>Nos dois casos</h3><p>${fr("Junte contrato, comprovantes e conversas. Com indício de golpe, registre boletim de ocorrência. Você também pode reclamar no Procon da sua cidade.")}</p>${ext(L.consumidor)}${fontes(["bc","ld"])}`,
- limites:()=>`<h2 id="jt">Fontes e limites</h2><h3>O que o resultado não garante</h3><p>${fr("A ferramenta não avalia nenhuma empresa. Ela só organiza as suas respostas e mostra onde conferir. Ter um sinal de alerta não significa fraude. Não ter nenhum não garante que a viagem vai acontecer.")}</p><h3>De onde vêm os sinais</h3><p>${fr("Cada ponto vem de orientação pública do Ministério do Turismo, do Banco Central ou de um Procon. As páginas foram lidas em 24/12/2026.")}</p>${Object.values(F).map(ext).join("")}`
+ como:()=>{const p=P[passo-1];return cap("p-lupa","Como conferir")+`<div class="jc">${li(p.como)}${links(p)}${p.f.length?ft(p.f.map(x=>F[x])):""}`},
+ pagou:()=>cap("p-cartoes","Já pagou e desconfiou?")+`<div class="jc"><h3>Se foi por Pix</h3>${li("Com suspeita de fraude, conteste no aplicativo do seu banco o quanto antes. O prazo é de até 80 dias depois do Pix. A devolução não é garantida. Não vale para desacordo comercial.")}<h3>Se foi no cartão</h3>${li("Peça a contestação à operadora do cartão.")}<h3>Nos dois casos</h3>${li("Junte contrato, comprovantes e conversas. Com indício de golpe, registre boletim de ocorrência. Você também pode reclamar no Procon da sua cidade.")}${ext(L.consumidor)}${ft([F.bc,F.ld])}`,
+ limites:()=>cap("p-lista","Fontes e limites")+`<div class="jc"><h3>O que o resultado não garante</h3>${li("A ferramenta não avalia nenhuma empresa. Ela só organiza as suas respostas e mostra onde conferir. Ter um sinal de alerta não significa fraude. Não ter nenhum não garante que a viagem vai acontecer.")}<h3>De onde vêm os sinais</h3>${li("Cada ponto vem de orientação pública do Ministério do Turismo, do Banco Central ou de um Procon. As páginas foram lidas em 24/12/2026.")}${ft(Object.values(F))}`
 };
-function abre(k){jan.innerHTML=JANELAS[k]()+'<button class="fechar" data-fecha>Fechar</button>';jan.showModal();jan.scrollTop=0}
+function abre(k){jan.innerHTML=JANELAS[k]()+'<button class="fechar" data-fecha>Fechar</button></div>';jan.showModal();jan.scrollTop=0}
 jan.addEventListener("click",e=>{if(e.target===jan||e.target.closest("[data-fecha]"))jan.close()});
 
 const lista=(ps,t,c)=>ps.length?`<h3>${t}</h3>${ps.map((p,i)=>`<details class="${c}"${i===0&&c==="al"?" open":""}><summary><span>${ic(p.k,21)}</span>${p[c]}</summary><div class="corpo"><p>${fr(c==="nd"?p.como:p.faz)}</p>${links(p)}${fontes(p.f)}</div></details>`).join("")}`:"";

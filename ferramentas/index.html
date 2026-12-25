@@ -31,28 +31,23 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #globo{position:absolute;z-index:1;width:min(132vw,680px);aspect-ratio:1;left:50%;top:clamp(116px,31vw,150px);transform:translateX(-41%);touch-action:pan-y;cursor:grab}
 #globo:active{cursor:grabbing}
 .kit{position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.t{position:relative;display:flex;flex-direction:column;overflow:hidden;min-height:206px;padding:16px;border-radius:22px;
- background:linear-gradient(160deg,rgba(43,62,122,.74),rgba(16,27,64,.86) 62%);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
- box-shadow:inset 0 1px 0 rgba(244,241,234,.2),inset 0 0 0 1px rgba(244,241,234,.07),0 18px 40px -18px #02061a;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.t::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(150,178,255,.24),transparent 70%);opacity:0;transition:opacity .3s}
-.t:hover::before,.t:active::before{opacity:1}
+.t{position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;min-height:246px;padding:16px;border-radius:22px;background:#0d1838;box-shadow:0 18px 40px -18px #02061a;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.t::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(244,241,234,.28),inset 0 0 0 1px rgba(244,241,234,.1);pointer-events:none}
 .t:active{transform:scale(.975)}
-.t>*{position:relative}
-.t .art{display:block;width:100%;height:92px;margin:0;overflow:visible}
-.t strong{display:block;font:600 17px/1.2 Mont,sans-serif;letter-spacing:-.01em;margin-top:14px}
-.t span{display:block;font-size:13.5px;line-height:1.35;color:var(--mute);margin-top:5px;text-wrap:balance}
-.g{grid-column:1/-1}
-.g strong{font:600 34px/1 Corm,Georgia,serif;letter-spacing:-.015em}
+.f{position:absolute;z-index:-2;inset:0 0 auto;width:100%;height:74%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.t::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(13,24,56,0) 40%,rgba(13,24,56,.84) 61%,#0d1838 74%)}
+.t strong{display:block;font:600 17px/1.2 Mont,sans-serif;letter-spacing:-.01em}
+.t span{display:block;font-size:13.5px;line-height:1.35;color:#ccd1e4;margin-top:5px;text-wrap:balance}
+.g{grid-column:1/-1;min-height:272px}
+.g .f{height:86%;object-position:42% 30%}
+.f[src*=cartao],.f[src*=balanca]{object-position:50% 0}.f[src*=lista]{object-position:50% 75%}.f[src*=lupa]{object-position:30% 45%}
+.g::before{background:linear-gradient(180deg,rgba(13,24,56,0) 42%,rgba(13,24,56,.88) 72%,#0d1838 86%)}
+.g strong{font:600 36px/1 Corm,Georgia,serif;letter-spacing:-.015em}
 .g span{font-size:15px}
-.g .art{height:112px}
-.h strong{text-wrap:balance}
-.h{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center;justify-content:stretch}
-.h .art{height:92px;margin:0}.h strong{margin:0;font-size:18px}
-.art *{vector-effect:non-scaling-stroke}
-.i{fill:none;stroke:#F4F1EA;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.d{fill:none;stroke:#8fa1d8;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
-.o{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.of{fill:var(--gold)}.if{fill:#F4F1EA}
+.h{grid-column:1/-1;min-height:132px;justify-content:center;padding-left:calc(42% + 12px)}
+.h .f{inset:0 auto 0 0;width:52%;height:100%}
+.h::before{background:linear-gradient(90deg,rgba(13,24,56,0) 22%,rgba(13,24,56,.8) 42%,#0d1838 52%)}
+.h strong{font-size:18px;text-wrap:balance}
 .wa{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;margin:12px 0 0;border-radius:22px;padding:12px;background:linear-gradient(180deg,#ffd95e,#f2c230 55%,#e3ae17);color:#0b1430;font-weight:600;font-size:clamp(15px,4.2vw,17px);text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 40px -14px rgba(242,194,48,.45);transition:transform .2s}
 .wa:active{transform:scale(.98)}
 .wa svg{width:24px;height:24px;flex:none;fill:#0b1430}
@@ -60,7 +55,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .foot img{display:block;height:44px;width:auto;margin:0 auto 8px}
 .foot span{display:block}
 @media(max-width:400px){.t:not(.g):not(.h) strong{font-size:16px;letter-spacing:-.025em}.t:not(.g):not(.h){padding:16px 14px}}
-@media(hover:hover){.t:hover{transform:translateY(-3px)}}
+@media(hover:hover){.t:hover .f{transform:scale(1.05)}}
 @media(min-width:960px){
  .pg{max-width:1240px;padding:0 40px 32px;display:grid;grid-template-columns:minmax(0,1fr) min(560px,52vw);column-gap:56px;grid-template-rows:auto auto 1fr auto}
  .top{grid-column:1;padding-top:32px}.top .lg{height:66px}.top .mt{font-size:14px}.top .mt img{height:25px}
@@ -68,20 +63,16 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
  .hero h1{font-size:clamp(70px,7.9vw,116px);white-space:nowrap;margin:36px 0 20px}.lead{font-size:18px}
  #globo{width:780px;left:-170px;top:262px;transform:none}
  .kit{grid-column:2;grid-row:1/4;margin-top:32px;gap:14px;align-content:start}
- .t{min-height:212px;padding:20px}.t strong{font-size:18px}.g strong{font-size:40px}.h{min-height:0}
+ .t{min-height:270px;padding:20px}.t strong{font-size:18px}.g{min-height:310px}.g strong{font-size:42px}.h{min-height:136px;padding-left:calc(42% + 12px)}
  .wa{grid-column:2;grid-row:4;margin-top:14px}
  .foot{grid-column:2}
- .g .art{height:148px}.t .art{height:100px}.g .art{height:148px}
 }
-@media(prefers-reduced-motion:reduce){.t,.wa,.t::before{transition:none}}
-footer .lg{display:block;height:62px;width:auto;margin:0 auto 6px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
-footer.foot .lg{height:62px}footer.foot .rt{display:inline-block;margin:0 0 0 5px}
-footer .rt{height:30px;width:auto;vertical-align:middle;margin-left:5px;filter:drop-shadow(0 0 10px rgba(255,190,30,.5))}
-</style>
+@media(prefers-reduced-motion:reduce){.t,.wa,.f{transition:none}}
+.foot,footer{margin-top:34px;padding:0;text-align:center;font-size:13px;line-height:1.75;color:var(--mute)}footer .lg{display:block;height:62px;width:auto;margin:0 auto 8px}footer span{display:block}footer .mr{display:flex;align-items:center;justify-content:center;gap:9px;margin:4px 0;color:var(--ink);font-size:14px}footer .mr img{height:30px;width:auto;filter:drop-shadow(0 0 10px rgba(255,190,30,.45))}@media(min-width:960px){footer{grid-column:2}}</style>
 </head>
 <body>
 <div class="tela"><main class="pg">
-<header class="top"><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248"><div class="mt">Método <img src="rota.webp" alt="ROTA" width="465" height="145"></div></header>
+<header class="top"><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248"><div class="mt">Método <img src="rota-ouro.webp" alt="ROTA" width="620" height="193"></div></header>
 <section class="hero">
 <h1>O seu kit<br>de viagem</h1>
 <p class="lead">Escolha por onde quer começar.<br>É grátis e não pede cadastro.</p>
@@ -89,34 +80,20 @@ footer .rt{height:30px;width:auto;vertical-align:middle;margin-left:5px;filter:d
 </section>
 <nav class="kit" id="lista" aria-label="Ferramentas"></nav>
 <a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.13-1.460-.72-1.690-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.3-.02-.43-.06-.12-.56-1.340-.76-1.840-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050s.88 2.380 1 2.550c.13.16 1.740 2.650 4.210 3.720.59.25 1.050.4 1.410.52.59.19 1.130.16 1.550.1.48-.07 1.460-.6 1.670-1.180.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28z"/></svg>Quero que a VEM faça por mim</a>
-<footer class="foot"><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248"><span>Viagens &amp; Experiências com Milhas</span><span>Método <img class="rt" src="rota-ouro.webp" alt="ROTA" width="620" height="193"></span><span>Agência cadastrada no Cadastur</span><span>@jadielvarges</span></footer>
+<footer><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248"><span>Viagens &amp; Experiências com Milhas</span><span class="mr">Método <img src="rota-ouro.webp" alt="ROTA" width="620" height="193"></span><span>Agência cadastrada no Cadastur</span><span>@jadielvarges</span><span>Imagens ilustrativas</span></footer>
 </main></div>
 <script>
-const AV='<path class="of" d="M0-11c1.300 0 1.900 1.800 1.900 3.600v3.600L11 2v2.200L1.900 1.700v5L4.600 9v1.700L0 9.400l-4.600 1.300V9l2.700-2.300v-5L-11 4.200V2l9.100-5.800v-3.600C-1.900-9.200-1.300-11 0-11z"/>';
-const visto=(x,y,r,c)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/><path class="${c}" d="M${x-r*.42} ${y+r*.05}l${r*.3} ${r*.32} ${r*.55}-${r*.62}"/>`;
-const arco=(i,n,r)=>{const a=(i/n*360-90+5)*Math.PI/180,b=((i+1)/n*360-90-5)*Math.PI/180,p=t=>(50+r*Math.cos(t)).toFixed(1)+" "+(50+r*Math.sin(t)).toFixed(1);return`M${p(a)}A${r} ${r} 0 0 1 ${p(b)}`};
-// Desenhos: um por ferramenta. Sem desenho próprio, use "aviao".
-const ART={
- rota:['0 0 340 112','<path class="d" d="M8 100h324" opacity=".4"/><path class="d" stroke-dasharray="2 7" d="M200 22Q276 34 328 94"/><path class="o" d="M12 94Q84 8 200 22"/><circle class="of" cx="12" cy="94" r="4.500"/><circle class="i" cx="328" cy="94" r="4.500"/><g transform="translate(200 22) rotate(98) scale(1.250)">'+AV+'</g>'],
- cartao:['0 0 150 92','<g transform="rotate(-9 75 46)"><rect class="d" x="30" y="6" width="104" height="64" rx="9"/><rect x="18" y="17" width="104" height="64" rx="9" fill="#17255a"/><rect class="i" x="18" y="17" width="104" height="64" rx="9"/><rect class="o" x="30" y="34" width="18" height="14" rx="3"/><path class="o" d="M39 34v14M30 41h18"/><path class="i" d="M30 66h26M64 66h12"/><path class="d" d="M100 31q5 6 0 12M106 28q8 9 0 18"/></g>'],
- balanca:['0 0 150 92','<path class="i" d="M75 14v70M56 84h38"/><circle class="if" cx="75" cy="14" r="3"/><path class="i" d="M24 27L126 13"/><path class="d" d="M24 27L10 56M24 27L38 56M126 13L112 42M126 13L140 42"/><path class="o" d="M6 56h36a18 16 0 0 1-36 0z"/><path class="i" d="M108 42h36a18 16 0 0 1-36 0z"/><g transform="translate(24 45) scale(.75)">'+AV+'</g><text x="126" y="37" text-anchor="middle" fill="#F4F1EA" font-family="Mont" font-weight="600" font-size="13">R$</text>'],
- mapa:['0 0 150 92','<path class="d" d="M14 14C70 14 80 46 136 46M14 46C70 46 80 14 136 14M14 78C70 78 80 78 136 78M14 78C70 78 80 46 136 46"/><path class="o" d="M14 46C70 46 80 78 136 78"/><g class="if"><circle cx="14" cy="14" r="5"/><circle cx="14" cy="78" r="5"/><circle cx="136" cy="14" r="5"/><circle cx="136" cy="46" r="5"/></g><circle class="of" cx="14" cy="46" r="6"/><circle class="of" cx="136" cy="78" r="6"/>'],
- sinal:['0 0 150 92','<path class="d" d="M8 46h22M120 46h22" stroke-dasharray="2 7"/><rect x="34" y="24" width="82" height="44" rx="22" fill="#17255a"/><rect class="i" x="34" y="24" width="82" height="44" rx="22"/><circle class="d" cx="54" cy="46" r="8"/><circle class="d" cx="75" cy="46" r="8"/><circle class="of" cx="96" cy="46" r="9"/><path d="M91.500 46.500l3 3 5.500-6.500" fill="none" stroke="#0b1430" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>'],
- sete:['0 0 100 100',[[33,18],[67,18],[16,50],[50,50],[84,50],[33,82]].map(p=>visto(p[0],p[1],13,'i')).join('')+visto(67,82,13,'o')],
- oito:['0 0 100 100',[...Array(8)].map((_,i)=>`<path class="${i<7?'i':'o'}" stroke-width="3" d="${arco(i,8,45)}"/>`).join('')+'<path class="d" d="M50 24l20 8v15c0 14-9 22-20 28-11-6-20-14-20-28V32z"/><path class="o" d="M41 49l7 7 12-14"/>'],
- aviao:['0 0 150 92','<circle class="d" cx="75" cy="46" r="38"/><g transform="translate(75 46) rotate(45) scale(2)">'+AV+'</g>']};
-// Ferramenta nova: acrescente uma linha aqui. [desenho, nome, frase, link, tamanho: "g" destaque, "h" faixa, "" quadro]
+// Ferramenta nova: acrescente uma linha aqui. [foto .webp desta pasta, nome, frase, link, tamanho: "g" destaque, "h" faixa, "" quadro]
 const F=[
- ["rota","Raio-X da Viagem","Quantas milhas faltam","https://vemmilhas.com.br/raio-x/","g"],
- ["cartao","Pontos do<br>cartão","Seus pontos em um ano","https://vemmilhas.com.br/cartao/",""],
- ["balanca","Milhas ou<br>dinheiro?","A conta do seu voo","https://vemmilhas.com.br/calculadora/",""],
- ["mapa","Mapa dos<br>pontos","Para onde cada um vai","https://claude.ai/artifact/58vfoxrSVXpRj9sUf6jfDg",""],
- ["sinal","Transfiro agora<br>ou espero?","5 perguntas e um sinal","https://vemmilhas.com.br/transferir/",""],
- ["sete","Checklist para guardar","7 perguntas antes de transferir","https://drive.google.com/file/d/1sIZ8c0SFvFjF8_If6bgJ_MkQmeqypj5o/view","h"],
- ["oito","Confira antes de pagar","8 perguntas sobre a oferta","https://vemmilhas.com.br/confira/","h"]];
+ ["k-aviao","Raio-X da Viagem","Quantas milhas faltam","https://vemmilhas.com.br/raio-x/","g"],
+ ["k-cartao","Pontos do<br>cartão","Seus pontos em um ano","https://vemmilhas.com.br/cartao/",""],
+ ["k-balanca","Milhas ou<br>dinheiro?","A conta do seu voo","https://vemmilhas.com.br/calculadora/",""],
+ ["k-terra","Mapa dos<br>pontos","Para onde cada um vai","https://vemmilhas.com.br/mapa/",""],
+ ["k-pista","Transfiro agora<br>ou espero?","5 perguntas e um sinal","https://vemmilhas.com.br/transferir/",""],
+ ["k-lista","Checklist para guardar","7 perguntas antes de transferir","https://drive.google.com/file/d/1sIZ8c0SFvFjF8_If6bgJ_MkQmeqypj5o/view","h"],
+ ["k-lupa","Confira antes de pagar","8 perguntas sobre a oferta","https://vemmilhas.com.br/confira/","h"]];
 const lista=document.getElementById("lista");
-lista.innerHTML=F.map(f=>{const a=ART[f[0]]||ART.aviao;return`<a class="t ${f[4]}" href="${f[3]}" target="_blank" rel="noopener"><svg class="art" viewBox="${a[0]}" preserveAspectRatio="${f[4]=='h'?'xMidYMid':f[4]=='g'?'xMidYMid':'xMinYMin'} meet" aria-hidden="true">${a[1]}</svg><div><strong>${f[1]}</strong><span>${f[2]}</span></div></a>`}).join("");
-lista.addEventListener("pointermove",e=>{const t=e.target.closest(".t");if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty("--x",e.clientX-r.left+"px");t.style.setProperty("--y",e.clientY-r.top+"px")});
+lista.innerHTML=F.map((f,i)=>`<a class="t ${f[4]}" href="${f[3]}" target="_blank" rel="noopener"><img class="f" src="${f[0]}.webp" alt="" ${i>2?'loading="lazy"':''} decoding="async"><strong>${f[1]}</strong><span>${f[2]}</span></a>`).join("");
 document.getElementById("wa").href="https://wa.me/5571982758060?text="+encodeURIComponent("Oi, Jadiel! Vim pelo Kit VEM.\nQuero que a VEM faça a conta da minha viagem.");
 </script>
 <script>
