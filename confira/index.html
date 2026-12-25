@@ -135,10 +135,6 @@ dialog h2{font-size:31px;margin-bottom:14px}
 dialog h3{font-size:23px;margin:20px 0 6px}
 .fechar{width:100%;min-height:54px;margin-top:20px;border-radius:18px;background:none;border:2px solid #ff6b6b;color:#ff8f8f;font-weight:700}
 @media(min-width:700px){dialog{margin:auto;border-bottom:1px solid var(--fio);border-radius:28px}}
-footer{text-align:center;font-size:13px;color:var(--ink);text-shadow:0 1px 8px #050b22,0 0 3px #050b22;margin-top:34px;line-height:1.8}
-footer img{height:22px;width:auto;vertical-align:middle}
-footer .lg{display:block;height:62px;width:auto;margin:0 auto 6px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
-footer .rt{height:30px;width:auto;vertical-align:middle;margin-left:5px;filter:drop-shadow(0 0 10px rgba(255,190,30,.5))}
 
 /* janelas com foto */
 dialog{padding:0!important;background:#0e1a42!important}dialog::before{display:none!important}
@@ -162,8 +158,14 @@ dialog .jc h3{font-size:25px;margin:18px 0 10px}
 .pg b{display:block;margin:10px 2px 3px;font:700 21px/1.05 var(--serifa);color:var(--claro)}.pg a>span:not(.lp){display:block;padding:0 2px}
 .lp{display:grid;place-items:center;height:58px;border-radius:13px;background:linear-gradient(170deg,#fff,#dfe3ee)}.lp img{max-width:78%;max-height:30px;object-fit:contain}
 summary .lp{display:grid;flex:none;width:92px;height:44px;border-radius:11px;background:linear-gradient(170deg,#fff,#dfe3ee)!important}.nd summary .lp img{max-width:74px;max-height:26px}
-footer .lg{display:block;height:62px!important;margin:0 auto 6px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
-footer .rt{height:30px!important;margin-left:5px;filter:drop-shadow(0 0 10px rgba(255,190,30,.5))}
+/* RODAPÉ PADRÃO DO KIT VEM: bloco idêntico nas 7 páginas. Mudou aqui, mudar em todas. */
+.rodape{margin:36px 0 0;padding:0 18px 34px;background:radial-gradient(270px 150px at 50% 45%,rgba(9,16,42,.78),transparent);text-align:center;font-size:13px;font-weight:500;line-height:21px;color:#F4F1EA;text-shadow:0 1px 8px #050b22,0 0 3px #050b22}
+.rodape .lg{display:block;width:110px;height:62px;margin:0 auto 10px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+.rodape span{display:block}
+.rodape .mr{display:flex;align-items:center;justify-content:center;gap:9px;height:30px;margin:14px 0;font-size:14px}
+.rodape .mr img{display:block;width:96px;height:30px;filter:drop-shadow(0 0 10px rgba(255,190,30,.45))}
+.rodape small{display:block;margin-top:14px;font-size:12px;line-height:19px;color:#b9c1dc;text-wrap:balance}
+.rodape small i{display:block;font-style:normal}
 </style>
 </head>
 <body>
@@ -173,7 +175,7 @@ footer .rt{height:30px!important;margin-left:5px;filter:drop-shadow(0 0 10px rgb
 <div class="brand"><img src="logo-vem.webp" alt="VEM, Viagens e Experiências com Milhas" width="440" height="248"><b>Confira antes de pagar</b></div>
 <div class="rota" id="rota" aria-hidden="true"><i id="linha"></i><svg id="aviao" viewBox="0 0 24 24"><path d="M22 12c0-.9-.8-1.6-1.8-1.6h-5.4L9.6 2H7.7l2.6 8.4H5.4L3.6 8H2.1l1.1 4-1.1 4h1.5l1.8-2.4h4.9L7.7 22h1.9l5.2-8.4h5.4c1 0 1.8-.7 1.8-1.6z"/></svg></div>
 <div id="tela"></div>
-<footer><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248">Viagens &amp; Experiências com Milhas<br>Método <img class="rt" src="rota-ouro.webp" alt="ROTA" width="620" height="193"><br>Agência cadastrada no Cadastur<br>@jadielvarges</footer>
+<footer class="rodape"><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248"><span>Viagens &amp; Experiências com Milhas</span><span class="mr">Método <img src="rota-ouro.webp" alt="ROTA" width="620" height="193"></span><span>Agência cadastrada no Cadastur</span><span>@jadielvarges</span><small><i>Imagens ilustrativas</i></small></footer>
 </main>
 <dialog id="janela" aria-labelledby="jt"></dialog>
 
