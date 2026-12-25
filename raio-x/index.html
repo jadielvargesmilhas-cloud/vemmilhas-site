@@ -215,7 +215,7 @@ form.pronto .ouro{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom)
 @media(max-width:350px){.meses{grid-template-columns:repeat(2,minmax(0,1fr))}.mapa span{font-size:11.5px}.soma{gap:6px}.soma button{font-size:12.5px;white-space:nowrap}}
 /* RODAPÉ PADRÃO DO KIT VEM: bloco idêntico nas 7 páginas. Mudou aqui, mudar em todas. */
 .rodape{margin:36px 0 0;padding:0 18px 34px;background:radial-gradient(270px 150px at 50% 45%,rgba(9,16,42,.78),transparent);text-align:center;font-size:13px;font-weight:500;line-height:21px;color:#F4F1EA;text-shadow:0 1px 8px #050b22,0 0 3px #050b22}
-.rodape .lg{display:block;width:110px;height:62px;margin:0 auto 10px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+.rodape .lg{display:block;width:96px;height:54px;margin:0 auto 10px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
 .rodape span{display:block}
 .rodape .mr{display:flex;align-items:center;justify-content:center;gap:9px;height:30px;margin:14px 0;font-size:14px}
 .rodape .mr img{display:block;width:96px;height:30px;filter:drop-shadow(0 0 10px rgba(255,190,30,.45))}
@@ -284,7 +284,7 @@ h1,h2{outline:0!important}
 .ajuda div{padding:16px 16px 16px 6px;align-self:center}
 .pt h3,h3{text-wrap:balance}
 .ajuda h3{font:700 24px/1.08 "Cormorant Garamond",Georgia,serif;margin:0 0 6px;text-wrap:balance}
-.ajuda p{font-size:14px;line-height:1.45;color:#dfe2f0}
+.ajuda p{font-size:14px;line-height:1.45;color:#dfe2f0;text-wrap:balance}.ajuda p span{display:block;text-wrap:balance}
 .ajuda .fala{margin-top:12px;padding:8px 6px;white-space:nowrap}
 @media(max-width:350px){.ajuda .fala{font-size:14.5px}}
 .faz a{position:absolute;inset:0;z-index:2;border-radius:inherit}
@@ -416,9 +416,9 @@ const pol=n=>`<button type="button" class="pol${R.pessoas>=n?" on":""}" data-k="
 // ===== ATENDIMENTO EM CADA ETAPA: título, texto e a dúvida que já vai escrita no WhatsApp =====
 const AJUDA=[
  ["Ainda sem destino?","Conte o que você gosta e a gente sugere lugares que cabem nos seus pontos.","ainda não sei para onde ir","roma1",55],
- ["Grupo grande ou crianças?","Achar vaga para todos no mesmo voo tem jeito certo. A gente procura para você.","quero ajuda para achar vaga para o grupo","milao3",25],
+ ["Grupo grande ou crianças?","<span>Achar vaga para todos no mesmo voo tem jeito certo.</span><span>A gente procura para você.</span>","quero ajuda para achar vaga para o grupo","milao3",25],
  ["Em dúvida na classe?","A gente compara a econômica e a executiva para a sua viagem.","estou em dúvida entre econômica e executiva","porto1",42],
- ["Sem data certa?","Mudar a data pode mudar tudo. A gente procura os dias com vaga.","quero ajuda para escolher a data","veneza2",45],
+ ["Sem data certa?","<span>Mudar a data pode mudar tudo.</span><span>A gente procura os dias com vaga.</span>","quero ajuda para escolher a data","veneza2",45],
  ["Pontos em vários lugares?","Smiles, Azul, Livelo, Esfera: a gente diz qual usar e qual guardar.","tenho pontos em mais de um programa","casablanca3",48],
  ["O seu cartão rende pouco?","A gente mostra como juntar mais com o que você já gasta.","quero juntar mais pontos no cartão","marrakech6",45]
 ];
