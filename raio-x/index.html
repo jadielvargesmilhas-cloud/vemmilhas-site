@@ -210,6 +210,11 @@ details p{font-size:14px;color:var(--mute);padding-bottom:10px}
 a{color:var(--gold)}
 footer{text-align:center;font-size:13px;color:var(--mute);margin-top:28px;line-height:1.7}
 footer img{height:20px;width:auto;vertical-align:middle}
+/* ajustes do teste em celular (24/12/2026) */
+form.pronto .ouro{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;box-shadow:0 0 0 6px #0b1430b3,0 8px 22px #000b}
+.painel details a{display:inline-block;padding-block:13px;margin-block:-13px}
+.res>.resumo{text-wrap:balance}
+@media(max-width:350px){.meses{grid-template-columns:repeat(2,minmax(0,1fr))}.mapa span{font-size:11.5px}.soma{gap:6px}.soma button{font-size:12.5px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -275,7 +280,7 @@ const AVIAO=$("aviao").innerHTML;
 const faixa=(...f)=>{const o=[0];for(const[ate,de]of f)while(o[o.length-1]<ate)o.push(o[o.length-1]+de);return o};
 const TIPO={
  pontos:{deg:faixa([50000,5000],[100000,10000],[200000,25000],[500000,50000],[1000000,100000]),regua:["0","50 mil","200 mil","1 milhão"],mais:[10000,50000,100000],nome:"Quantidade de pontos"},
- gasto:{deg:faixa([5000,500],[10000,1000],[20000,2500],[50000,5000]),regua:["0","R$ 5 mil","R$ 10 mil","R$ 50 mil"],mais:[500,1000,5000],nome:"Gasto por mês em reais"}
+ gasto:{deg:faixa([5000,500],[10000,1000],[20000,2500],[50000,5000]),regua:["0","5 mil","10 mil","50 mil"],mais:[500,1000,5000],nome:"Gasto por mês em reais"}
 };
 const mil=n=>n>=1000?n/1000+" mil":n;
 const grau=(k,v)=>{const g=TIPO[k].deg;let i=0;while(i<g.length-1&&g[i+1]<=v)i++;return i};
@@ -299,6 +304,7 @@ function pinta(k,origem){ // atualiza número, controle, avião e frase
  if(origem!=="arrasta")r.value=grau(k,V);
  r.style.setProperty("--p",r.value/r.max*100+"%");r.setAttribute("aria-valuetext",fmt(V)+(k==="pontos"?" pontos":" reais por mês"));
  if(k==="pontos"){
+  tela.querySelector("form").classList.toggle("pronto",V>0); // botão fixo no pé da tela só depois de informar pontos
   const d=DEST[R.destino],total=(d[R.classe]||0)*2*R.pessoas,q=R.pessoas>1?` para ${R.pessoas}`:"";
   $("segue").textContent=V?`Continuar com ${fmt(V)} pontos`:"Continuar sem pontos";
   const cena=$("cena"),pc=total?Math.min(100,Math.floor(V/total*100)):V?100:0;
@@ -412,11 +418,12 @@ function resultado(){
 
 function mostra(n,foco=true){
  if(n===4)anoV=typeof R.quando==="number"?Math.min(ANO2,Math.max(ANO1,Math.floor(R.quando/12))):ANO1;
- passo=n;voando=0;const res=n===7;
+ rascunho();passo=n;voando=0;const res=n===7;
  $("linha").style.width=$("aviao").style.left=(n-1)/6*100+"%";
  tela.innerHTML=res?`<div class="top"><button class="volta" id="volta">Voltar</button><span>Resultado</span></div>${resultado()}`
   :`<div class="top">${n>1?'<button class="volta" id="volta">Voltar</button>':"<span></span>"}<span>Pergunta ${n} de 6</span></div><section class="q">${PERG[n-1]()}</section>`;
  if(n===5||n===6){V=R[KS[n-1]]||0;pinta(KS[n-1])}
+ salva();
  if(foco){scrollTo(0,0);tela.querySelector("h1,h2")?.focus({preventScroll:true})}
 }
 // cada tela entra no histórico: o "voltar" do celular volta uma pergunta em vez de sair da página
@@ -426,6 +433,15 @@ const KS=["destino","pessoas","classe","quando","pontos","gasto"];
 const pode=n=>{const i=KS.findIndex(k=>R[k]==null);return i<0?n:Math.min(n,i+1)};
 function vai(n){n=pode(n);guarda();if(lido()!==n)location.hash=nome(n);mostra(n)}
 addEventListener("hashchange",()=>{const n=pode(lido());if(n!==passo)mostra(n)});
+// as respostas ficam só nesta aba do celular: recarregar ou ir ao WhatsApp e voltar não apaga nada
+const GAVETA="raio-x-vem";
+function rascunho(){ // número digitado na tela de pontos ou de gasto vale mesmo sem tocar em "Continuar"
+ if((passo!==5&&passo!==6)||!$("valor"))return;const k=KS[passo-1];
+ if(V||R[k]!=null)R[k]=V;if(passo===6)R.cartao=$("cartao").value}
+function salva(){rascunho();try{sessionStorage.setItem(GAVETA,JSON.stringify(R))}catch{}}
+function abre(){try{const r=JSON.parse(sessionStorage.getItem(GAVETA))||{};
+ if(!DEST[r.destino])return{};if(r.quando!=="livre"&&!(r.quando>base))delete r.quando;if(!CARTOES[r.cartao])delete r.cartao;return r}catch{return{}}}
+addEventListener("pagehide",salva);document.addEventListener("visibilitychange",()=>{if(document.hidden)salva()});
 function guarda(){self.claude?.hot?.snapshot?.(()=>({R,passo}))}
 
 function escolhe(k){if(voando)return;R.destino=k;
@@ -465,7 +481,7 @@ tela.addEventListener("input",e=>{
 tela.addEventListener("focusin",e=>{if(e.target.id==="valor")e.target.select()});
 tela.addEventListener("focusout",e=>{if(e.target.id==="valor")e.target.value=fmt(V)});
 tela.addEventListener("submit",e=>{e.preventDefault();if(passo===5)R.pontos=V;else{R.gasto=V;R.cartao=$("cartao").value}vai(passo+1)});
-const inicio=d=>{if(d?.R){R=d.R;passo=d.passo||1}mostra(pode(d?.R?passo:lido()),false)};
+const inicio=d=>{R=abre();if(d?.R){R=d.R;passo=d.passo||1}mostra(pode(d?.R?passo:lido()),false)};
 self.claude?.hot?.ready?self.claude.hot.ready(inicio):inicio(self.claude?.hot?.data);
 }
 </script>
