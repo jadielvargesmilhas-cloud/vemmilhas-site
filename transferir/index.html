@@ -155,6 +155,17 @@ dialog .jc h3{font-size:25px;margin:18px 0 10px}
 .pg b{display:block;margin:10px 2px 3px;font:700 21px/1.05 var(--serifa);color:var(--claro)}.pg a>span:not(.lp){display:block;padding:0 2px}
 .lp{display:grid;place-items:center;height:58px;border-radius:13px;background:linear-gradient(170deg,#fff,#dfe3ee)}.lp img{max-width:78%;max-height:30px;object-fit:contain}
 summary .lp{display:grid;flex:none;width:92px;height:44px;border-radius:11px;background:linear-gradient(170deg,#fff,#dfe3ee)!important}.nd summary .lp img{max-width:74px;max-height:26px}
+/* foto de cada etapa */
+.cena{position:relative;height:clamp(148px,21vh,200px);margin-bottom:34px;border-radius:24px;border:1px solid rgba(242,194,48,.38);box-shadow:0 20px 44px rgba(3,8,28,.55),inset 0 1px 0 rgba(255,255,255,.2)}
+.cena img{display:block;width:100%;height:100%;object-fit:cover;border-radius:23px}
+.cena::after{content:"";position:absolute;inset:0;border-radius:23px;background:linear-gradient(180deg,transparent 45%,rgba(9,16,42,.72))}
+.cena .selo{position:absolute;z-index:1;left:18px;bottom:-22px;width:58px;height:58px;border-radius:19px;margin:0}
+.c-voo img,.tira.c-voo{object-position:60% 32%}.c-vaga img,.tira.c-vaga{object-position:50% 38%}.c-bonus img,.tira.c-bonus{object-position:50% 32%}.c-quando img,.tira.c-quando{object-position:50% 72%}.c-vence img,.tira.c-vence{object-position:50% 38%}
+.q .liga{border-radius:999px;margin-top:12px;background:#1b2550}
+@media(max-width:699px){body:not(.fim) .foto{filter:brightness(.58)}}
+@media(min-width:700px){.cena{height:230px}.c-voo img{object-position:50% 14%}.c-vence img{object-position:50% 30%}}
+.tira{display:block;width:100%;height:118px;object-fit:cover;border-radius:16px;margin:2px 0 12px}
+.corpo .liga{margin:14px 0 4px}
 /* RODAPÉ PADRÃO DO KIT VEM: bloco idêntico nas 7 páginas. Mudou aqui, mudar em todas. */
 .rodape{margin:36px 0 0;padding:0 18px 34px;background:radial-gradient(270px 150px at 50% 45%,rgba(9,16,42,.78),transparent);text-align:center;font-size:13px;font-weight:500;line-height:21px;color:#F4F1EA;text-shadow:0 1px 8px #050b22,0 0 3px #050b22}
 .rodape .lg{display:block;width:110px;height:62px;margin:0 auto 10px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
@@ -244,9 +255,10 @@ let R={},passo=1,aba="fazer";
 try{R=JSON.parse(sessionStorage.getItem("transfiro")||"{}")||{}}catch{}
 $("rota").insertAdjacentHTML("afterbegin",Array.from({length:N+1},(_,i)=>`<u style="left:${i/N*100}%"></u>`).join(""));
 
-const pergunta=n=>{const p=P[n-1],h=n===1?"h1":"h2";return`<div class="selo">${ic(p.k,34)}</div><${h} tabindex="-1">${p.t}</${h}><p class="sub">${fr(p.s)}</p>
+const pergunta=n=>{const p=P[n-1],h=n===1?"h1":"h2";return`<div class="cena c-${p.k}"><img src="${CJ[p.k][0]}.webp" alt=""><div class="selo">${ic(p.k,30)}</div></div><${h} tabindex="-1">${p.t}</${h}><p class="sub">${fr(p.s)}</p>
  <div class="ops">${p.ops.map(([v,t,a,i])=>`<button class="op" data-k="${p.k}" data-v="${v}" aria-pressed="${R[p.k]===v}"><span>${ic(i,22)}</span><div><b>${t}</b>${a?`<small>${a}</small>`:""}</div></button>`).join("")}</div>
  <button class="fio" data-j="como">${ic("como",20)}Como descobrir</button>
+ ${pede(CJ[p.k][1],CJ[p.k][2])}
  ${n===1?`<p class="nota">${fr("São cinco perguntas. Não pedimos nome, senha nem saldo.")}</p>`:""}`};
 
 // ===== A DECISÃO. Critério da VEM: voo e vaga primeiro, bônus depois. =====
@@ -289,7 +301,7 @@ function abre(k){jan.innerHTML=JANELAS[k]()+'<button class="fechar" data-fecha>F
 jan.addEventListener("click",e=>{const a=e.target.closest("[data-ja]");if(a){abaJa=a.dataset.ja;return abre("ja")}if(e.target===jan||e.target.closest("[data-fecha]"))jan.close()});
 
 const ABAS={
- fazer:()=>{const q=pend(R);return q.length?`<h3>${q.length>1?"Resolva nesta ordem":"Resolva antes"}</h3>${q.map((p,i)=>{const v=R[p.k];return`<details class="in"${i===0?" open":""}><summary><span>${ic(p.k,21)}</span>${p.tit[v]}</summary><div class="corpo"><p>${fr(typeof p.faz==="string"?p.faz:p.faz[v])}</p>${fontes(p.f)}</div></details>`}).join("")}`
+ fazer:()=>{const q=pend(R);return q.length?`<h3>${q.length>1?"Resolva nesta ordem":"Resolva antes"}</h3>${q.map((p,i)=>{const v=R[p.k];return`<details class="in"${i===0?" open":""}><summary><span>${ic(p.k,21)}</span>${p.tit[v]}</summary><div class="corpo"><img class="tira c-${p.k}" src="${CJ[p.k][0]}.webp" alt="" loading="lazy"><p>${fr(typeof p.faz==="string"?p.faz:p.faz[v])}</p>${pede(CJ[p.k][1],CJ[p.k][2])}${fontes(p.f)}</div></details>`}).join("")}`
   :`<h3>Antes de confirmar</h3>${["Vaga vista de novo, agora","Conta nos dois lados com o mesmo CPF","Quantidade certa de pontos","Tela do cadastro no bônus guardada"].map(t=>`<div class="feito">${ic("ok",22)}${t}</div>`).join("")}`},
  ordem:()=>{const v=R.voo==="ok"&&R.quando!=="sem",g=v&&["ok","bon"].includes(R.vaga);return`<h3>A ordem certa</h3><ol class="passos">${[
   ["Escolha o voo","Destino, data e companhia.",v],["Ache a vaga com milhas","No programa que vai receber os pontos.",g],["Veja se há bônus","Faça o cadastro e guarde a tela.",R.bonus==="ok"],
