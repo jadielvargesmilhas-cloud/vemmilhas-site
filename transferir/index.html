@@ -187,6 +187,8 @@ summary .lp{display:grid;flex:none;width:92px;height:44px;border-radius:11px;bac
 .px a::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;margin-top:-6px;border:solid var(--gold);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
 .px a:active{transform:scale(.98)}a.fio{text-decoration:none}
 @media(max-width:374px){.px a{padding:14px 36px 14px 112px}.px b{font-size:20px}.px img{width:104px}}
+.fic{display:grid;gap:10px;margin:14px 0 4px}.fic>span{display:grid;grid-template-columns:42px minmax(0,1fr);gap:13px;align-items:center;line-height:1.4}.fic>span>i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:var(--claro,#ffe28a);background:linear-gradient(150deg,rgba(242,194,48,.26),rgba(242,194,48,.06));box-shadow:inset 0 0 0 1px rgba(242,194,48,.42),inset 0 1px 0 rgba(255,255,255,.18)}.fic>span>span{text-wrap:pretty}
+.ft4 button{position:relative;isolation:isolate;overflow:hidden;min-height:122px;padding:0;display:flex;align-items:flex-end;border-color:rgba(242,194,48,.45);text-align:center;font-weight:600;box-shadow:0 14px 30px rgba(2,6,22,.45)}.ft4 img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform .5s}.ft4 span{width:100%;padding:42px 10px 13px;background:linear-gradient(transparent,rgba(7,13,34,.86) 52%,rgba(7,13,34,.97));color:#fff;text-wrap:balance}.ft4 button:active{transform:scale(.98)}@media(hover:hover){.ft4 button:hover img{transform:scale(1.06)}}
 </style>
 </head>
 <body>
@@ -234,7 +236,7 @@ const P=[
   faz:{meio:"Nas campanhas que lemos, o cadastro era condição para ganhar o bônus. Cadastre-se na página da campanha. Guarde a tela que confirma. Só depois transfira.",
    no:"Veja a página de promoções do programa e a do seu banco. Sem bônus, a mesma transferência rende menos milhas. Só vale quando usar agora economiza mais do que o bônus daria."}},
  {k:"quando",t:"Quando é a viagem?",s:"Vale a data da ida.",
-  ops:[["perto","Em até 3 meses","","quando"],["longe","Daqui a mais de 3 meses","","longe"],["sem","Ainda sem data","","nd"]],
+  ops:[["perto","Em até 3 meses","","quando"],["longe","Mais de 3 meses","","longe"],["sem","Ainda sem data","","nd"]],
   como:"Quanto mais perto da viagem, menos tempo para esperar um bônus. Com a viagem longe e a vaga ainda não vista, o ponto costuma ficar melhor guardado no banco. Lá, você ainda escolhe para qual programa ele vai.",f:[],
   tit:{sem:"Marque a data da viagem"},
   faz:"Sem data, não dá para ver a vaga com milhas. Escolha pelo menos o mês e duas opções de dia."},
@@ -262,6 +264,10 @@ const $=i=>document.getElementById(i),tela=$("tela"),jan=$("janela");
 const ic=(k,t=24)=>`<svg class="i" viewBox="0 0 24 24" width="${t}" height="${t}" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 // quebra o texto pela ideia: cada frase na sua linha
 const fr=t=>t.split(/(?<=[.!?:](?:<\/b>)?)\s+(?=(?:<b>)?[A-ZÀ-Ú“])/).map(x=>`<span class="l">${x}</span>`).join("");
+// cada frase ganha o ícone do assunto dela, sem repetir na mesma lista
+Object.assign(IC,{ponto:"M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM12 7l1.500 3.200 3.500.4-2.600 2.400.7 3.500-3.100-1.800-3.100 1.800.7-3.500L7 10.600l3.500-.4z",doc:"M6 3h8.500L19 7.500V21H6zM14 3v5h5M9 13h6.500M9 17h4.500",nao:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.700 5.700l12.600 12.600",gente:"M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.500 20.500c.6-4 3.700-6 7.500-6s6.900 2 7.500 6",troca:"M4 9h14M14 5l4 4-4 4M20 16H6M10 12l-4 4 4 4"});
+const AS=[["nao",/n[ãa]o (pode ser )?cancel|definitiva|estorno|programa errado|n[ãa]o (d[áa]|podem servir)/i],["gente",/titular|mesma pessoa|CPF/i],["troca",/outros programas|datas pr[óo]ximas|segunda data|Transfira s[óo]/i],["doc",/cadastr|regulamento|extrato|guarde|aceitar/i],["pressa",/espere|dias?\b|horas?\b|demora|prazo|meses|v[ée]spera/i],["bonus",/b[ôo]nus|campanha|promo[çc]/i],["vaga",/vaga|lugares|assento|tarifa/i],["como",/procure|veja|abra|busca|olhe/i],["quando",/\bdata|\bm[êe]s\b/i],["voo",/voo|destino|companhia|viagem|parceira/i],["ponto",/pontos?|milhas/i],["sai",/transfer/i]];
+const fic=t=>{const u=new Set();return`<span class="fic">${(Array.isArray(t)?t:t.split(/(?<=[.!?](?:<\/b>)?)\s+(?=(?:<b>)?[A-ZÀ-Ú“])/)).map(x=>{const k=(AS.find(([k,e])=>!u.has(k)&&e.test(x))||AS.find(([k,e])=>e.test(x))||["ok"])[0];u.add(k);return`<span><i>${ic(k,21)}</i><span>${x}</span></span>`}).join("")}</span>`};
 const ext=([t,u])=>`<a class="link" href="${u}" target="_blank" rel="noopener">${t}${ic("sai",18)}</a>`;
 const fontes=f=>f.length?`<div class="fonte">Fonte oficial:${f.map(x=>`<a href="${F[x][1]}" target="_blank" rel="noopener">${F[x][0]}</a>`).join("")}</div>`:"";
 let R={},passo=1,aba="fazer";
@@ -314,13 +320,13 @@ function abre(k){jan.innerHTML=JANELAS[k]()+'<button class="fechar" data-fecha>F
 jan.addEventListener("click",e=>{const a=e.target.closest("[data-ja]");if(a){abaJa=a.dataset.ja;return abre("ja")}if(e.target===jan||e.target.closest("[data-fecha]"))jan.close()});
 
 const ABAS={
- fazer:()=>{const q=pend(R);return q.length?`<h3>${q.length>1?"Resolva nesta ordem":"Resolva antes"}</h3>${q.map((p,i)=>{const v=R[p.k];return`<details class="in"${i===0?" open":""}><summary><span>${ic(p.k,21)}</span>${p.tit[v]}</summary><div class="corpo"><img class="tira c-${p.k}" src="${CJ[p.k][0]}.webp" alt="" loading="lazy"><p>${fr(typeof p.faz==="string"?p.faz:p.faz[v])}</p>${pede(CJ[p.k][1],CJ[p.k][2])}${fontes(p.f)}</div></details>`}).join("")}`
+ fazer:()=>{const q=pend(R);return q.length?`<h3>${q.length>1?"Resolva nesta ordem":"Resolva antes"}</h3>${q.map((p,i)=>{const v=R[p.k];return`<details class="in"${i===0?" open":""}><summary><span>${ic(p.k,21)}</span>${p.tit[v]}</summary><div class="corpo"><img class="tira c-${p.k}" src="${CJ[p.k][0]}.webp" alt="" loading="lazy">${fic(typeof p.faz==="string"?p.faz:p.faz[v])}${pede(CJ[p.k][1],CJ[p.k][2])}${fontes(p.f)}</div></details>`}).join("")}`
   :`<h3>Antes de confirmar</h3>${["Vaga vista de novo, agora","Conta nos dois lados com o mesmo CPF","Quantidade certa de pontos","Tela do cadastro no bônus guardada"].map(t=>`<div class="feito">${ic("ok",22)}${t}</div>`).join("")}`},
  ordem:()=>{const v=R.voo==="ok"&&R.quando!=="sem",g=v&&["ok","bon"].includes(R.vaga);return`<h3>A ordem certa</h3><ol class="passos">${[
   ["Escolha o voo","Destino, data e companhia.",v],["Ache a vaga com milhas","No programa que vai receber os pontos.",g],["Veja se há bônus","Faça o cadastro e guarde a tela.",R.bonus==="ok"],
   ["Confira o titular","As duas contas precisam ser da mesma pessoa."],["Olhe a vaga de novo","E transfira só o que vai usar."],["Emita quando os pontos caírem","A vaga não fica guardada para você."]]
   .map(([t,s,f],i)=>`<li${f?' class="f"':""}><i>${f?ic("ok",20):i+1}</i><div><b>${t}</b><span>${s}</span></div></li>`).join("")}</ol>`},
- regras:()=>REGRAS.map(([t,l])=>`<h3>${t}</h3>${l.map(([n,i,x,f])=>`<details class="nd"><summary><span class="lp"><img src="${LG[n]}" alt=""></span>${n}</summary><div class="corpo">${x.map(y=>`<span class="l">${y}</span>`).join("")}${fontes(f)}</div></details>`).join("")}`).join("")
+ regras:()=>REGRAS.map(([t,l])=>`<h3>${t}</h3>${l.map(([n,i,x,f])=>`<details class="nd"><summary><span class="lp"><img src="${LG[n]}" alt=""></span>${n}</summary><div class="corpo">${fic(x)}${fontes(f)}</div></details>`).join("")}`).join("")
 };
 const px=l=>`<section class="px"><h2>A VEM pode fazer por você</h2><div>${l.map(([f,b,s,m])=>`<a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(m)}"><img src="${f}.webp" alt=""><b>${b}</b><small>${s}</small></a>`).join("")}</div></section><a class="fio" href="https://vemmilhas.com.br/ferramentas/">Ver as outras ferramentas</a>`;
 const RF={verde:"p-aviao",amarelo:"p-saguao",vermelho:"p-cofre"};
@@ -332,7 +338,7 @@ function resultado(){
  <div class="folha" id="folha" role="tabpanel">${ABAS[aba]()}</div>
  <a class="ouro" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(textoWa())}">Quero ajuda para decidir</a>
  <p class="nota">${fr("As suas respostas vão escritas na mensagem. Você lê antes de enviar.")}</p>
- <div class="par"><button data-j="ja">Já transferi. E agora?</button><button data-j="limites">Fontes e limites</button><button id="mudar">Mudar uma resposta</button><button id="novo">Fazer de novo</button></div>
+ <div class="par ft4"><button data-j="ja"><img src="p-celular.webp" alt="" loading="lazy" style="object-position:50% 35%"><span>Já transferi. E agora?</span></button><button data-j="limites"><img src="p-lupa.webp" alt="" loading="lazy" style="object-position:50% 45%"><span>Fontes e limites</span></button><button id="mudar"><img src="p-lista.webp" alt="" loading="lazy" style="object-position:40% 40%"><span>Mudar uma resposta</span></button><button id="novo"><img src="p-hora.webp" alt="" loading="lazy" style="object-position:60% 55%"><span>Fazer de novo</span></button></div>
  ${px([["p-poltrona","Achar a vaga com milhas","Na sua data e para todas as pessoas","vaga"],["p-programa","Escolher o programa certo","Antes de transferir, porque não tem volta","programa"],["p-mala","Emitir com acompanhamento","Da compra até a volta para casa","emitir"]].map(([f,b,s,k])=>[f,b,s,textoWa({vaga:"Quero que a VEM procure a vaga com milhas.",programa:"Quero saber para qual programa mandar os meus pontos.",emitir:"Quero emitir com o acompanhamento da VEM."}[k])]))}</section>`;
 }
 
