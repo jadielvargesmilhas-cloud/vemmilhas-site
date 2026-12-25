@@ -232,6 +232,14 @@ button.liga{width:100%;cursor:pointer}
 .top .onde{margin-left:auto;margin-right:12px;white-space:nowrap}.top .onde small{font-size:inherit}.prox{min-height:48px;padding:0 18px;border:0;border-radius:24px;background:linear-gradient(180deg,#ffdf74,#f2c230 55%,#dfa81a);color:#0b1430;font-weight:700;font-size:15.5px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 26px -10px rgba(242,194,48,.6)}.prox:active{transform:scale(.97)}
 @media(max-width:430px){.top .onde small{display:none}.top .volta{padding-inline:14px;font-size:14.5px}.prox{padding:0 14px;font-size:14.5px}.top .onde{margin-right:9px;font-size:14px}}
 .par.ft4 button{position:relative;isolation:isolate;overflow:hidden;min-height:122px;padding:0;display:flex;align-items:flex-end;border-color:rgba(242,194,48,.45);text-align:center;font-weight:600;box-shadow:0 14px 30px rgba(2,6,22,.45)}.ft4 img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform .5s}.ft4 span{width:100%;padding:42px 10px 13px;background:linear-gradient(transparent,rgba(7,13,34,.86) 52%,rgba(7,13,34,.97));color:#fff;text-wrap:balance}.ft4 button:active{transform:scale(.98)}@media(hover:hover){.ft4 button:hover img{transform:scale(1.06)}}
+/* letra dos botões com foto: maior */
+.ft4 button span{font-size:19px;font-weight:700;line-height:1.18;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(4,8,24,.9);padding-inline:10px}.ft4 button, .par.ft4 button{min-height:144px}
+@media(min-width:560px){.ft4 button span{font-size:22px}.ft4 button, .par.ft4 button{min-height:164px}}@media(max-width:350px){.ft4 button span{font-size:17px}}
+/* ícone em cada aba */
+.abas button{display:flex;align-items:center;justify-content:center;gap:9px}.abas button svg{flex:none}
+.abas.t2 button{min-height:54px;font-size:16px}.abas.t3 button{flex-direction:column;gap:4px;min-height:64px;padding:7px 2px}
+@media(min-width:560px){.abas.t3 button{flex-direction:row;gap:8px;min-height:54px;font-size:15px}}
+@media(max-width:374px){.abas.t2 button{font-size:13.5px;gap:6px}.abas.t2 svg{width:17px}}
 </style>
 </head>
 <body>
@@ -264,7 +272,8 @@ const nb=n=>n.toLocaleString("pt-BR"),rs=n=>"R$\u00a0"+nb(n);
 window.torreDemo={CONTAS,VIAGEM,TOTAL,SIM,CUSTO,PAGO,ECO,PCT};
 
 const IC={inicio:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",carteira:"M3 7h16v12H3zM3 7l11-4v4M19 11h2v4h-5a2 2 0 0 1 0-4z",ofertas:"M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.500S10 2.500 12 7c2-4.500 5-4 5-2.500S15 7 12 7",viagens:"M21 15l-8-4V4.500a1.500 1.500 0 0 0-3 0V11l-8 4v2l8-2v4l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-4l8 2z",
- sino:"M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4",ok:"M5 12.5l4.5 4.5L19 7.5",nd:"M6 12h.01M12 12h.01M18 12h.01",relogio:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",lupa:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"};
+ sino:"M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4",ok:"M5 12.5l4.5 4.5L19 7.5",nd:"M6 12h.01M12 12h.01M18 12h.01",relogio:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",lupa:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5",pessoa:"M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 3.600-6 8-6s8 2 8 6",programa:"M3 6h18v12H3zM3 10h18M7 15h4",hoje:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 9v6M14 9v6",sem:"M4 12h15M13 6l6 6-6 6",falta:"M4 6l1.500 1.500L8 5M4 12l1.500 1.500L8 11M4 18l1.500 1.500L8 17M12 6h8M12 12h8M12 18h8",resultado:"M4 20V4M4 20h16M8 16v-4M12.500 16V9M17 16V6"};
+const ICA={jornada:"falta",resultado:"resultado",pessoa:"pessoa",programa:"programa",vencer:"relogio",hoje:"hoje",sem:"sem",com:"ofertas"};
 const LG={Livelo:"livelo.svg",Esfera:"esfera.webp","LATAM Pass":"latam.webp",Smiles:"smiles.webp","Azul Fidelidade":"azul.webp"};
 const $=i=>document.getElementById(i),tela=$("tela"),jan=$("janela");
 const ic=(k,t=24)=>`<svg class="i" viewBox="0 0 24 24" width="${t}" height="${t}" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
@@ -281,7 +290,7 @@ const limpa=o=>{for(const k in OP)if(OP[k].includes(o?.[k]))S[k]=o[k]};
 try{limpa(JSON.parse(sessionStorage.getItem("torre-demo")||"{}"))}catch{}
 $("rota").insertAdjacentHTML("afterbegin",Array.from({length:N+1},(_,i)=>`<u style="left:${i/N*100}%"></u>`).join(""));
 
-const abas=(k,l)=>`<div class="abas" role="tablist">${l.map(([v,t])=>`<button role="tab" data-s="${k}" data-v="${v}" aria-selected="${S[k]===v}">${t}</button>`).join("")}</div>`;
+const abas=(k,l)=>`<div class="abas t${l.length}" role="tablist">${l.map(([v,t])=>`<button role="tab" data-s="${k}" data-v="${v}" aria-selected="${S[k]===v}">${ic(ICA[v],20)}<span>${t}</span></button>`).join("")}</div>`;
 const conta=(p,nome,det,n,un="")=>`<div class="ct">${p}<div><b>${nome}</b><small>${det}</small></div><strong>${n}${un?`<small>${un}</small>`:""}</strong></div>`;
 
 // ===== AS 4 TELAS =====

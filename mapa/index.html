@@ -66,9 +66,18 @@ dialog[open]{animation:sobe .35s cubic-bezier(.2,.8,.2,1)}
 @media(min-width:700px){dialog{margin:auto;border-bottom:1px solid var(--fio);border-radius:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .pal{position:relative;height:clamp(400px,112vw,500px)}
-.pal>img{position:absolute;left:50%;top:-11%;width:auto;height:132%;max-width:none;translate:-50% 0;-webkit-mask:linear-gradient(#000 52%,transparent 80%);mask:linear-gradient(#000 52%,transparent 80%)}
+.glb{position:absolute;left:50%;top:7%;height:122%;aspect-ratio:1;translate:-50% 0}.glb>*{position:absolute;inset:0;width:100%;height:100%}
+.glb img{-webkit-mask:linear-gradient(#000 56%,transparent 78%);mask:linear-gradient(#000 56%,transparent 78%)}.glb svg{overflow:visible;-webkit-mask:linear-gradient(#000 60%,transparent 74%);mask:linear-gradient(#000 60%,transparent 74%)}
+.glb .rl,.glb .rg{fill:none;stroke-linecap:round}.glb .rl{stroke:#ffdf74;stroke-width:2.600}.glb .rg{stroke:#f2c230;stroke-width:8;opacity:.4;filter:url(#bri)}
+.glb g.r{transition:opacity 1.600s}.glb .pt{fill:#fff3c4}.glb .on{fill:none;stroke:#ffdf74;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:on 1.800s ease-out infinite}@keyframes on{from{transform:scale(.6);opacity:1}to{transform:scale(3.400);opacity:0}}
+/* placar de aeroporto: letras que giram */
+.pla{position:absolute;z-index:3;left:0;top:0;padding:7px 9px 9px;border-radius:12px;background:linear-gradient(180deg,#1a2038,#0a0f22);border:1px solid rgba(242,194,48,.55);box-shadow:0 16px 34px rgba(0,3,16,.7),inset 0 1px 0 rgba(255,255,255,.16);opacity:0;transition:opacity .45s;pointer-events:none}.pla.ve{opacity:1}
+.pla small{display:block;margin:0 0 6px 1px;font-size:12px;line-height:1;font-weight:600;letter-spacing:.09em;color:#c9d2f2}
+.pla>div{display:flex;gap:2px;perspective:260px}
+.pla i{position:relative;display:grid;place-items:center;width:17px;height:26px;border-radius:3px;background:linear-gradient(#232a46 49%,#05080f 49% 52%,#1a2038 52%);color:#ffd95e;font:700 17px/1 Montserrat,sans-serif;font-style:normal;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+@media(min-width:700px){.pla i{width:23px;height:35px;font-size:23px;border-radius:4px}.pla>div{gap:3px}.pla small{font-size:13px;margin-bottom:8px}.pla{padding:10px 12px 12px;border-radius:15px}}
 .pal::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,20,48,.35),transparent 20%,transparent 45%,rgba(11,20,48,.9) 88%,var(--bg))}
-.tit{position:relative;z-index:2;margin-top:-116px;padding:0 18px}
+.tit{position:relative;z-index:2;margin-top:-52px;padding:0 18px}
 h1{font-size:clamp(44px,12.4vw,76px)}.tit p{margin-top:12px;color:var(--mute)}
 .col{padding:0 18px}
 .abas{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px -18px 0;padding:12px 18px;background:linear-gradient(180deg,var(--bg) 82%,transparent)}
@@ -103,7 +112,7 @@ h1{font-size:clamp(44px,12.4vw,76px)}.tit p{margin-top:12px;color:var(--mute)}
 .fer li::before{content:counter(n);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff3c4,#f2c230 48%,#b9800c);color:#3a2600;font:600 22px Corm,serif;font-variant-numeric:lining-nums;box-shadow:0 5px 14px rgba(0,0,0,.5)}
 .fer .no{margin-top:12px;font-size:13.5px;color:var(--mute)}
 .fim{margin-top:30px}
-@media(min-width:960px){.tela{overflow:visible}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);max-width:1360px;margin:0 auto}.esq{position:sticky;top:0;height:100vh;min-height:640px}.pal{height:78%;overflow:visible}.pal>img{top:-6vh;height:auto;width:min(124%,108vh);-webkit-mask-image:linear-gradient(#000 46%,transparent 74%);mask-image:linear-gradient(#000 46%,transparent 74%)}.tit{padding:0 40px;margin-top:-130px}.col{padding:60px 40px 0}.abas{margin:0 -10px;padding:14px 10px}.topo{padding:18px 40px}}
+@media(min-width:960px){.tela{overflow:visible}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);max-width:1360px;margin:0 auto}.esq{position:sticky;top:0;height:100vh;min-height:640px}.pal{height:78%;overflow:visible}.glb{top:1vh;height:auto;width:min(118%,98vh)}.pal::after{display:none}.tit{padding:0 40px;margin-top:-130px}.col{padding:60px 40px 0}.abas{margin:0 -10px;padding:14px 10px}.topo{padding:18px 40px}}
 /* RODAPÉ PADRÃO DO KIT VEM: bloco idêntico nas 7 páginas. Mudou aqui, mudar em todas. */
 .rodape{margin:36px 0 0;padding:0 18px 34px;background:radial-gradient(270px 150px at 50% 45%,rgba(9,16,42,.78),transparent);text-align:center;font-size:13px;font-weight:500;line-height:21px;color:#F4F1EA;text-shadow:0 1px 8px #050b22,0 0 3px #050b22}
 .rodape .lg{display:block;width:96px;height:54px;margin:0 auto 10px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
@@ -139,13 +148,16 @@ h1{font-size:clamp(44px,12.4vw,76px)}.tit p{margin-top:12px;color:var(--mute)}
 .vx{display:grid;padding:16px 20px 0;text-align:center;font-size:16px;line-height:1.45}.vx .l,.viv .no .l,.viv details .l{text-wrap:balance}.vx p{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}[data-s="1"] [data-t="1"],[data-s="2"] [data-t="2"],[data-s="3"] [data-t="3"]{opacity:1;visibility:visible;transition:opacity .5s .15s}
 .vb{padding:18px 16px 18px;text-align:center}.viv .ouro{position:relative;overflow:hidden}.viv .ouro::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%);translate:-100% 0;animation:bri 5s infinite}@keyframes bri{0%,60%{translate:-100% 0}100%{translate:100% 0}}
 .viv .no{margin-top:14px;font-size:14px;color:var(--mute)}.viv details{margin-top:8px;font-size:14px;color:var(--mute)}.viv summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--claro);text-decoration:underline;text-underline-offset:4px;list-style:none}.viv summary::-webkit-details-marker{display:none}.viv details p{padding-bottom:6px}
+/* letra dos botões com foto: maior */
+.vid.ft span{font-size:19px;font-weight:700;line-height:1.18;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(4,8,24,.9);padding-inline:10px}.vid.ft{min-height:144px}
+@media(min-width:560px){.vid.ft span{font-size:22px}.vid.ft{min-height:164px}}@media(max-width:350px){.vid.ft span{font-size:17px}}
 </style>
 </head>
 <body>
 <div class="tela"><main>
 <div class="esq">
 <header class="topo"><a class="volta" href="https://vemmilhas.com.br/ferramentas/">‹ Voltar ao Kit</a><img src="logo-vem.webp" alt="VEM" width="440" height="248"></header>
-<div class="pal"><img src="p-globo.webp" width="1400" height="1400" alt="A Terra vista do espaço, com rotas douradas saindo do Brasil"></div>
+<div class="pal"><div class="glb" id="gl"><img src="p-terra-hd.webp" width="1400" height="1400" alt="A Terra vista do espaço, com rotas douradas saindo do Brasil"><svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><filter id="bri" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs><g id="rt"></g><g id="av" opacity="0"><circle r="15" fill="#f2c230" opacity=".55" filter="url(#bri)"/><path transform="rotate(90) scale(1.15) translate(-12 -12)" fill="#fff3c4" d="M12 2c.9 0 1.600.8 1.600 1.800v5.400L22 14.400v1.900l-8.400-2.600v4.900l2.400 1.800v1.500L12 20.800l-4 1.100v-1.500l2.400-1.800v-4.900L2 16.300v-1.900l8.400-5.200V3.800C10.400 2.800 11.100 2 12 2z"/></g></svg></div><div class="pla" id="pla" aria-hidden="true"><small></small><div></div></div></div>
 <div class="tit"><h1>Até onde os seus pontos chegam</h1><p>Toque no programa que você tem.<br>Preço por pessoa, só ida, mais taxas.</p></div>
 </div>
 <div class="col">
@@ -185,6 +197,31 @@ const cap=(f,t)=>`<div class="cap"><img src="${f}.webp" alt=""><h2 id="jt">${t}<
 const J={
  antes:()=>cap("p-embarque","Antes de usar os pontos")+`<div class="jc"><ul class="ps"><li>Transferência de pontos não tem volta. Primeiro veja o voo com lugar.</li><li>Todo preço em pontos tem taxas de embarque à parte.</li><li>Nem sempre a milha compensa. Às vezes é melhor pagar em dinheiro e guardar os pontos.</li></ul>`+fe,
  fontes:()=>cap("p-aviao","Fontes e limites")+`<div class="jc"><ul class="ps"><li>LATAM Pass: tabela oficial em vigor desde 23/11/2026, lida em 24/12/2026.</li><li>Iberia: valor publicado pelos sites Passageiro de Primeira e Melhores Destinos em 2026, conferido em 06/12/2026.</li><li>Livelo: paridade pelo site Pontos pra Voar. Campanhas pelos sites Melhores Destinos e Cartões e Viagens, em novembro de 2026.</li><li>AwardTool: testado em 24/12/2026.</li><li>Preços e vagas podem mudar sem aviso.</li></ul><div class="ft">${ln("LATAM Pass, regras de resgate","https://latampass.latam.com/br/pt/regras-de-resgate")}</div>`+fe};
+// GLOBO: uma rota por vez; o placar começa na cidade de saída e gira até a de chegada
+{const L0=-1,G0=-28,R=406.7,rd=Math.PI/180,C={SALVADOR:[-12.9,-38.4],"SÃO PAULO":[-23.5,-46.6],LISBOA:[38.7,-9.1],MIAMI:[25.8,-80.2],ROMA:[41.9,12.5],"NOVA YORK":[40.7,-73.9],PARIS:[48.9,2.4],MADRI:[40.4,-3.7]};
+const ROTAS=[["SALVADOR","LISBOA"],["SÃO PAULO","MIAMI"],["SÃO PAULO","ROMA"],["SÃO PAULO","NOVA YORK"],["SALVADOR","PARIS"],["SÃO PAULO","MADRI"]];
+const v3=([a,b])=>{a*=rd;b=(b-G0)*rd;const l=L0*rd,x=Math.cos(a)*Math.sin(b),y=Math.sin(a),z=Math.cos(a)*Math.cos(b);return[x,y*Math.cos(l)-z*Math.sin(l),y*Math.sin(l)+z*Math.cos(l)]},xy=q=>[500+q[0]*R,500-q[1]*R];
+const arco=(a,b)=>{const p=v3(C[a]),q=v3(C[b]),w=Math.acos(p.reduce((s,n,i)=>s+n*q[i],0));let d="";for(let i=0;i<=60;i++){const t=i/60,h=1+.2*w*Math.sin(Math.PI*t),k=p.map((n,j)=>(Math.sin((1-t)*w)*n+Math.sin(t*w)*q[j])/Math.sin(w)*h);d+=(i?"L":"M")+xy(k).map(n=>n.toFixed(1))}return d};
+const pal=document.querySelector(".pal"),gl=$("gl"),rt=$("rt"),av=$("av"),pla=$("pla"),cs=pla.lastChild,N=9,AZ="ABCDEGHIKLMNOPRSTUVZ",calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
+cs.innerHTML="<i></i>".repeat(N);let vez=0,vivo=false,corre=0;
+const meio=s=>" ".repeat(Math.floor((N-s.length)/2)).concat(s).padEnd(N),poe=(e,c)=>{e.textContent=c},escreve=s=>[...meio(s)].forEach((c,i)=>poe(cs.children[i],c));
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+function lugar(b){const[x,y]=xy(v3(C[b])),g=gl.getBoundingClientRect(),p=pal.getBoundingClientRect(),w=pla.offsetWidth,h=pla.offsetHeight,X=g.left-p.left+x/1000*g.width,Y=g.top-p.top+y/1000*g.height,e=Math.max(8,8-p.left),d=Math.min(p.width-8,document.documentElement.clientWidth-p.left-8);
+ pla.style.left=Math.min(Math.max(X-w/2,e),d-w)+"px";pla.style.top=Math.max(Y-h-14,document.querySelector(".topo").getBoundingClientRect().bottom-p.top-6)+"px"}
+async function gira(s){const f=[...meio(s)];await Promise.all(f.map(async(c,i)=>{const e=cs.children[i];if(c===" "&&e.textContent.trim()==="")return;const n=7+i*2;for(let k=0;k<=n;k++){poe(e,k===n?c:AZ[Math.random()*AZ.length|0]);e.animate([{transform:"rotateX(-88deg)",filter:"brightness(.5)"},{transform:"none",filter:"none"}],{duration:70,easing:"ease-out"});await espera(74)}}))}
+async function voo(meu){const[a,b]=ROTAS[vez++%ROTAS.length],d=arco(a,b),[p,q]=[a,b].map(k=>xy(v3(C[k])));
+ const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","r");g.innerHTML=`<path class="rg" d="${d}"/><path class="rl" d="${d}"/><circle class="pt" cx="${p[0]}" cy="${p[1]}" r="6"/><circle class="on" cx="${p[0]}" cy="${p[1]}" r="8"/>`;
+ [...rt.children].forEach((o,i,l)=>{o.style.opacity=i===l.length-1?.3:0;if(i<l.length-1)setTimeout(()=>o.remove(),1700)});rt.append(g);
+ const ls=g.querySelectorAll("path"),l=ls[1],T=l.getTotalLength();ls.forEach(o=>{o.style.strokeDasharray=T;o.style.strokeDashoffset=T});
+ pla.firstChild.textContent="PARTIDA";escreve(a);lugar(b);pla.classList.add("ve");await espera(1100);if(meu!==corre)return;
+ av.setAttribute("opacity",1);const t0=performance.now(),D=2400;
+ await new Promise(r=>{const f=n=>{if(meu!==corre)return r();let t=Math.min(1,(n-t0)/D);t=t<.5?2*t*t:1-(2-2*t)**2/2;const s=T*t,m=l.getPointAtLength(s),k=l.getPointAtLength(Math.max(0,s-3)),j=l.getPointAtLength(Math.min(T,s+3));ls.forEach(o=>o.style.strokeDashoffset=T-s);av.setAttribute("transform",`translate(${m.x} ${m.y}) rotate(${Math.atan2(j.y-k.y,j.x-k.x)/rd})`);t<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
+ if(meu!==corre)return;av.setAttribute("opacity",0);g.insertAdjacentHTML("beforeend",`<circle class="pt" cx="${q[0]}" cy="${q[1]}" r="7"/><circle class="on" cx="${q[0]}" cy="${q[1]}" r="8"/>`);
+ await gira(b);if(meu!==corre)return;pla.firstChild.textContent="CHEGADA";await espera(2300);if(meu!==corre)return;pla.classList.remove("ve");await espera(500)}
+async function anda(){const meu=++corre;while(vivo&&meu===corre)await voo(meu)}
+const liga=()=>{const n=noAr&&!document.hidden;if(n===vivo)return;vivo=n;if(n)anda();else{corre++;rt.innerHTML="";av.setAttribute("opacity",0);pla.classList.remove("ve")}};let noAr=false;
+if(calmo){rt.innerHTML=ROTAS.map(([a,b])=>{const q=xy(v3(C[b]));return`<path class="rl" d="${arco(a,b)}"/><circle class="pt" cx="${q[0]}" cy="${q[1]}" r="6"/>`}).join("");pla.remove()}
+else{new IntersectionObserver(x=>{noAr=x[0].isIntersecting;liga()},{threshold:.15}).observe(pal);document.addEventListener("visibilitychange",liga);addEventListener("resize",()=>vez&&lugar(ROTAS[(vez-1)%ROTAS.length][1]))}}
 // demonstração do mapa: anda sozinha enquanto aparece na tela; o toque da pessoa manda
 {const v=$("viv");let t,meu=false,ve=false;const poe=n=>{v.dataset.s=n;v.querySelectorAll(".vs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===String(n)))},roda=()=>{clearInterval(t);const a=ve&&!meu&&!matchMedia("(prefers-reduced-motion:reduce)").matches;v.classList.toggle("auto",a);if(a)t=setInterval(()=>poe(+v.dataset.s%3+1),5500)};
  v.querySelector(".vs").onclick=e=>{const b=e.target.closest("button");if(b){meu=true;roda();poe(b.dataset.s)}};new IntersectionObserver(x=>{const n=x[0].isIntersecting;if(n!==ve){ve=n;roda()}},{threshold:.35}).observe(v)}
