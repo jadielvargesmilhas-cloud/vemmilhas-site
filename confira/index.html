@@ -137,6 +137,8 @@ dialog h3{font-size:23px;margin:20px 0 6px}
 @media(min-width:700px){dialog{margin:auto;border-bottom:1px solid var(--fio);border-radius:28px}}
 footer{text-align:center;font-size:13px;color:var(--ink);text-shadow:0 1px 8px #050b22,0 0 3px #050b22;margin-top:34px;line-height:1.8}
 footer img{height:22px;width:auto;vertical-align:middle}
+footer .lg{display:block;height:62px;width:auto;margin:0 auto 6px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+footer .rt{height:30px;width:auto;vertical-align:middle;margin-left:5px;filter:drop-shadow(0 0 10px rgba(255,190,30,.5))}
 </style>
 </head>
 <body>
@@ -146,7 +148,7 @@ footer img{height:22px;width:auto;vertical-align:middle}
 <div class="brand"><img src="logo-vem.webp" alt="VEM, Viagens e Experiências com Milhas" width="440" height="248"><b>Confira antes de pagar</b></div>
 <div class="rota" id="rota" aria-hidden="true"><i id="linha"></i><svg id="aviao" viewBox="0 0 24 24"><path d="M22 12c0-.9-.8-1.6-1.8-1.6h-5.4L9.6 2H7.7l2.6 8.4H5.4L3.6 8H2.1l1.1 4-1.1 4h1.5l1.8-2.4h4.9L7.7 22h1.9l5.2-8.4h5.4c1 0 1.8-.7 1.8-1.6z"/></svg></div>
 <div id="tela"></div>
-<footer>Viagens &amp; Experiências com Milhas<br>Método <img src="rota.webp" alt="ROTA" width="465" height="145"><br>Agência cadastrada no Cadastur<br>@jadielvarges</footer>
+<footer><img class="lg" src="logo-vem.webp" alt="VEM" width="440" height="248">Viagens &amp; Experiências com Milhas<br>Método <img class="rt" src="rota-ouro.webp" alt="ROTA" width="620" height="193"><br>Agência cadastrada no Cadastur<br>@jadielvarges</footer>
 </main>
 <dialog id="janela" aria-labelledby="jt"></dialog>
 
