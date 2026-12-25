@@ -158,6 +158,17 @@ dialog .jc h3{font-size:25px;margin:18px 0 10px}
 .pg b{display:block;margin:10px 2px 3px;font:700 21px/1.05 var(--serifa);color:var(--claro)}.pg a>span:not(.lp){display:block;padding:0 2px}
 .lp{display:grid;place-items:center;height:58px;border-radius:13px;background:linear-gradient(170deg,#fff,#dfe3ee)}.lp img{max-width:78%;max-height:30px;object-fit:contain}
 summary .lp{display:grid;flex:none;width:92px;height:44px;border-radius:11px;background:linear-gradient(170deg,#fff,#dfe3ee)!important}.nd summary .lp img{max-width:74px;max-height:26px}
+/* foto de cada etapa */
+.cena{position:relative;height:clamp(148px,21vh,200px);margin-bottom:34px;border-radius:24px;border:1px solid rgba(242,194,48,.38);box-shadow:0 20px 44px rgba(3,8,28,.55),inset 0 1px 0 rgba(255,255,255,.2)}
+.cena img{display:block;width:100%;height:100%;object-fit:cover;border-radius:23px}
+.cena::after{content:"";position:absolute;inset:0;border-radius:23px;background:linear-gradient(180deg,transparent 45%,rgba(9,16,42,.72))}
+.cena .selo{position:absolute;z-index:1;left:18px;bottom:-22px;width:58px;height:58px;border-radius:19px;margin:0}
+.q .liga{border-radius:999px;margin-top:12px;background:#1b2550}
+@media(max-width:699px){body:not(.fim) .foto{filter:brightness(.58)}}
+@media(min-width:700px){.cena{height:230px}}
+.tira{display:block;width:100%;height:118px;object-fit:cover;border-radius:16px;margin:2px 0 12px}
+.corpo .liga{margin:14px 0 4px}
+.c-preco img,.tira.c-preco{object-position:50% 22%}.c-perfil img,.tira.c-perfil{object-position:50% 14%}.c-pressa img,.tira.c-pressa{object-position:50% 34%}.c-contrato img,.tira.c-contrato{object-position:50% 24%}
 /* RODAPÉ PADRÃO DO KIT VEM: bloco idêntico nas 7 páginas. Mudou aqui, mudar em todas. */
 .rodape{margin:36px 0 0;padding:0 18px 34px;background:radial-gradient(270px 150px at 50% 45%,rgba(9,16,42,.78),transparent);text-align:center;font-size:13px;font-weight:500;line-height:21px;color:#F4F1EA;text-shadow:0 1px 8px #050b22,0 0 3px #050b22}
 .rodape .lg{display:block;width:110px;height:62px;margin:0 auto 10px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
@@ -166,6 +177,20 @@ summary .lp{display:grid;flex:none;width:92px;height:44px;border-radius:11px;bac
 .rodape .mr img{display:block;width:96px;height:30px;filter:drop-shadow(0 0 10px rgba(255,190,30,.45))}
 .rodape small{display:block;margin-top:14px;font-size:12px;line-height:19px;color:#b9c1dc;text-wrap:balance}
 .rodape small i{display:block;font-style:normal}
+
+a.volta{display:inline-flex;align-items:center;text-decoration:none}
+/* foto em cada pergunta e no resultado */
+.rf{position:relative;height:200px;margin:0 0 -74px;border-radius:26px;overflow:hidden;-webkit-mask:linear-gradient(#000 52%,transparent);mask:linear-gradient(#000 52%,transparent)}
+.rf img{width:100%;height:100%;object-fit:cover}
+.farol,.anel{position:relative;z-index:1}
+.rf+.anel{margin-top:-60px}.rf+.anel::before{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#1d2c6b,#0a1233 72%);box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.px{margin-top:34px;text-align:left}.px h2,.res .px h2{margin:0 0 14px;font-size:30px;text-align:center}.px div{display:grid;gap:12px}
+.px a{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:112px;padding:16px 44px 16px 136px;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,#263878,#0e183c 65%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(242,194,48,.38),0 16px 36px -20px #000;text-decoration:none;color:var(--ink)}
+.px img{position:absolute;left:0;top:0;width:128px;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,#000 62%,transparent);mask:linear-gradient(90deg,#000 62%,transparent)}
+.px b{display:block;font:700 22px/1.05 var(--serifa)}.px small{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.px a::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;margin-top:-6px;border:solid var(--gold);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.px a:active{transform:scale(.98)}a.fio{text-decoration:none}
+@media(max-width:374px){.px a{padding:14px 36px 14px 112px}.px b{font-size:20px}.px img{width:104px}}
 </style>
 </head>
 <body>
@@ -263,9 +288,12 @@ let R={},passo=1,aba="fazer";
 try{R=JSON.parse(sessionStorage.getItem("confira")||"{}")||{}}catch{}
 $("rota").insertAdjacentHTML("afterbegin",Array.from({length:N+1},(_,i)=>`<u style="left:${i/N*100}%"></u>`).join(""));
 
-const pergunta=n=>{const p=P[n-1],h=n===1?"h1":"h2";return`<div class="selo">${ic(p.k,34)}</div><${h} tabindex="-1">${p.t}</${h}><p class="sub">${fr(p.s)}</p>
+const QF={cadastur:"p-lista",cnpj:"p-lupa",paga:"p-pagar",preco:"p-balanca",pressa:"p-ampulheta",contrato:"p-papel",local:"p-mala",perfil:"p-celular"};
+const cota=x=>`Oi, Jadiel! Vim pelo Confira antes de pagar.\n${x}\n\nDestino:\nDatas:\nQuantas pessoas:\nQuanto imagino gastar:`;
+const pergunta=n=>{const p=P[n-1],h=n===1?"h1":"h2";return`<div class="cena c-${p.k}"><img src="${QF[p.k]}.webp" alt=""><div class="selo">${ic(p.k,30)}</div></div><${h} tabindex="-1">${p.t}</${h}><p class="sub">${fr(p.s)}</p>
  <div class="ops">${p.ops.map(([v,t])=>`<button class="op" data-k="${p.k}" data-v="${v}" aria-pressed="${R[p.k]===v}"><span>${ic(v,22)}</span>${t}</button>`).join("")}</div>
  <button class="fio" data-j="como">${ic("como",20)}Como conferir</button>
+ <a class="liga" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(cota("Quero cotar a minha viagem com a VEM."))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.13-1.460-.72-1.690-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.3-.02-.43-.06-.12-.56-1.340-.76-1.840-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050s.88 2.380 1 2.550c.13.16 1.740 2.650 4.210 3.720.59.25 1.050.4 1.410.52.59.19 1.130.16 1.550.1.48-.07 1.460-.6 1.670-1.180.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28z"/></svg>${p.k==="preco"?"Quero comparar com a VEM":"Quero cotar com a VEM"}</a>
  ${n===1?`<p class="nota">${fr("São oito perguntas sobre a oferta que você recebeu. Não pedimos o nome da empresa nem os seus dados.")}</p>`:""}`};
 
 const conta=r=>{const g=v=>P.filter(p=>r[p.k]===v);return{al:g("al"),nd:g("nd"),ok:g("ok")}};
@@ -293,6 +321,7 @@ const ABAS={
   <section class="dois"><div><small>Cadastur</small><b>Agência de Turismo</b></div><div><small>Válido até</small><b>24/03/2028</b></div></section><section><small>Pix no mesmo nome do CNPJ</small><b>Jadiel Francisco Varges</b></section></div>
   <button class="neutro" id="cnpj">Copiar o CNPJ</button>${ext(L.cadastur)}${ext(L.receita)}`
 };
+const px=l=>`<section class="px"><h2>A VEM pode fazer por você</h2><div>${l.map(([f,b,s,m])=>`<a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(m)}"><img src="${f}.webp" alt=""><b>${b}</b><small>${s}</small></a>`).join("")}</div></section><a class="fio" href="https://vemmilhas.com.br/ferramentas/">Ver as outras ferramentas</a>`;
 function resultado(){
  const x=conta(R),a=x.al.length,d=x.nd.length,tem=a+d>0;
  if(aba==="msg"&&!tem)aba="fazer";
@@ -301,14 +330,15 @@ function resultado(){
   :["Nenhum sinal de alerta nas suas respostas","Bom começo, mas <b>não é garantia</b>. Guarde o contrato, a conversa e os comprovantes."];
  const wa="Oi, Jadiel! Fiz o Confira antes de pagar e quero uma cotação para comparar.\n\nDestino:\nDatas:\nQuantas pessoas:";
  const ab=[["fazer",tem?"O que fazer":"Conferidos"],...(tem?[["msg","Mensagem"]]:[]),["vem","Teste a VEM"]];
- return`<section class="res"><div class="anel"><svg class="g" viewBox="0 0 200 200" role="img" aria-label="${pl(x.ok.length,"ponto certo","pontos certos")}, ${pl(a,"sinal de alerta","sinais de alerta")}, ${d} por conferir">${P.map((p,i)=>`<circle class="${R[p.k]}" cx="100" cy="100" r="80" transform="rotate(${i*45+5.7} 100 100)" style="animation-delay:${i*.07}s"/>`).join("")}</svg><div><strong>${x.ok.length}</strong>de ${N} sem alerta</div></div>
+ return`<section class="res"><div class="rf"><img src="${a?"p-cofre":d?"p-lupa":"p-lista"}.webp" alt=""></div><div class="anel"><svg class="g" viewBox="0 0 200 200" role="img" aria-label="${pl(x.ok.length,"ponto certo","pontos certos")}, ${pl(a,"sinal de alerta","sinais de alerta")}, ${d} por conferir">${P.map((p,i)=>`<circle class="${R[p.k]}" cx="100" cy="100" r="80" transform="rotate(${i*45+5.7} 100 100)" style="animation-delay:${i*.07}s"/>`).join("")}</svg><div><strong>${x.ok.length}</strong>de ${N} sem alerta</div></div>
  <h2 tabindex="-1">${T[0]}</h2><p class="frase">${fr(T[1])}</p>
  ${tem?`<div class="fichas">${a?`<span style="--c:var(--alerta)">${pl(a,"alerta","alertas")}</span>`:""}${d?`<span style="--c:#6f8ee6">${d} por conferir</span>`:""}</div>`:""}
  <div class="abas" role="tablist">${ab.map(([k,t])=>`<button role="tab" data-aba="${k}" aria-controls="folha" aria-selected="${aba===k}">${t}</button>`).join("")}</div>
  <div class="folha" id="folha" role="tabpanel">${ABAS[aba](x)}</div>
  <a class="ouro" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(wa)}">Pedir cotação para comparar</a>
  <p class="nota">As suas respostas não vão na mensagem.</p>
- <div class="par"><button data-j="pagou">Já pagou e desconfiou?</button><button data-j="limites">Fontes e limites</button><button id="mudar">Mudar uma resposta</button><button id="novo">Conferir outra oferta</button></div></section>`;
+ <div class="par"><button data-j="pagou">Já pagou e desconfiou?</button><button data-j="limites">Fontes e limites</button><button id="mudar">Mudar uma resposta</button><button id="novo">Conferir outra oferta</button></div>
+ ${px([["p-balanca","Cotar a mesma viagem","Mesmas datas, mesma mala, para comparar",cota("Quero uma cotação da mesma viagem, para comparar.")],["p-programa","Ver a conta com milhas","Se você tem pontos guardados",cota("Tenho pontos e quero ver se vale usar nessa viagem.")],["p-mala","Emitir com acompanhamento","Da compra até a volta para casa",cota("Quero emitir com o acompanhamento da VEM.")]])}</section>`;
 }
 
 function mostra(n,foco=true){
@@ -317,7 +347,7 @@ function mostra(n,foco=true){
  $("linha").style.width=$("aviao").style.left=(n-1)/N*100+"%";
  [...$("rota").querySelectorAll("u")].forEach((u,i)=>u.classList.toggle("f",i<n));
  tela.innerHTML=res?`<div class="top"><button class="volta" id="volta">‹ Voltar</button><span>Resultado</span></div>${resultado()}`
-  :`<div class="top">${n>1?'<button class="volta" id="volta">‹ Voltar</button>':"<span></span>"}<span>Pergunta ${n} de ${N}</span></div><section class="q">${pergunta(n)}</section>`;
+  :`<div class="top">${n>1?'<button class="volta" id="volta">‹ Voltar</button>':'<a class="volta" href="https://vemmilhas.com.br/ferramentas/">‹ Voltar ao Kit</a>'}<span>Pergunta ${n} de ${N}</span></div><section class="q">${pergunta(n)}</section>`;
  if(foco){scrollTo(0,0);tela.querySelector("h1,h2")?.focus({preventScroll:true})}
 }
 // cada tela entra no histórico: o "voltar" do celular volta uma pergunta em vez de sair da página

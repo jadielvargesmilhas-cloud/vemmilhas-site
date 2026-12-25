@@ -174,6 +174,19 @@ summary .lp{display:grid;flex:none;width:92px;height:44px;border-radius:11px;bac
 .rodape .mr img{display:block;width:96px;height:30px;filter:drop-shadow(0 0 10px rgba(255,190,30,.45))}
 .rodape small{display:block;margin-top:14px;font-size:12px;line-height:19px;color:#b9c1dc;text-wrap:balance}
 .rodape small i{display:block;font-style:normal}
+
+/* foto em cada pergunta e no resultado */
+.rf{position:relative;height:200px;margin:0 0 -74px;border-radius:26px;overflow:hidden;-webkit-mask:linear-gradient(#000 52%,transparent);mask:linear-gradient(#000 52%,transparent)}
+.rf img{width:100%;height:100%;object-fit:cover}
+.farol,.anel{position:relative;z-index:1}
+.rf+.anel{margin-top:-60px}.rf+.anel::before{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#1d2c6b,#0a1233 72%);box-shadow:0 18px 44px rgba(0,0,0,.6)}
+.px{margin-top:34px;text-align:left}.px h2,.res .px h2{margin:0 0 14px;font-size:30px;text-align:center}.px div{display:grid;gap:12px}
+.px a{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:112px;padding:16px 44px 16px 136px;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,#263878,#0e183c 65%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(242,194,48,.38),0 16px 36px -20px #000;text-decoration:none;color:var(--ink)}
+.px img{position:absolute;left:0;top:0;width:128px;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,#000 62%,transparent);mask:linear-gradient(90deg,#000 62%,transparent)}
+.px b{display:block;font:700 22px/1.05 var(--serifa)}.px small{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;color:var(--mute)}
+.px a::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;margin-top:-6px;border:solid var(--gold);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.px a:active{transform:scale(.98)}a.fio{text-decoration:none}
+@media(max-width:374px){.px a{padding:14px 36px 14px 112px}.px b{font-size:20px}.px img{width:104px}}
 </style>
 </head>
 <body>
@@ -309,15 +322,18 @@ const ABAS={
   .map(([t,s,f],i)=>`<li${f?' class="f"':""}><i>${f?ic("ok",20):i+1}</i><div><b>${t}</b><span>${s}</span></div></li>`).join("")}</ol>`},
  regras:()=>REGRAS.map(([t,l])=>`<h3>${t}</h3>${l.map(([n,i,x,f])=>`<details class="nd"><summary><span class="lp"><img src="${LG[n]}" alt=""></span>${n}</summary><div class="corpo">${x.map(y=>`<span class="l">${y}</span>`).join("")}${fontes(f)}</div></details>`).join("")}`).join("")
 };
+const px=l=>`<section class="px"><h2>A VEM pode fazer por você</h2><div>${l.map(([f,b,s,m])=>`<a target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(m)}"><img src="${f}.webp" alt=""><b>${b}</b><small>${s}</small></a>`).join("")}</div></section><a class="fio" href="https://vemmilhas.com.br/ferramentas/">Ver as outras ferramentas</a>`;
+const RF={verde:"p-aviao",amarelo:"p-saguao",vermelho:"p-cofre"};
 function resultado(){
  const d=decide(R),n=pend(R).length;
- return`<section class="res"><div class="farol" role="img" aria-label="Sinal ${d.c}">${["vermelho","amarelo","verde"].map(c=>`<i class="${c===d.c?"on":""}" style="--c:${COR[c]}">${ic(c,38)}</i>`).join("")}</div>
+ return`<section class="res"><div class="rf"><img src="${RF[d.c]}.webp" alt=""></div><div class="farol" role="img" aria-label="Sinal ${d.c}">${["vermelho","amarelo","verde"].map(c=>`<i class="${c===d.c?"on":""}" style="--c:${COR[c]}">${ic(c,38)}</i>`).join("")}</div>
  <h2 tabindex="-1">${d.t}</h2><p class="frase">${fr(d.f)}</p>
  <div class="abas" role="tablist">${[["fazer",n?"O que fazer":"Confirme"],["ordem","Na ordem"],["regras","Regras"]].map(([k,t])=>`<button role="tab" data-aba="${k}" aria-controls="folha" aria-selected="${aba===k}">${t}</button>`).join("")}</div>
  <div class="folha" id="folha" role="tabpanel">${ABAS[aba]()}</div>
  <a class="ouro" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(textoWa())}">Quero ajuda para decidir</a>
  <p class="nota">${fr("As suas respostas vão escritas na mensagem. Você lê antes de enviar.")}</p>
- <div class="par"><button data-j="ja">Já transferi. E agora?</button><button data-j="limites">Fontes e limites</button><button id="mudar">Mudar uma resposta</button><button id="novo">Fazer de novo</button></div></section>`;
+ <div class="par"><button data-j="ja">Já transferi. E agora?</button><button data-j="limites">Fontes e limites</button><button id="mudar">Mudar uma resposta</button><button id="novo">Fazer de novo</button></div>
+ ${px([["p-poltrona","Achar a vaga com milhas","Na sua data e para todas as pessoas","vaga"],["p-programa","Escolher o programa certo","Antes de transferir, porque não tem volta","programa"],["p-mala","Emitir com acompanhamento","Da compra até a volta para casa","emitir"]].map(([f,b,s,k])=>[f,b,s,textoWa()+"\n\n"+{vaga:"Quero que a VEM procure a vaga com milhas.",programa:"Quero saber para qual programa mandar os meus pontos.",emitir:"Quero emitir com o acompanhamento da VEM."}[k]]))}</section>`;
 }
 
 function mostra(n,foco=true){
