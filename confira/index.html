@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confira antes de pagar</title>
+<meta name="claude:search" content="Ferramenta grátis para celular: a pessoa responde oito perguntas sobre uma oferta de viagem (Cadastur, CNPJ, quem recebe o pagamento, preço, pressa, contrato, localizador e perfil) e vê os sinais de alerta e onde conferir nos sites oficiais. Visual azul-marinho com dourado. Também: checklist antes de comprar viagem.">
+<meta name="description" content="Oito perguntas para conferir uma oferta de viagem antes de o dinheiro sair da sua conta.">
+<meta property="og:title" content="Confira antes de pagar">
+<meta property="og:description" content="Oito perguntas para conferir uma oferta de viagem antes de o dinheiro sair.">
+<meta property="og:url" content="https://vemmilhas.com.br/confira/">
+<meta property="og:image" content="https://vemmilhas.com.br/confira/capa.jpg">
+<meta name="theme-color" content="#0b1430">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/webp" href="logo-vem.webp">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1430;--ink:#F4F1EA;--mute:#c9c6d6;--gold:#f2c230;--claro:#ffe28a;--globo:#7fb2ff;--alerta:#ff9f8c;--vidro:linear-gradient(160deg,rgba(43,64,136,.80),rgba(18,30,74,.84) 55%,rgba(12,21,54,.88));--vidro2:rgba(18,30,74,.82);--fio:rgba(150,172,240,.26);--serifa:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 420px at 50% -60px,#2a429a 0,transparent 100%),radial-gradient(70% 480px at 100% 70%,rgba(63,96,196,.28),transparent),radial-gradient(70% 420px at 0 100%,rgba(242,194,48,.07),transparent),var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.foto{position:fixed;inset:auto 0 0;height:56vh;pointer-events:none;background:linear-gradient(rgba(9,16,42,.22) 45%,rgba(8,14,36,.55)),url(nuvens.webp) 78% 50%/cover;-webkit-mask:linear-gradient(transparent,#000 32%);mask:linear-gradient(transparent,#000 32%);transition:opacity .5s}
+.fim .foto{opacity:.5}
+@media(min-width:700px){.foto{background-position:0 0,50% 24%}}
+.fundo{position:absolute;inset:0;height:520px;overflow:hidden;pointer-events:none}
+.ceu{position:absolute;top:-70px;left:50%;width:720px;height:520px;margin-left:-360px;pointer-events:none;opacity:.5;-webkit-mask:linear-gradient(#000 35%,transparent);mask:linear-gradient(#000 35%,transparent)}
+main{position:relative;max-width:560px;margin:0 auto;padding:16px 16px 36px}
+h1,h2,h3{font-family:var(--serifa);font-weight:700;line-height:1.06;margin:0;text-wrap:balance;font-variant-numeric:lining-nums;outline:0}
+p{margin:0}
+.l{display:block;text-wrap:pretty}.l+.l{margin-top:7px}
+button,a{font:600 16px Montserrat,system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+:is(button,a,summary):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
+@keyframes traca{from{stroke-dashoffset:63}}
+@keyframes brilho{0%,60%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ouro::after{display:none}}
+
+/* topo e rota */
+.brand{display:flex;align-items:center;justify-content:center;gap:12px}
+.brand img{height:50px;width:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.brand b{font:700 25px/1 var(--serifa)}
+.rota{position:relative;height:36px;margin:12px 16px 0}
+.rota::before,.rota i{content:"";position:absolute;left:0;top:17px;height:3px;border-radius:3px}
+.rota::before{right:0;background:rgba(150,172,240,.24)}
+.rota i{background:linear-gradient(90deg,rgba(242,194,48,.25),var(--gold));box-shadow:0 0 14px rgba(242,194,48,.65);transition:width .5s cubic-bezier(.3,.8,.3,1)}
+.rota u{position:absolute;top:14px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#33458c;border:2px solid #6377c0;transition:background .4s,border-color .4s}
+.rota u.f{background:var(--gold);border-color:var(--gold)}
+.rota svg{position:absolute;top:3px;width:30px;height:30px;margin-left:-15px;fill:var(--claro);filter:drop-shadow(0 0 8px rgba(242,194,48,.8));transition:left .5s cubic-bezier(.3,.8,.3,1)}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin:8px 0 16px;font-size:16px;font-weight:600}
+.volta{background:rgba(242,194,48,.10);border:2px solid var(--gold);border-radius:999px;padding:0 22px 0 18px;min-height:48px;color:var(--claro);font-size:17px;font-weight:700}
+
+/* pergunta */
+.q>*,.res>*{animation:sobe .5s cubic-bezier(.2,.8,.2,1) backwards}
+.q>:nth-child(2),.res>:nth-child(2){animation-delay:.05s}.q>:nth-child(3),.res>:nth-child(3){animation-delay:.1s}.q>:nth-child(4),.res>:nth-child(4){animation-delay:.16s}.q>:nth-child(n+5),.res>:nth-child(n+5){animation-delay:.22s}
+.selo{display:grid;place-items:center;width:68px;height:68px;border-radius:22px;margin-bottom:16px;color:#0b1430;background:linear-gradient(145deg,var(--claro),var(--gold) 45%,#c9930f);box-shadow:0 14px 34px rgba(242,194,48,.28),inset 0 1px 0 rgba(255,255,255,.7)}
+.q h1,.q h2,.sub,.res h2{text-shadow:0 1px 10px #0a1233,0 0 4px #0a1233}
+.q h1,.q h2{font-size:clamp(33px,9.4vw,42px);margin-bottom:10px}
+.sub{color:var(--ink);margin-bottom:20px}
+.ops{display:grid;gap:12px}
+.op{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:12px 16px 12px 12px;text-align:left;border-radius:20px;border:1px solid var(--fio);background:var(--vidro);box-shadow:0 10px 26px rgba(3,8,28,.32),inset 0 1px 0 rgba(255,255,255,.12);line-height:1.35;transition:transform .15s,border-color .2s}
+.op span{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:14px;background:rgba(150,172,240,.14);color:#cfdcff}
+.op:hover{border-color:rgba(242,194,48,.6)}
+.op:active{transform:scale(.98)}
+.op[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 12px 30px rgba(242,194,48,.16)}
+.op[aria-pressed=true] span{background:var(--gold);color:#0b1430}
+.fio{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:16px;border:1px solid var(--fio);border-radius:999px;background:var(--vidro2);color:#d5e4ff}
+.nota{font-size:14px;color:var(--ink);margin-top:16px;text-align:center;text-shadow:0 1px 8px #050b22,0 0 3px #050b22}
+.op,.folha,.fio,.par button,.abas{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+
+/* resultado */
+.anel{position:relative;width:212px;height:212px;margin:0 auto 18px}
+.anel svg.g{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.anel circle{fill:none;stroke-width:13;stroke-linecap:round;stroke-dasharray:47 456;animation:traca .7s cubic-bezier(.2,.8,.2,1) backwards}
+.anel .ok{stroke:var(--gold);filter:drop-shadow(0 0 7px rgba(242,194,48,.55))}
+.anel .al{stroke:var(--alerta);filter:drop-shadow(0 0 7px rgba(255,159,140,.55))}
+.anel .nd{stroke:#4a62b8}
+.anel div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:14px;color:var(--mute)}
+.anel strong{font:700 66px/.9 var(--serifa);font-variant-numeric:lining-nums;color:var(--ink)}
+.res h2{font-size:clamp(34px,9.6vw,44px);text-align:center;margin-bottom:12px}
+.frase{font-size:17px;text-align:center;text-shadow:0 1px 10px #050b22,0 0 3px #050b22}.frase .l{text-wrap:balance}
+.frase b{color:var(--gold)}
+.fichas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.fichas span{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--fio);background:var(--vidro2);font-size:14px;font-weight:600}
+.fichas span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.abas{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:24px;padding:5px;border-radius:18px;background:rgba(5,11,34,.82);border:1px solid var(--fio)}
+.abas button{min-height:48px;padding:4px;border:0;border-radius:14px;background:none;color:#d3d6ea;font-size:14px;line-height:1.2;white-space:nowrap}
+.abas [aria-selected=true]{background:linear-gradient(145deg,var(--claro),var(--gold) 60%);color:#0b1430;box-shadow:0 8px 20px rgba(242,194,48,.25)}
+.folha{margin-top:12px;padding:18px;border-radius:24px;border:1px solid var(--fio);background:var(--vidro);box-shadow:0 20px 50px rgba(3,8,28,.42),inset 0 1px 0 rgba(255,255,255,.12)}
+.folha h3{font-size:27px;margin-bottom:8px}
+.folha h3:not(:first-child){margin-top:24px}
+details{border-top:1px solid var(--fio)}
+h3+details{border:0}
+summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;font-weight:600;line-height:1.3;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px}
+.al summary span{background:rgba(255,159,140,.16);color:var(--alerta)}
+.nd summary span{background:rgba(127,178,255,.16);color:var(--globo)}
+summary::after{content:"";flex:none;margin-left:auto;width:9px;height:9px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:rotate(225deg)}
+.corpo{padding:0 0 16px;font-size:15px}
+.link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;margin-top:12px;padding:8px 16px;border-radius:14px;border:1px solid rgba(242,194,48,.45);background:rgba(242,194,48,.08);color:var(--claro);font-size:15px;text-decoration:none;line-height:1.3}
+.fonte{margin-top:12px;font-size:13px;color:var(--mute)}
+.fonte a{display:block;font-size:13px;font-weight:500;color:var(--claro);padding:5px 0}
+.feito{display:flex;align-items:center;gap:12px;min-height:46px;border-top:1px solid var(--fio);font-size:15px}
+.feito svg{color:var(--gold)}
+h3+.feito{border:0}
+.msg{white-space:pre-wrap;background:rgba(5,11,34,.62);border:1px solid var(--fio);border-radius:6px 20px 20px 20px;padding:16px;font-size:15px;margin-top:12px;overflow-wrap:anywhere}
+.ouro{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:60px;margin-top:16px;padding:10px 14px;border:0;border-radius:20px;background:linear-gradient(145deg,var(--claro),var(--gold) 45%,#dfa81a);color:#0b1430;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 14px 34px rgba(242,194,48,.26),inset 0 1px 0 rgba(255,255,255,.7)}
+.ouro::after{content:"";position:absolute;inset:0 auto 0 0;width:26%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:brilho 5s ease-in-out infinite}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.par button,.neutro{min-height:54px;padding:8px;border-radius:18px;border:1px solid var(--fio);background:var(--vidro2);font-size:15px;line-height:1.25}
+.neutro{width:100%;margin-top:14px}
+
+/* credencial da VEM, em forma de cartão de embarque */
+.passe{position:relative;margin-top:14px;border-radius:22px;background:linear-gradient(155deg,#fbf8f0,#ece5d3);color:#0b1430;box-shadow:0 18px 40px rgba(3,8,28,.45)}
+.passe header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:22px 22px 0 0;background:linear-gradient(120deg,#101d4c,#25408f);color:var(--ink);font-size:14px;font-weight:600;text-align:right}
+.passe header img{height:46px;width:auto}
+.passe section{position:relative;padding:16px 18px}
+.passe section+section{border-top:2px dashed #b8ad90}
+.passe section+section::before,.passe section+section::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:#16244f}
+.passe section+section::before{left:-11px}.passe section+section::after{right:-11px}
+.passe small{display:block;font-size:13px;color:#5a5744}
+.passe b{display:block;font-size:15.5px;line-height:1.3}
+.passe b+small{margin-top:12px}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+
+/* janela suspensa */
+dialog{width:min(560px,100%);max-width:none;max-height:86vh;margin:auto auto 0;padding:10px 20px 24px;border:1px solid var(--fio);border-bottom:0;border-radius:28px 28px 0 0;background:linear-gradient(170deg,#1d2f72,#0e1a42 60%);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:sobe .35s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:rgba(3,7,24,.72);backdrop-filter:blur(5px)}
+dialog::before{content:"";display:block;width:46px;height:5px;margin:0 auto 18px;border-radius:5px;background:rgba(200,212,255,.4)}
+dialog h2{font-size:31px;margin-bottom:14px}
+dialog h3{font-size:23px;margin:20px 0 6px}
+.fechar{width:100%;min-height:54px;margin-top:20px;border-radius:18px;background:none;border:2px solid #ff6b6b;color:#ff8f8f;font-weight:700}
+@media(min-width:700px){dialog{margin:auto;border-bottom:1px solid var(--fio);border-radius:28px}}
+footer{text-align:center;font-size:13px;color:var(--ink);text-shadow:0 1px 8px #050b22,0 0 3px #050b22;margin-top:34px;line-height:1.8}
+footer img{height:22px;width:auto;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="foto" aria-hidden="true"></div>
+<div class="fundo"><svg class="ceu" viewBox="0 0 720 520" aria-hidden="true" fill="none" stroke="#6f8ee6" stroke-opacity=".38"><circle cx="360" cy="260" r="230"/><ellipse cx="360" cy="260" rx="45" ry="230"/><ellipse cx="360" cy="260" rx="110" ry="230"/><ellipse cx="360" cy="260" rx="170" ry="230"/><ellipse cx="360" cy="260" rx="212" ry="230"/><path d="M188 110Q360 136 532 110"/><path d="M144 180Q360 214 576 180"/><path d="M130 260Q360 300 590 260"/><path d="M144 340Q360 374 576 340"/><path d="M40 330C190 40 470 20 690 190" stroke="#f2c230" stroke-opacity=".75" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/></svg></div>
+<main>
+<div class="brand"><img src="logo-vem.webp" alt="VEM, Viagens e Experiências com Milhas" width="440" height="248"><b>Confira antes de pagar</b></div>
+<div class="rota" id="rota" aria-hidden="true"><i id="linha"></i><svg id="aviao" viewBox="0 0 24 24"><path d="M22 12c0-.9-.8-1.6-1.8-1.6h-5.4L9.6 2H7.7l2.6 8.4H5.4L3.6 8H2.1l1.1 4-1.1 4h1.5l1.8-2.4h4.9L7.7 22h1.9l5.2-8.4h5.4c1 0 1.8-.7 1.8-1.6z"/></svg></div>
+<div id="tela"></div>
+<footer>Viagens &amp; Experiências com Milhas<br>Método <img src="rota.webp" alt="ROTA" width="465" height="145"><br>Agência cadastrada no Cadastur<br>@jadielvarges</footer>
+</main>
+<dialog id="janela" aria-labelledby="jt"></dialog>
+
+<script>
+{
+// ===== DADOS (conferir aqui quando algo mudar). Páginas abertas e lidas em 24/12/2026. =====
+const F={
+ mtur:["Ministério do Turismo, 22/07/2026","https://www.gov.br/turismo/pt-br/assuntos/noticias/vai-viajar-confira-dicas-para-nao-cair-em-golpes"],
+ ld:["Procon de Londrina, 22/10/2026","https://blog.londrina.pr.gov.br/?p=245686"],
+ cont:["Procon de Contagem, 21/12/2024","https://portal.contagem.mg.gov.br/portal/noticias/0/3/80889/golpes-em-pacotes-de-viagem-procon-contagem-orienta-consumidores-a-evitarem-fraudes"],
+ bc:["Banco Central, página Segurança no Pix","https://www.bcb.gov.br/estabilidadefinanceira/pix-seguranca"]
+};
+const L={
+ cadastur:["Abrir o Cadastur","https://cadastur.turismo.gov.br/hotsite/"],
+ receita:["Consultar CNPJ na Receita","https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/Cnpjreva_Solicitacao.asp"],
+ consumidor:["Abrir o consumidor.gov.br","https://consumidor.gov.br/"],
+ whois:["Ver quem é o dono de um site .br","https://registro.br/tecnologia/ferramentas/whois/"]
+};
+// ops: [valor, texto, apoio]. ok = conferido, al = sinal de alerta, nd = ainda não conferido
+const P=[
+ {k:"cadastur",t:"A empresa aparece no Cadastur?",s:"É o cadastro do Ministério do Turismo, obrigatório para agências.",
+  ops:[["ok","Sim, encontrei"],["al","Procurei e não encontrei"],["nd","Ainda não procurei"]],
+  como:"Se aparecer um aviso, feche. Depois toque em “Sou turista”. Escolha o estado e “Agência de Turismo”, escreva o nome da empresa e pesquise.",l:["cadastur"],f:["mtur","ld"],
+  al:"Não apareceu no Cadastur",nd:"Procurar a empresa no Cadastur",
+  faz:"O cadastro pode estar em outro nome, como a razão social. Peça o certificado do Cadastur e procure pelo nome que está nele.",
+  msg:"o certificado do Cadastur e o nome que aparece nele"},
+ {k:"cnpj",t:"O CNPJ está ativo e é da empresa?",s:"Compare a situação e o nome com os da oferta.",
+  ops:[["ok","Sim, ativo e o nome bate"],["al","Não está ativo, o nome não bate ou não informaram"],["nd","Ainda não conferi"]],
+  como:"Digite o CNPJ na página da Receita Federal. Veja a situação cadastral, o nome e a data de abertura.",l:["receita"],f:["ld"],
+  al:"O CNPJ não confere",nd:"Consultar o CNPJ na Receita",
+  faz:"Peça o CNPJ por escrito e consulte de novo. Se o nome for diferente do da oferta, peça que expliquem a ligação entre os dois.",
+  msg:"o CNPJ e a razão social da empresa"},
+ {k:"paga",t:"O dinheiro vai para a empresa que você contratou?",s:"Veja o nome de quem recebe antes de confirmar o Pix, o boleto ou o link.",
+  ops:[["ok","Sim, vai para a empresa"],["al","Não, vai para outra pessoa ou outra empresa"],["nd","Ainda não sei"]],
+  como:"O banco mostra o nome de quem recebe antes de você confirmar. Ele deve ser o mesmo do CNPJ. Em empresa de uma pessoa só (MEI), esse nome pode ser o do dono: confira se é o mesmo que está no CNPJ.",l:["receita"],f:["mtur","cont","ld"],
+  al:"O pagamento vai para outro nome",nd:"Ver o nome de quem recebe",
+  faz:"Peça uma conta ou chave Pix no mesmo nome do CNPJ. O Procon de Londrina também sugere preferir o cartão de crédito, que permite contestar a cobrança.",
+  msg:"os dados de pagamento, no mesmo nome do CNPJ"},
+ {k:"preco",t:"O preço está muito abaixo dos outros?",s:"Compare a mesma viagem: datas, voos, mala e hotel iguais.",
+  ops:[["ok","Não, está parecido"],["al","Sim, muito abaixo"],["nd","Ainda não comparei"]],
+  como:"Procure o mesmo voo no site da companhia aérea e o mesmo hotel no site dele. Preço menor pode ter explicação, como promoção ou milhas. Peça essa explicação por escrito.",l:[],f:["mtur","cont"],
+  al:"Preço muito abaixo do mercado",nd:"Comparar o preço",
+  faz:"Peça o motivo do preço e tudo o que está incluído. Depois compare com o site da companhia aérea e do hotel.",
+  msg:"por que o preço é menor e tudo o que está incluído"},
+ {k:"pressa",t:"Estão apressando você para pagar?",s:"“É só hoje”, “última vaga”, “paga agora que eu seguro”.",
+  ops:[["ok","Não, tenho tempo para conferir"],["al","Sim, querem o pagamento já"]],
+  como:"Preço de passagem muda mesmo, às vezes no mesmo dia. O sinal de alerta é não deixarem você conferir antes de pagar.",l:[],f:["bc"],
+  al:"Pressa para pagar",
+  faz:"Diga que só paga depois de conferir os dados. Se não aceitarem esperar a conferência, não pague.",
+  msg:"até que dia e hora esse valor vale, para eu conferir tudo antes"},
+ {k:"contrato",t:"Você recebeu tudo por escrito?",s:"Voos, hotel, datas, o que está incluído, valor e regras de cancelamento.",
+  ops:[["ok","Sim, está tudo escrito"],["al","Não, só conversa ou falta coisa"],["nd","Ainda não pedi"]],
+  como:"O Procon orienta exigir contrato por escrito. Guarde também o anúncio, a conversa e os comprovantes.",l:[],f:["ld","cont"],
+  al:"Falta o contrato por escrito",nd:"Pedir o contrato",
+  faz:"Peça o contrato e leia antes de pagar, principalmente as regras de cancelamento e de devolução.",
+  msg:"o contrato com voos, hotel, datas, valor e regras de cancelamento"},
+ {k:"local",t:"Vão entregar o localizador da reserva?",s:"É o código que abre a sua reserva no site da companhia aérea.",
+  ops:[["ok","Sim, e disseram quando"],["al","Não, ou fugiram da pergunta"],["nd","Ainda não perguntei"]],
+  como:"O código só existe depois da reserva feita. Antes de pagar, combine por escrito quando ele chega. Quando chegar, confira direto com a companhia aérea e com o hotel.",l:[],f:["ld"],
+  al:"Sem prazo para o localizador",nd:"Perguntar do localizador",
+  faz:"Peça por escrito quando chegam o localizador do voo e o número da reserva do hotel. Sem eles, você não tem como conferir direto com quem presta o serviço.",
+  msg:"quando recebo o localizador do voo e o número da reserva do hotel"},
+ {k:"perfil",t:"O perfil ou o site tem algo estranho?",s:"Nome quase igual ao de outra empresa, conta nova com muitas postagens, comentários bloqueados ou contato só por mensagem.",
+  ops:[["ok","Não vi nada disso"],["al","Sim, pelo menos um"],["nd","Ainda não olhei"]],
+  como:"Procure o site da empresa e outro jeito de falar com ela. Se o site termina em .br, dá para ver quem é o dono. No consumidor.gov.br aparecem só as empresas participantes: não estar lá não é sinal de alerta.",l:["whois","consumidor"],f:["mtur","ld"],
+  al:"Perfil ou contato com sinal de alerta",nd:"Olhar o perfil e o site",
+  faz:"Ache o contato oficial por outro caminho, como o site, e confirme por lá se a oferta é mesmo da empresa.",
+  msg:"o site, o endereço e um telefone da empresa"}
+];
+const WA="5571982758060",N=P.length;
+// ==========================================================================================
+
+const IC={cadastur:"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4",cnpj:"M5 21V5l8-2v18M13 9h6v12M3 21h18M8 8h2M8 12h2M8 16h2M16 13h.01M16 17h.01",paga:"M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l11-4v4M16.5 14h.01",preco:"M3 12V4h8l10 10-8 8zM7.5 8.5h.01",pressa:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",contrato:"M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",local:"M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10",perfil:"M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6",
+ ok:"M5 12.5l4.5 4.5L19 7.5",al:"M12 4l9 16H3zM12 10v4M12 17h.01",nd:"M6 12h.01M12 12h.01M18 12h.01",sai:"M7 17L17 7M9 7h8v8",como:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"};
+const FEITO={cadastur:"Está no Cadastur",cnpj:"CNPJ ativo e com o nome certo",paga:"Pagamento vai para a empresa",preco:"Preço parecido com os outros",pressa:"Sem pressa para pagar",contrato:"Tudo por escrito",local:"Localizador combinado",perfil:"Perfil e site sem sinal de alerta"};
+const $=i=>document.getElementById(i),tela=$("tela"),jan=$("janela");
+const pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+const ic=(k,t=24)=>`<svg class="i" viewBox="0 0 24 24" width="${t}" height="${t}" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+// quebra o texto pela ideia: cada frase na sua linha
+const fr=t=>t.split(/(?<=[.!?:](?:<\/b>)?)\s+(?=(?:<b>)?[A-ZÀ-Ú“])/).map(x=>`<span class="l">${x}</span>`).join("");
+const ext=([t,u])=>`<a class="link" href="${u}" target="_blank" rel="noopener">${t}${ic("sai",18)}</a>`;
+const fontes=f=>`<div class="fonte">Fonte:${f.map(x=>`<a href="${F[x][1]}" target="_blank" rel="noopener">${F[x][0]}</a>`).join("")}</div>`;
+const links=p=>p.l.map(x=>ext(L[x])).join("");
+let R={},passo=1,aba="fazer";
+try{R=JSON.parse(sessionStorage.getItem("confira")||"{}")||{}}catch{}
+$("rota").insertAdjacentHTML("afterbegin",Array.from({length:N+1},(_,i)=>`<u style="left:${i/N*100}%"></u>`).join(""));
+
+const pergunta=n=>{const p=P[n-1],h=n===1?"h1":"h2";return`<div class="selo">${ic(p.k,34)}</div><${h} tabindex="-1">${p.t}</${h}><p class="sub">${fr(p.s)}</p>
+ <div class="ops">${p.ops.map(([v,t])=>`<button class="op" data-k="${p.k}" data-v="${v}" aria-pressed="${R[p.k]===v}"><span>${ic(v,22)}</span>${t}</button>`).join("")}</div>
+ <button class="fio" data-j="como">${ic("como",20)}Como conferir</button>
+ ${n===1?`<p class="nota">${fr("São oito perguntas sobre a oferta que você recebeu. Não pedimos o nome da empresa nem os seus dados.")}</p>`:""}`};
+
+const conta=r=>{const g=v=>P.filter(p=>r[p.k]===v);return{al:g("al"),nd:g("nd"),ok:g("ok")}};
+const textoEmpresa=x=>{const q=[...x.al,...x.nd];return q.length?["Oi! Antes de fechar a viagem, preciso conferir alguns pontos.","Pode me mandar, por favor:","",...q.map(p=>`• ${p.msg}`),"","Assim que eu conferir, retorno."].join("\n"):""};
+window.confira={P,conta,textoEmpresa};
+
+const JANELAS={
+ como:()=>{const p=P[passo-1];return`<h2 id="jt">Como conferir</h2><p>${fr(p.como)}</p>${links(p)}${fontes(p.f)}`},
+ pagou:()=>`<h2 id="jt">Já pagou e desconfiou?</h2><h3>Se foi por Pix</h3><p>${fr("Com suspeita de fraude, conteste no aplicativo do seu banco o quanto antes. O prazo é de até 80 dias depois do Pix. A devolução não é garantida. Não vale para desacordo comercial.")}</p>${ext(["Ver no Banco Central",F.bc[1]])}
+  <h3>Se foi no cartão</h3><p>${fr("Peça a contestação à operadora do cartão.")}</p><h3>Nos dois casos</h3><p>${fr("Junte contrato, comprovantes e conversas. Com indício de golpe, registre boletim de ocorrência. Você também pode reclamar no Procon da sua cidade.")}</p>${ext(L.consumidor)}${fontes(["bc","ld"])}`,
+ limites:()=>`<h2 id="jt">Fontes e limites</h2><h3>O que o resultado não garante</h3><p>${fr("A ferramenta não avalia nenhuma empresa. Ela só organiza as suas respostas e mostra onde conferir. Ter um sinal de alerta não significa fraude. Não ter nenhum não garante que a viagem vai acontecer.")}</p><h3>De onde vêm os sinais</h3><p>${fr("Cada ponto vem de orientação pública do Ministério do Turismo, do Banco Central ou de um Procon. As páginas foram lidas em 24/12/2026.")}</p>${Object.values(F).map(ext).join("")}`
+};
+function abre(k){jan.innerHTML=JANELAS[k]()+'<button class="fechar" data-fecha>Fechar</button>';jan.showModal();jan.scrollTop=0}
+jan.addEventListener("click",e=>{if(e.target===jan||e.target.closest("[data-fecha]"))jan.close()});
+
+const lista=(ps,t,c)=>ps.length?`<h3>${t}</h3>${ps.map((p,i)=>`<details class="${c}"${i===0&&c==="al"?" open":""}><summary><span>${ic(p.k,21)}</span>${p[c]}</summary><div class="corpo"><p>${fr(c==="nd"?p.como:p.faz)}</p>${links(p)}${fontes(p.f)}</div></details>`).join("")}`:"";
+const ABAS={
+ fazer:x=>lista(x.al,"Resolva antes de pagar","al")+lista(x.nd,"Ainda falta conferir","nd")||`<h3>O que você conferiu</h3>${P.map(p=>`<div class="feito">${ic("ok",22)}${FEITO[p.k]}</div>`).join("")}`,
+ msg:x=>`<h3>Peça isso à empresa</h3><p>Copie e mande na conversa com ela.</p><div class="msg" id="msg">${textoEmpresa(x)}</div><button class="ouro" id="copia">Copiar a mensagem</button>`,
+ vem:()=>`<h3>Faça o teste com a gente</h3><p>${fr("Estes são os nossos dados. Confira também.")}</p>
+  <div class="passe"><header><img src="logo-vem.webp" alt="VEM" width="440" height="248">Viagens &amp; Experiências<br>com Milhas</header>
+  <section><small>Nome no cadastro</small><b>39.294.683 Jadiel Francisco Varges</b><small>CNPJ</small><b>39.294.683/0001-72</b></section>
+  <section class="dois"><div><small>Cadastur</small><b>Agência de Turismo</b></div><div><small>Válido até</small><b>24/03/2028</b></div></section><section><small>Pix no mesmo nome do CNPJ</small><b>Jadiel Francisco Varges</b></section></div>
+  <button class="neutro" id="cnpj">Copiar o CNPJ</button>${ext(L.cadastur)}${ext(L.receita)}`
+};
+function resultado(){
+ const x=conta(R),a=x.al.length,d=x.nd.length,tem=a+d>0;
+ if(aba==="msg"&&!tem)aba="fazer";
+ const T=a?[pl(a,"sinal de alerta","sinais de alerta"),`Não pague enquanto ${a===1?"esse ponto não for resolvido":"esses pontos não forem resolvidos"}. Isso <b>não prova nada contra a empresa</b>. Mostra o que falta explicar antes de o dinheiro sair.`]
+  :d?[pl(d,"conferência pela frente","conferências pela frente"),`Nenhum sinal de alerta no que você já respondeu. Termine de conferir <b>antes de pagar</b>.`]
+  :["Nenhum sinal de alerta nas suas respostas","Bom começo, mas <b>não é garantia</b>. Guarde o contrato, a conversa e os comprovantes."];
+ const wa="Oi, Jadiel! Fiz o Confira antes de pagar e quero uma cotação para comparar.\n\nDestino:\nDatas:\nQuantas pessoas:";
+ const ab=[["fazer",tem?"O que fazer":"Conferidos"],...(tem?[["msg","Mensagem"]]:[]),["vem","Teste a VEM"]];
+ return`<section class="res"><div class="anel"><svg class="g" viewBox="0 0 200 200" role="img" aria-label="${pl(x.ok.length,"ponto certo","pontos certos")}, ${pl(a,"sinal de alerta","sinais de alerta")}, ${d} por conferir">${P.map((p,i)=>`<circle class="${R[p.k]}" cx="100" cy="100" r="80" transform="rotate(${i*45+5.7} 100 100)" style="animation-delay:${i*.07}s"/>`).join("")}</svg><div><strong>${x.ok.length}</strong>de ${N} sem alerta</div></div>
+ <h2 tabindex="-1">${T[0]}</h2><p class="frase">${fr(T[1])}</p>
+ ${tem?`<div class="fichas">${a?`<span style="--c:var(--alerta)">${pl(a,"alerta","alertas")}</span>`:""}${d?`<span style="--c:#6f8ee6">${d} por conferir</span>`:""}</div>`:""}
+ <div class="abas" role="tablist">${ab.map(([k,t])=>`<button role="tab" data-aba="${k}" aria-controls="folha" aria-selected="${aba===k}">${t}</button>`).join("")}</div>
+ <div class="folha" id="folha" role="tabpanel">${ABAS[aba](x)}</div>
+ <a class="ouro" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(wa)}">Pedir cotação para comparar</a>
+ <p class="nota">As suas respostas não vão na mensagem.</p>
+ <div class="par"><button data-j="pagou">Já pagou e desconfiou?</button><button data-j="limites">Fontes e limites</button><button id="mudar">Mudar uma resposta</button><button id="novo">Conferir outra oferta</button></div></section>`;
+}
+
+function mostra(n,foco=true){
+ if(jan.open)jan.close();
+ passo=n;const res=n===N+1;document.body.classList.toggle("fim",res);
+ $("linha").style.width=$("aviao").style.left=(n-1)/N*100+"%";
+ [...$("rota").querySelectorAll("u")].forEach((u,i)=>u.classList.toggle("f",i<n));
+ tela.innerHTML=res?`<div class="top"><button class="volta" id="volta">‹ Voltar</button><span>Resultado</span></div>${resultado()}`
+  :`<div class="top">${n>1?'<button class="volta" id="volta">‹ Voltar</button>':"<span></span>"}<span>Pergunta ${n} de ${N}</span></div><section class="q">${pergunta(n)}</section>`;
+ if(foco){scrollTo(0,0);tela.querySelector("h1,h2")?.focus({preventScroll:true})}
+}
+// cada tela entra no histórico: o "voltar" do celular volta uma pergunta em vez de sair da página
+const nome=n=>n===N+1?"resultado":"passo-"+n;
+const lido=()=>{const h=location.hash.slice(1);return h==="resultado"?N+1:/^passo-[1-8]$/.test(h)?+h.slice(6):1};
+const pode=n=>{const i=P.findIndex(p=>!R[p.k]);return i<0?n:Math.min(n,i+1)};
+function guarda(){try{sessionStorage.setItem("confira",JSON.stringify(R))}catch{}self.claude?.hot?.snapshot?.(()=>({R,passo}))}
+function vai(n){n=pode(n);guarda();if(lido()!==n)location.hash=nome(n);mostra(n)}
+addEventListener("hashchange",()=>{const n=pode(lido());if(n!==passo)mostra(n)});
+
+async function copia(b,t){
+ const antes=b.dataset.t||(b.dataset.t=b.textContent);
+ let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{
+  const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch{}a.remove()}
+ b.textContent=ok?"✓ Copiado":"Segure o texto para copiar";setTimeout(()=>b.textContent=antes,2500);
+}
+tela.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.id==="volta")return vai(passo-1);
+ if(b.id==="mudar")return vai(1);
+ if(b.id==="novo"){R={};aba="fazer";return vai(1)}
+ if(b.id==="copia")return copia(b,$("msg").textContent);
+ if(b.id==="cnpj")return copia(b,"39.294.683/0001-72");
+ if(b.dataset.j)return abre(b.dataset.j);
+ if(b.dataset.aba){aba=b.dataset.aba;for(const t of tela.querySelectorAll("[data-aba]"))t.setAttribute("aria-selected",t===b);$("folha").innerHTML=ABAS[aba](conta(R));return}
+ if(b.dataset.k){R[b.dataset.k]=b.dataset.v;aba="fazer";vai(passo+1)}
+});
+const inicio=d=>{if(d?.R){R=d.R;passo=d.passo||1}mostra(pode(d?.R?passo:lido()),false)};
+self.claude?.hot?.ready?self.claude.hot.ready(inicio):inicio(self.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
