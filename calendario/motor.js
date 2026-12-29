@@ -18,15 +18,17 @@ const vale=x=>!x.ate||hoje()<=x.ate;                       // número com data d
 const QS=()=>(P.perguntas||[]).filter(q=>!q.se||q.se(S.r));
 const PS=()=>P.passos.filter(p=>!p.se||p.se(S.r));
 const TB=()=>(P.tabelas||[]).filter(vale);
-const wa=p=>{const d=(P.perguntas||[]).filter(q=>q.id in S.r&&(!q.se||q.se(S.r))).map(q=>`${q.curto}: ${q.o.find(o=>o[0]===S.r[q.id])?.[1]??""}`).join("\n");return`https://wa.me/${WA}?text=${encodeURIComponent(`Oi, Jadiel!\nVim ${P.origem}.\n${p}`+(d?`\n\n${d}`:""))}`};
+const wa=p=>{const d=(P.perguntas||[]).filter(q=>q.id in S.r&&(!q.se||q.se(S.r))).map(q=>`${q.curto}: ${q.o.find(o=>o[0]===S.r[q.id])?.[1]??""}`).concat(S.r.data?["Data: "+S.r.data]:[]).join("\n");return`https://wa.me/${WA}?text=${encodeURIComponent(`Oi, Jadiel!\nVim ${P.origem}.\n${p}`+(d?`\n\n${d}`:""))}`};
 const zap=(t,p,c="liga")=>`<a class="${c}" target="_blank" rel="noopener" href="${wa(p)}">${WAI}${t}</a>`;
 const linhas=(t)=>`<div class="tb${t.largo?" largo":""}">${v(t.linhas).map(([a,b,c,d,bom,info],n)=>`<div${bom?' class="bom"':""}><strong>${a}${b?`<small>${b}</small>`:""}</strong><span>${c}${d?`<small>${d}</small>`:""}</span>${info?`<button class="inf" aria-label="Saiba mais: ${c}" aria-expanded="false"><b aria-hidden="true">i</b></button><p class="ex" hidden>${fr(info)}</p>`:""}</div>`).join("")}</div>`;
+// Para páginas com abertura própria (ex.: calendario/ano.js)
+window.PP={S,fr,zap,vai,mostra(f,t,h){const D=$("#janela");D.innerHTML=`<div class="cap"><img src="${f}" alt=""><h2 id="jt">${t}</h2></div><div class="jc">${h}<button class="fechar" data-x>Fechar</button></div>`;if(!D.open)D.showModal();D.scrollTop=0}};
 const B={sim:"Deu certo",nao:"Ainda não",pergunta:"Deu certo?",feito:"Este passo já está feito",...P.botoes};
 function pinta(foco){
  const T=$("#tela"),qs=QS(),i=qs.findIndex(q=>q.id===S.tela);
  if(S.tela!=="inicio"&&S.tela!=="lista"&&i<0)S.tela="inicio";
  if(S.tela==="inicio"){const a=P.abertura;
-  T.innerHTML=`${P.kit?`<a class="volta" href="https://vemmilhas.com.br/ferramentas/">${tr("vol")}Voltar ao Kit</a>`:""}<div class="capa"><img src="${a.foto}" alt=""><div>${a.numero?`<b>${a.numero}</b>`:""}${a.legenda}</div></div><h1 tabindex="-1">${P.titulo}</h1><p class="sub">${fr(a.texto)}</p><button class="ouro" data-ir="${qs[0]?.id||"lista"}">${a.botao||"Começar"}</button><h2 class="de">${a.tres.titulo}</h2><ul class="tres">${a.tres.itens.map(([x,y,k],n)=>`<li${k?` class="ico"`:""}>${k?ic(k):`<i>${n+1}</i>`}<div><b>${x}</b><span>${y}</span></div></li>`).join("")}</ul>${a.nota?`<p class="nota">${fr(a.nota)}</p>`:""}`}
+  T.innerHTML=a.tela?a.tela():`${P.kit?`<a class="volta" href="https://vemmilhas.com.br/ferramentas/">${tr("vol")}Voltar ao Kit</a>`:""}<div class="capa"><img src="${a.foto}" alt=""><div>${a.numero?`<b>${a.numero}</b>`:""}${a.legenda}</div></div><h1 tabindex="-1">${P.titulo}</h1><p class="sub">${fr(a.texto)}</p><button class="ouro" data-ir="${qs[0]?.id||"lista"}">${a.botao||"Começar"}</button><h2 class="de">${a.tres.titulo}</h2><ul class="tres">${a.tres.itens.map(([x,y,k],n)=>`<li${k?` class="ico"`:""}>${k?ic(k):`<i>${n+1}</i>`}<div><b>${x}</b><span>${y}</span></div></li>`).join("")}</ul>${a.nota?`<p class="nota">${fr(a.nota)}</p>`:""}`}
  else if(i>=0){const q=qs[i];
   T.innerHTML=`<button class="volta" data-ir="${i?qs[i-1].id:"inicio"}">${tr("vol")}Voltar</button><div class="q"><div class="cena"><img src="${q.foto}" alt=""></div><h2 tabindex="-1">${q.t}</h2>${q.s?`<p class="sub">${fr(q.s)}</p>`:""}<div class="ops">${q.o.map(([,t,k,s],n)=>`<button class="op" data-r="${n}">${ic(k)}<span class="ot">${t}${s?`<small>${s}</small>`:""}</span><span class="se">${tr("seg")}</span></button>`).join("")}</div>${zap("Tenho uma dúvida","Tenho uma dúvida sobre esta pergunta: "+q.t)}</div>`}
  else{const ps=PS(),f=ps.filter(p=>S.ok.includes(p.id)).length,vez=ps.find(p=>!S.ok.includes(p.id)),R=v(P.resumo,S.ok);
@@ -55,9 +57,9 @@ addEventListener("click",e=>{
  const D=$("#janela");if(e.target===D||e.target.closest("[data-x]"))return D.close();
  const g=e.target.closest("[data-foi]");if(g){S.foi=g.dataset.foi;guarda();return}
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if(b.matches(".inf")){const x=b.nextElementSibling;x.hidden=!x.hidden;b.setAttribute("aria-expanded",!x.hidden);if(!x.hidden)x.scrollIntoView({block:"nearest"})}
+ if(b.matches(".inf")){const x=b.nextElementSibling;D.querySelectorAll(".inf[aria-expanded=true]").forEach(o=>{if(o!==b){o.setAttribute("aria-expanded",false);o.nextElementSibling.hidden=true}});x.hidden=!x.hidden;b.setAttribute("aria-expanded",!x.hidden);if(!x.hidden)x.scrollIntoView({block:"nearest"})}
  else if(d.ir)vai(d.ir)
- else if(d.r){const q=QS().find(q=>q.id===S.tela);S.r[q.id]=q.o[d.r][0];const qs=QS();vai(qs[qs.findIndex(y=>y.id===q.id)+1]?.id||"lista")}
+ else if(d.r){const q=QS().find(q=>q.id===S.tela);if(q.limpa&&S.r[q.id]!==q.o[d.r][0])delete S.r[q.limpa];S.r[q.id]=q.o[d.r][0];const qs=QS();vai(qs[qs.findIndex(y=>y.id===q.id)+1]?.id||"lista")}
  else if(d.ok){S.ok=S.ok.includes(d.ok)?S.ok.filter(y=>y!==d.ok):[...S.ok,d.ok];guarda();D.close();pinta()}
  else if("nao" in d){$("#nao").hidden=false;$("#nao").scrollIntoView({block:"nearest"})}
  else if(d.j)abre(d.j);
