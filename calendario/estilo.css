@@ -140,5 +140,21 @@ a.volta{text-decoration:none}
 .fita span{display:grid;place-items:center;align-content:center;min-height:50px;border-radius:11px;font-weight:600;line-height:1.15;animation:sobe .4s calc(var(--k)*45ms) backwards}.fita small{font-size:12px;font-weight:600;opacity:.8}
 .fita .livre{background:linear-gradient(150deg,var(--claro),var(--gold) 60%);color:#0b1430}.fita .pede{box-shadow:inset 0 0 0 2px var(--gold)}.fita .conf{background:linear-gradient(150deg,#8a6a1c,#5d4610);box-shadow:inset 0 0 0 1px var(--claro)}
 @media(min-width:600px){.ano{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
-@media(min-width:900px){main:has(.ab){max-width:1120px}.ab{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px;align-items:center;min-height:min(640px,72vh)}.ab h1{font-size:56px}.so-pc{display:flex}.so-cel{display:none}.conta{text-align:left}}
+@media(min-width:1000px){main:has(.ab){max-width:1120px}.ab{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px;align-items:center;min-height:min(640px,72vh)}.ab h1{font-size:56px}.so-pc{display:flex}.so-cel{display:none}.conta{text-align:left}}
 @media(max-width:379px){.ano{gap:6px}.mes{padding:8px 6px 7px}.mt b{font-size:19px}.mt em{font-size:12px}.mes small{font-size:12px;letter-spacing:-.02em}}@media(max-width:339px){.ano{margin-inline:-8px}.mes{padding-inline:5px}.mes small{font-size:11.5px}}
+/* Uma tela só: o ano ocupa a altura que sobra em cada aparelho */
+.ab .mini{display:none}.dica{display:block;margin-top:4px;font-size:14px;color:var(--claro)}
+.ano{flex:1;grid-auto-rows:minmax(0,1fr)}.mes{overflow:hidden}.mg{flex:1;min-height:0;grid-template-rows:repeat(var(--s),minmax(0,1fr))}.mg i{aspect-ratio:auto;border-radius:4px}.ab2{display:flex;flex-direction:column;min-height:0}
+@media(min-width:600px){.ab2{height:clamp(480px,calc(100svh - 372px),720px)}}@media(min-width:600px) and (max-width:999px){main:has(.ab){max-width:720px}}
+@media(min-width:1000px){.ab{min-height:0}.ab2{height:clamp(480px,calc(100svh - 118px),720px)}}
+@media(max-width:599px){
+main:has(.ab){padding-top:8px}main:has(.ab) .brand{display:none}
+.ab{display:flex;flex-direction:column;height:calc(100svh - 18px);min-height:590px;max-height:860px}
+.ab1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center}.ab1>:is(.seg-c,.conta){grid-column:1/-1}.ab .sub{display:none}
+.ab .mini{display:block;width:74px;height:auto}.ab h1{margin:0;font-size:clamp(22px,6.700vw,27px);line-height:1}
+.seg-c{margin-top:7px;padding:4px;border-radius:17px}.seg-c::before{top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:13px}.seg-c button{min-height:44px;padding:3px 2px;font-size:15px;line-height:1.15}
+.conta{min-height:0;margin:4px 0 6px;font-size:15px;line-height:1.1}.conta b{font-size:26px}.dica{font-size:12.5px;line-height:1.1;margin:1px 0 0}
+.ab2{flex:1}.ano{gap:6px}.mes{padding:5px 7px 4px}.mt{height:17px;flex:none}.mt b{font-size:19px}.mg{gap:2px;margin:3px 0 2px}.mes small{min-height:14px;flex:none;font-size:12px;line-height:14px}
+.leg{margin-top:6px;line-height:1.2;font-size:13px;gap:4px 12px}.leg i{width:13px;height:13px}.ab .ouro{min-height:46px;margin-top:6px;padding-block:6px;flex:none}}
+@media(max-width:339px){.mes{padding-inline:5px}.seg-c button{font-size:14px}.seg-c small{font-size:12px}.mes small{font-size:11px}.leg{font-size:12px;gap:4px 9px}.leg span{gap:5px}}
+@media(max-width:599px) and (max-height:620px){.dica{display:none}.conta{margin-bottom:4px}.conta b{font-size:22px}.ab .mini{width:62px}.ano{gap:4px}.mes{padding-block:3px 2px}.mg{margin:2px 0 1px}.ab .ouro{min-height:44px}}
