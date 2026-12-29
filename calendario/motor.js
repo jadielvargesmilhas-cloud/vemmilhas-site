@@ -20,7 +20,7 @@ const PS=()=>P.passos.filter(p=>!p.se||p.se(S.r));
 const TB=()=>(P.tabelas||[]).filter(vale);
 const wa=p=>{const d=(P.perguntas||[]).filter(q=>q.id in S.r&&(!q.se||q.se(S.r))).map(q=>`${q.curto}: ${q.o.find(o=>o[0]===S.r[q.id])?.[1]??""}`).join("\n");return`https://wa.me/${WA}?text=${encodeURIComponent(`Oi, Jadiel!\nVim ${P.origem}.\n${p}`+(d?`\n\n${d}`:""))}`};
 const zap=(t,p,c="liga")=>`<a class="${c}" target="_blank" rel="noopener" href="${wa(p)}">${WAI}${t}</a>`;
-const linhas=(t)=>`<div class="tb${t.largo?" largo":""}">${v(t.linhas).map(([a,b,c,d,bom])=>`<div${bom?' class="bom"':""}><strong>${a}${b?`<small>${b}</small>`:""}</strong><span>${c}${d?`<small>${d}</small>`:""}</span></div>`).join("")}</div>`;
+const linhas=(t)=>`<div class="tb${t.largo?" largo":""}">${v(t.linhas).map(([a,b,c,d,bom,info],n)=>`<div${bom?' class="bom"':""}><strong>${a}${b?`<small>${b}</small>`:""}</strong><span>${c}${d?`<small>${d}</small>`:""}</span>${info?`<button class="inf" aria-label="Saiba mais: ${c}" aria-expanded="false"><b aria-hidden="true">i</b></button><p class="ex" hidden>${fr(info)}</p>`:""}</div>`).join("")}</div>`;
 const B={sim:"Deu certo",nao:"Ainda não",pergunta:"Deu certo?",feito:"Este passo já está feito",...P.botoes};
 function pinta(foco){
  const T=$("#tela"),qs=QS(),i=qs.findIndex(q=>q.id===S.tela);
@@ -55,7 +55,8 @@ addEventListener("click",e=>{
  const D=$("#janela");if(e.target===D||e.target.closest("[data-x]"))return D.close();
  const g=e.target.closest("[data-foi]");if(g){S.foi=g.dataset.foi;guarda();return}
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if(d.ir)vai(d.ir)
+ if(b.matches(".inf")){const x=b.nextElementSibling;x.hidden=!x.hidden;b.setAttribute("aria-expanded",!x.hidden);if(!x.hidden)x.scrollIntoView({block:"nearest"})}
+ else if(d.ir)vai(d.ir)
  else if(d.r){const q=QS().find(q=>q.id===S.tela);S.r[q.id]=q.o[d.r][0];const qs=QS();vai(qs[qs.findIndex(y=>y.id===q.id)+1]?.id||"lista")}
  else if(d.ok){S.ok=S.ok.includes(d.ok)?S.ok.filter(y=>y!==d.ok):[...S.ok,d.ok];guarda();D.close();pinta()}
  else if("nao" in d){$("#nao").hidden=false;$("#nao").scrollIntoView({block:"nearest"})}
