@@ -94,7 +94,7 @@ h1 em{font-style:italic;color:var(--ouro)}
     turma:p=>'Olá!\nQuero saber como funciona a Turma ROTA Internacional.\n'+LIN[p],
     mentoria:p=>'Olá!\nQuero saber como funciona a Mentoria ROTA individual.\n'+LIN[p]
   };
-  const MANUAL='../manual/';
+  const MANUAL='../manual/',COT='../cotacao/'+location.search;
   const tela=document.getElementById('tela'),barra=document.getElementById('barra'),aviao=document.getElementById('aviao');
   const pos=p=>{barra.style.width=p+'%';aviao.style.left=p+'%'};
   const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -113,7 +113,7 @@ h1 em{font-style:italic;color:var(--ouro)}
     if(pontos!=='naotenho')ops.push(op('valor','moeda','Saber quanto meus pontos valem',pontos==='naosei'?'Eu te ajudo a descobrir':'Antes que vençam'));
     ops.push(op('aprender','livro','Aprender a fazer sozinho','Manual, Guia, Turma ou Mentoria'));
     render('<span class="etapa">Pergunta 2 de 2</span><h2 class="perg">O que você quer agora?</h2><div class="ops">'+ops.join('')+'</div><button type="button" class="voltar" id="volta">‹ Voltar</button>');
-    tela.querySelectorAll('.op').forEach(b=>b.onclick=()=>{b.classList.add('sel');setTimeout(()=>b.dataset.v==='aprender'?p3():fim(b.dataset.v),180)});
+    tela.querySelectorAll('.op').forEach(b=>b.onclick=()=>{b.classList.add('sel');setTimeout(()=>b.dataset.v==='aprender'?p3():b.dataset.v==='cotacao'?location.href=COT:fim(b.dataset.v),180)});
     document.getElementById('volta').onclick=p1;
   }
   function p3(){pos(80);
@@ -132,7 +132,7 @@ h1 em{font-style:italic;color:var(--ouro)}
     document.getElementById('volta').onclick=p2;
   }
   document.getElementById('grade').innerHTML=
-    '<a data-id="d-cotacao" href="'+WA+encodeURIComponent('Oi!\nQuero uma cotação de passagem.\nOrigem: \nDestino: \nDatas: \nNº de pessoas: ')+'">'+I.aviao+'<b>Emitam a minha passagem</b><small>Cotação dinheiro × milhas</small></a>'+
+    '<a data-id="d-cotacao" href="'+esc(COT)+'">'+I.aviao+'<b>Emitam a minha passagem</b><small>Cotação dinheiro × milhas</small></a>'+
     '<a data-id="d-pontos" href="'+WA+encodeURIComponent('Olá!\nTenho pontos parados e quero saber quanto valem.')+'">'+I.moeda+'<b>Pontos parados</b><small>Quanto eles valem</small></a>'+
     '<a data-id="d-manual" href="'+MANUAL+'">'+I.livro+'<b>Manual e Guia</b><small>A partir de R$ 37</small></a>'+
     '<a data-id="d-turma" href="'+WA+encodeURIComponent('Olá!\nQuero saber como funciona a Turma ROTA Internacional.')+'">'+I.grupo+'<b>Turma ROTA</b><small>Mentoria em grupo</small></a>';

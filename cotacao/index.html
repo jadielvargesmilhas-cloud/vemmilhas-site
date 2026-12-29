@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peça a sua cotação · VEM</title>
+<meta name="description" content="Conte a sua viagem em 5 passos. A VEM pesquisa em dinheiro e em milhas e responde no seu WhatsApp.">
+<meta property="og:title" content="Peça a sua cotação · VEM">
+<meta property="og:description" content="Cinco passos. A VEM pesquisa em dinheiro e em milhas.">
+<meta property="og:url" content="https://vemmilhas.com.br/cotacao/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vemmilhas.com.br/cotacao/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#0b1430">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/webp" href="logo-vem.webp">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1430;--ink:#F4F1EA;--mute:#c9c6d6;--gold:#f2c230;--claro:#ffe28a;--alerta:#ffb3a3;--ok:#5fd3a0;--vidro:linear-gradient(160deg,rgba(43,64,136,.80),rgba(18,30,74,.90) 55%,rgba(12,21,54,.94));--fio:rgba(150,172,240,.28);--serifa:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(90% 420px at 50% -60px,#2a429a 0,transparent 100%),var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.foto{position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(9,16,42,.25),rgba(8,14,36,.5)),url(ceu.webp) 50% 40%/cover}
+main{position:relative;max-width:580px;margin:0 auto;padding:18px 16px 40px}
+h1,h2{font-family:var(--serifa);font-weight:700;line-height:1.06;margin:0;text-wrap:balance;outline:0;font-variant-numeric:lining-nums}
+h1{font-size:clamp(33px,9vw,44px)}h2{font-size:32px}p{margin:0;text-wrap:pretty}
+button,a,input,textarea{font:600 16px Montserrat,system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}:is(button,a,input,textarea):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}.passo>*{animation:sobe .45s cubic-bezier(.2,.8,.2,1) backwards}.passo>:nth-child(2){animation-delay:.05s}.passo>:nth-child(n+3){animation-delay:.1s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}.topo img{height:56px;width:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.volta{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--fio);background:rgba(11,20,48,.6);color:var(--claro)}
+.abre{margin:14px 0 18px}.abre p{margin-top:8px;color:var(--mute)}
+.barra{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 16px}.barra i{height:5px;border-radius:9px;background:rgba(150,172,240,.24);transition:background .3s}.barra i.on{background:linear-gradient(90deg,#d9a315,var(--claro))}
+.cx{background:var(--vidro);border:1px solid var(--fio);border-radius:26px;box-shadow:0 26px 60px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);padding:24px 20px}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:18px}.selo{display:grid;place-items:center;width:50px;height:50px;flex:none;border-radius:50%;color:#0b1430;background:linear-gradient(145deg,var(--claro),var(--gold) 45%,#c9930f);box-shadow:0 12px 28px rgba(242,194,48,.25),inset 0 1px 0 rgba(255,255,255,.7)}
+.cp{display:block;margin-top:14px}.cp>span,.rot{display:block;margin:0 0 6px;font-weight:600;font-size:15px}.cp small,.rot small{font-weight:500;color:var(--mute);font-size:14px}
+input,textarea{width:100%;min-height:54px;padding:12px 16px;border-radius:15px;border:1.5px solid var(--fio);background:rgba(8,14,36,.62);font-weight:500}input::placeholder,textarea::placeholder{color:#8f97ba}
+input:focus,textarea:focus{border-color:var(--gold);outline:0}.ruim input{border-color:var(--alerta)}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}input[type=date]{padding:12px 10px;font-size:15px}@media(max-width:359px){.dois{grid-template-columns:1fr}}
+.op{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.op button{display:flex;align-items:center;gap:9px;flex:1 1 auto;justify-content:center;min-height:50px;padding:0 16px;border-radius:15px;border:1.5px solid var(--fio);background:rgba(8,14,36,.5);color:var(--mute)}
+.op button[aria-pressed=true]{border-color:var(--gold);background:rgba(242,194,48,.15);color:var(--claro)}
+.op button::before{content:'';width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--fio);background:center/13px no-repeat}
+.op button[aria-pressed=true]::before{border-color:transparent;background-color:#1fa971;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--fio)}.cont b{font-weight:600}.cont small{display:block;color:var(--mute);font-size:13.5px}
+.pm{display:flex;align-items:center;gap:10px}.pm button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--fio);background:rgba(8,14,36,.55);color:var(--claro);font-size:22px;line-height:1}.pm button:disabled{opacity:.35}.pm output{min-width:26px;text-align:center;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.erro{min-height:22px;margin-top:12px;color:var(--alerta);font-size:15px}
+.ouro{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:8px;padding:0 22px;border:0;border-radius:999px;color:#0b1430;font-weight:700;font-size:17px;text-decoration:none;background:linear-gradient(145deg,var(--claro),var(--gold) 45%,#d9a315);box-shadow:0 16px 34px -12px rgba(242,194,48,.55)}.ouro:disabled{opacity:.55}
+.zap{background:linear-gradient(145deg,#4fe08b,#25d366 45%,#12a150);box-shadow:0 16px 34px -12px rgba(37,211,102,.5)}
+.pe{margin-top:14px;color:var(--mute);font-size:14px;text-align:center}
+.fim{text-align:center}.fim .selo{width:76px;height:76px;margin:0 auto 16px;color:#fff;background:linear-gradient(145deg,#4fd79f,#1fa971 55%,#137a50)}.fim p{margin-top:10px;color:var(--mute)}
+.res{margin:18px 0 6px;padding:4px 16px;border-radius:18px;background:rgba(8,14,36,.5);text-align:left}.res div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--fio);font-size:15px}.res div:last-child{border:0}.res span{color:var(--mute);flex:none}.res b{text-align:right;font-weight:600;overflow-wrap:anywhere}
+.mel{position:absolute;left:-9999px}
+.rodape{display:grid;justify-items:center;gap:8px;margin-top:30px;font-size:13.5px;color:var(--mute);text-align:center}.rodape .mr{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600}.rodape .mr img{height:22px;width:auto}
+</style>
+</head>
+<body>
+<div class="foto" aria-hidden="true"></div>
+<main>
+  <header class="topo"><button class="volta" id="volta" aria-label="Voltar" hidden><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><a href="/" aria-label="VEM, página inicial"><img src="logo-vem.webp" alt="VEM · Viagens &amp; Experiências com Milhas" width="440" height="248"></a><span style="width:46px" id="eq" hidden></span></header>
+  <div class="abre" id="abre"><h1>Conte a sua viagem.</h1><p>A VEM pesquisa em dinheiro e em milhas e responde no seu WhatsApp.</p></div>
+  <div class="barra" id="barra" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-label="Passo"><i></i><i></i><i></i><i></i><i></i></div>
+  <form class="cx" id="f" novalidate>
+    <input class="mel" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <section class="passo" data-p="1"><div class="cab"><span class="selo"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.300-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.400"/></svg></span><h2 tabindex="-1">Para onde?</h2></div>
+      <label class="cp"><span>Destino</span><input id="destino" maxlength="120" placeholder="Ex.: Lisboa e Porto" autocomplete="off" enterkeyhint="next"></label>
+      <label class="cp"><span>De qual cidade você sai</span><input id="origem" maxlength="80" placeholder="Ex.: Salvador" autocomplete="address-level2" enterkeyhint="next"></label></section>
+    <section class="passo" data-p="2" hidden><div class="cab"><span class="selo"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg></span><h2 tabindex="-1">Quando?</h2></div>
+      <div class="dois"><label class="cp"><span>Ida</span><input type="date" id="ida"></label><label class="cp" id="cxVolta"><span>Volta</span><input type="date" id="volta_"></label></div>
+      <div class="op"><button type="button" data-t="flex" aria-pressed="false">Posso mudar as datas</button><button type="button" data-t="soida" aria-pressed="false">Só ida</button></div>
+      <p class="pe" style="text-align:left">Sem data certa? Deixe em branco e conte no último passo.</p></section>
+    <section class="passo" data-p="3" hidden><div class="cab"><span class="selo"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.300"/><path d="M2.800 19.500a6.200 6.200 0 0 1 12.400 0M15.600 4.900a3.300 3.300 0 0 1 0 6.200M17.600 13.800a6.200 6.200 0 0 1 3.600 5.700"/></svg></span><h2 tabindex="-1">Quem viaja?</h2></div>
+      <div id="cont"></div><label class="cp" id="cxIdades" hidden><span>Idade das crianças na viagem</span><input id="idades" maxlength="40" placeholder="Ex.: 4 e 9 anos"></label>
+      <p class="rot" style="margin-top:18px">Classe</p><div class="op" style="margin-top:0" data-g="classe"><button type="button" data-v="Econômica" aria-pressed="true">Econômica</button><button type="button" data-v="Executiva" aria-pressed="false">Executiva</button></div>
+      <div class="op"><button type="button" data-t="mala" aria-pressed="false">Vou despachar mala</button></div></section>
+    <section class="passo" data-p="4" hidden><div class="cab"><span class="selo"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><path d="M4 8.500A2.500 2.500 0 0 1 6.500 6H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6.500A2.500 2.500 0 0 1 4 16.500zM20 11h-4a2 2 0 0 0 0 4h4"/></svg></span><h2 tabindex="-1">O que incluir?</h2></div>
+      <div class="op" style="margin-top:0" data-g="hotel"><button type="button" data-v="" aria-pressed="true">Só voos</button><button type="button" data-v="1" aria-pressed="false">Voos e hotéis</button></div>
+      <div class="dois"><label class="cp"><span>Quanto imaginou gastar <small>(opcional)</small></span><input id="imaginou" inputmode="numeric" maxlength="14" placeholder="R$"></label><label class="cp"><span>Se valer a pena, até quanto <small>(opcional)</small></span><input id="ate" inputmode="numeric" maxlength="14" placeholder="R$"></label></div>
+      <label class="cp"><span>Tem pontos ou milhas? <small>(opcional)</small></span><input id="pontos" maxlength="160" placeholder="Ex.: 80 mil Livelo, 20 mil Smiles"></label></section>
+    <section class="passo" data-p="5" hidden><div class="cab"><span class="selo"><svg class="i" width="24" height="24" viewBox="0 0 24 24"><path d="M20 11.500a8 8 0 0 1-11.800 7L4 20l1.500-4.100A8 8 0 1 1 20 11.500z"/></svg></span><h2 tabindex="-1">Como te respondo?</h2></div>
+      <label class="cp"><span>Seu nome</span><input id="nome" maxlength="80" autocomplete="name"></label>
+      <label class="cp"><span>WhatsApp com DDD</span><input id="zap" type="tel" inputmode="tel" maxlength="22" autocomplete="tel" placeholder="(71) 99999-9999"></label>
+      <label class="cp"><span>Algo mais? <small>(opcional)</small></span><textarea id="obs" rows="3" maxlength="600" placeholder="Um aniversário, um lugar que não pode faltar"></textarea></label>
+      <p class="pe" style="text-align:left">Seus dados servem só para fazer a cotação e falar com você.</p></section>
+    <p class="erro" id="erro" role="alert"></p><button class="ouro" id="ir">Continuar</button>
+  </form>
+  <section class="cx fim passo" id="fim" hidden></section>
+  <footer class="rodape"><span class="mr">Método <img src="rota-ouro.webp" alt="ROTA" width="620" height="193"></span><span>VEM · Viagens &amp; Experiências com Milhas<br>CNPJ 39.294.683/0001-72 · Cadastur</span></footer>
+</main>
+<script>
+(function(){
+  var S = 'https://wvwdxlhpwjnwcmbrjknp.supabase.co', K = 'sb_publishable_1MgqaMtX29P9Kl2YEc7Upg_19KhCM0N', ZAP = '5571982758060';
+  var $ = function(i){ return document.getElementById(i); }, q = function(s){ return document.querySelector(s); }, qa = function(s){ return [].slice.call(document.querySelectorAll(s)); };
+  var e = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }); };
+  var par = new URLSearchParams(location.search), canal = ['instagram','whatsapp','anuncio','status','indicacao'].indexOf(par.get('de')) >= 0 ? par.get('de') : /Instagram/i.test(navigator.userAgent) ? 'instagram' : 'site';
+  var novoId = function(){ var a = new Uint8Array(18); crypto.getRandomValues(a); return [].map.call(a, function(x){ return 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]; }).join(''); };
+  var st = {id:novoId(), passo:1, adultos:1, criancas:0, bebes:0, classe:'Econômica', hotel:'', flex:false, soida:false, mala:false};
+  var TX = ['destino','origem','ida','idades','imaginou','ate','pontos','nome','zap','obs'];
+  /* rascunho só nesta aba: fechou sem querer, volta de onde parou */
+  var guarda = function(){ try { var o = {st:st}; TX.forEach(function(k){ o[k] = $(k).value; }); o.volta = $('volta_').value; sessionStorage.setItem('vem-pedido', JSON.stringify(o)); } catch(_){} };
+  var hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10); $('ida').min = $('volta_').min = hoje;
+  if (par.get('destino')) $('destino').value = par.get('destino').slice(0, 120);
+  $('cont').innerHTML = [['adultos','Adultos','12 anos ou mais'],['criancas','Crianças','2 a 11 anos'],['bebes','Bebês','até 1 ano, no colo']].map(function(x){ return '<div class="cont"><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span><span class="pm"><button type="button" data-n="' + x[0] + '" data-d="-1" aria-label="Menos ' + x[1].toLowerCase() + '">−</button><output id="n-' + x[0] + '"></output><button type="button" data-n="' + x[0] + '" data-d="1" aria-label="Mais ' + x[1].toLowerCase() + '">+</button></span></div>'; }).join('');
+  function pinta(foco){
+    qa('[data-p]').forEach(function(s){ s.hidden = Number(s.dataset.p) !== st.passo; });
+    qa('#barra i').forEach(function(i, n){ i.className = n < st.passo ? 'on' : ''; }); $('barra').setAttribute('aria-valuenow', st.passo);
+    $('volta').hidden = $('eq').hidden = false; $('volta').style.visibility = st.passo === 1 ? 'hidden' : ''; $('abre').hidden = st.passo > 1; $('ir').textContent = st.passo === 5 ? 'Enviar pedido' : 'Continuar'; $('erro').textContent = '';
+    ['adultos','criancas','bebes'].forEach(function(k){ $('n-' + k).textContent = st[k]; q('[data-n="' + k + '"][data-d="-1"]').disabled = st[k] <= (k === 'adultos' ? 1 : 0); q('[data-n="' + k + '"][data-d="1"]').disabled = st[k] >= (k === 'bebes' ? st.adultos : 9); });
+    $('cxIdades').hidden = !st.criancas; $('cxVolta').style.visibility = st.soida ? 'hidden' : '';
+    qa('[data-t]').forEach(function(b){ b.setAttribute('aria-pressed', !!st[b.dataset.t]); });
+    qa('[data-g]').forEach(function(g){ [].forEach.call(g.children, function(b){ b.setAttribute('aria-pressed', st[g.dataset.g] === b.dataset.v); }); });
+    if (foco){ scrollTo(0, 0); q('[data-p="' + st.passo + '"] h2').focus({preventScroll:true}); } guarda();
+  }
+  qa('[data-n]').forEach(function(b){ b.onclick = function(){ var k = b.dataset.n; st[k] += Number(b.dataset.d); if (st.bebes > st.adultos) st.bebes = st.adultos; pinta(); }; });
+  qa('[data-t]').forEach(function(b){ b.onclick = function(){ st[b.dataset.t] = !st[b.dataset.t]; pinta(); }; });
+  qa('[data-g]').forEach(function(g){ [].forEach.call(g.children, function(b){ b.onclick = function(){ st[g.dataset.g] = b.dataset.v; pinta(); }; }); });
+  ['imaginou','ate'].forEach(function(k){ $(k).oninput = function(){ var n = $(k).value.replace(/\D/g, '').slice(0, 7); $(k).value = n ? 'R$ ' + Number(n).toLocaleString('pt-BR') : ''; }; });
+  $('zap').oninput = function(){ var v = $('zap').value; if (/^\s*\+/.test(v)) return; var d = v.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '').slice(0, 11); $('zap').value = d.length < 3 ? d : '(' + d.slice(0, 2) + ') ' + (d.length > 6 ? d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.slice(2)); };
+  $('ida').onchange = function(){ $('volta_').min = $('ida').value || hoje; };
+  $('volta').onclick = function(){ st.passo--; pinta(true); };
+  var val = function(k){ return $(k).value.trim(); }, dt = function(d){ return d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : ''; };
+  function falta(){
+    if (st.passo === 1) return val('destino').length < 2 ? ['destino', 'Escreva para onde quer ir.'] : val('origem').length < 2 ? ['origem', 'Escreva de qual cidade você sai.'] : null;
+    if (st.passo === 2){ var i = val('ida'), v = st.soida ? '' : val('volta_'); return i && i < hoje ? ['ida', 'A data da ida já passou.'] : i && v && v < i ? ['volta_', 'A volta está antes da ida.'] : null; }
+    if (st.passo === 5){ var d = val('zap').replace(/\D/g, ''); return val('nome').length < 2 ? ['nome', 'Escreva o seu nome.'] : d.length < 10 ? ['zap', 'Confira o WhatsApp: falta o DDD ou algum número.'] : null; }
+    return null;
+  }
+  var pessoas = function(){ var l = [st.adultos + (st.adultos > 1 ? ' adultos' : ' adulto')]; if (st.criancas) l.push(st.criancas + (st.criancas > 1 ? ' crianças' : ' criança') + (val('idades') ? ' (' + val('idades') + ')' : '')); if (st.bebes) l.push(st.bebes + (st.bebes > 1 ? ' bebês' : ' bebê')); return l.join(', '); };
+  function linhas(){
+    var i = val('ida'), v = st.soida ? '' : val('volta_'), o = [['Saída', val('origem')], ['Destino', val('destino')], ['Ida', i ? dt(i) : 'a combinar'], ['Volta', st.soida ? 'só ida' : v ? dt(v) : 'a combinar']];
+    if (st.flex) o.push(['Datas', 'posso mudar']); o.push(['Pessoas', pessoas()], ['Classe', st.classe], ['Mala despachada', st.mala ? 'sim' : 'não'], ['Incluir', st.hotel ? 'voos e hotéis' : 'só voos']);
+    if (val('imaginou')) o.push(['Imaginei gastar', val('imaginou')]); if (val('ate')) o.push(['Até quanto', val('ate')]); if (val('pontos')) o.push(['Pontos', val('pontos')]); if (val('obs')) o.push(['Mais', val('obs')]); return o;
+  }
+  function mensagem(){ return 'Oi, Jadiel!\nVim pelo site da VEM.\nQuero que a VEM faça a minha cotação.\n\nNome: ' + val('nome') + '\n' + linhas().map(function(l){ return l[0] + ': ' + l[1]; }).join('\n'); }
+  function envia(){
+    var num = function(k){ return val(k).replace(/\D/g, ''); };
+    var p = {id:st.id, canal:canal, empresa:q('[name=empresa]').value, nome:val('nome'), zap:val('zap'), origem:val('origem'), destino:val('destino'), ida:val('ida'), volta:st.soida ? '' : val('volta_'), flex:st.flex ? '1' : '', soida:st.soida ? '1' : '', adultos:String(st.adultos), criancas:st.criancas ? String(st.criancas) : '', bebes:st.bebes ? String(st.bebes) : '', idades:st.criancas ? val('idades') : '', classe:st.classe, mala:st.mala ? '1' : '', hotel:st.hotel, pontos:val('pontos'), imaginou:num('imaginou'), ate:num('ate'), obs:val('obs')};
+    var c = window.AbortController ? new AbortController() : null, t = setTimeout(function(){ if (c) c.abort(); }, 9000);
+    return fetch(S + '/rest/v1/rpc/vem_pedido_enviar', {method:'POST', headers:{apikey:K, 'Content-Type':'application/json'}, body:JSON.stringify({p:p}), signal:c ? c.signal : undefined}).then(function(r){ return r.ok ? r.json() : 'erro'; }).catch(function(){ return 'erro'; }).then(function(x){ clearTimeout(t); return x; });
+  }
+  $('f').onsubmit = function(ev){
+    ev.preventDefault(); qa('.ruim').forEach(function(x){ x.classList.remove('ruim'); }); var f = falta();
+    if (f){ $('erro').textContent = f[1]; $(f[0]).closest('.cp').classList.add('ruim'); $(f[0]).focus(); return; }
+    if (st.passo < 5){ st.passo++; return pinta(true); }
+    $('ir').disabled = true; $('ir').textContent = 'Enviando...'; envia().then(function(r){ $('ir').disabled = false; fim(r === 'ok'); });
+  };
+  /* recebido ou não, o WhatsApp fica pronto: o pedido nunca se perde */
+  function fim(ok){
+    var link = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(mensagem()), l = linhas();
+    $('f').hidden = $('barra').hidden = $('abre').hidden = $('volta').style.visibility = 'hidden'; var x = $('fim'); x.hidden = false;
+    x.innerHTML = '<span class="selo"' + (ok ? '' : ' style="background:linear-gradient(145deg,var(--claro),var(--gold) 45%,#c9930f);color:#0b1430"') + '><svg class="i" width="36" height="36" viewBox="0 0 24 24">' + (ok ? '<path d="M5 12.500l4.500 4.500L19 7.500"/>' : '<path d="M20 11.500a8 8 0 0 1-11.800 7L4 20l1.500-4.100A8 8 0 1 1 20 11.500z"/>') + '</svg></span><h2 tabindex="-1">' + (ok ? 'Pedido recebido!' : 'Falta um toque') + '</h2><p>' + (ok ? 'Já está com a VEM. Para falar agora, continue no WhatsApp: a mensagem vai pronta.' : 'Envie pelo WhatsApp: a mensagem já está pronta com tudo o que você contou.') + '</p><div class="res">' + l.slice(0, 4).concat(l.filter(function(y){ return y[0] === 'Pessoas'; })).map(function(y){ return '<div><span>' + e(y[0]) + '</span><b>' + e(y[1]) + '</b></div>'; }).join('') + '</div><a class="ouro zap" target="_blank" rel="noopener" href="' + e(link) + '">Continuar no WhatsApp</a>';
+    scrollTo(0, 0); x.querySelector('h2').focus({preventScroll:true}); if (ok) try { sessionStorage.removeItem('vem-pedido'); } catch(_){}
+  }
+  try { var o = JSON.parse(sessionStorage.getItem('vem-pedido') || 'null'); if (o && o.st){ var de = $('destino').value; Object.assign(st, o.st); TX.forEach(function(k){ if (o[k]) $(k).value = o[k]; }); if (o.volta) $('volta_').value = o.volta; if (de) $('destino').value = de; } } catch(_){}
+  addEventListener('input', function(ev){ guarda(); var c = ev.target.closest('.ruim'); if (c){ c.classList.remove('ruim'); $('erro').textContent = ''; } }); pinta();
+})();
+</script>
+</body>
+</html>
