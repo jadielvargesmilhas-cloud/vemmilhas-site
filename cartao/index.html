@@ -156,6 +156,10 @@ input[type=range]::-moz-range-thumb{width:38px;height:38px;border:0;border-radiu
 /* letra dos botões com foto: maior */
 .vid.ft span{font-size:19px;font-weight:700;line-height:1.18;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(4,8,24,.9);padding-inline:10px}.vid.ft{min-height:144px}
 @media(min-width:560px){.vid.ft span{font-size:22px}.vid.ft{min-height:164px}}@media(max-width:350px){.vid.ft span{font-size:17px}}
+
+/* ícone de certo dentro do círculo e uma ideia por linha (padrão do passo a passo) */
+.ps li::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1430' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.500 12.600l4.300 4.300 8.900-9.400'/%3E%3C/svg%3E") 50%/68% no-repeat,radial-gradient(circle at 35% 28%,#fff3c4,#f2c230 48%,#b9800c)}
+.ps li{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -221,6 +225,9 @@ const fmt=n=>Math.round(n).toLocaleString("pt-BR"),fmt1=n=>n.toLocaleString("pt-
 const CAMPOS="\n\nDestino:\nData:\nQuantas pessoas:\nQuanto imagino gastar:";
 const zap=t=>"https://wa.me/5571982758060?text="+encodeURIComponent(t);
 const E={c:"nu",ext:"0",dol:"5,73",bon:"0"};
+// lembra o cartão e o gasto neste celular; o dólar não é guardado, para usar sempre o da página
+try{const g=JSON.parse(localStorage.getItem("vem-cartao-v1")||"{}");if(CARTOES.some(c=>c.id===g.c))E.c=g.c;["ext","bon"].forEach(k=>{if(typeof g[k]==="string")E[k]=g[k]});if(g.gasto)$("gasto").value=g.gasto;if(g.pts)$("pts").value=g.pts}catch{}
+const guarda=()=>{try{localStorage.setItem("vem-cartao-v1",JSON.stringify({c:E.c,ext:E.ext,bon:E.bon,gasto:$("gasto").value,pts:$("pts").value}))}catch{}};
 const ppd=c=>c.rs?"1 ponto a cada R$ "+c.rs.toLocaleString("pt-BR",{minimumFractionDigits:2}):c.nac===c.int?fmt1(c.nac)+" pontos por dólar":fmt1(c.nac)+" no Brasil, "+fmt1(c.int)+" fora";
 const GR=[...new Set(CARTOES.map(c=>c.g))].sort((a,b)=>Object.keys(T).indexOf(a)-Object.keys(T).indexOf(b)),gr=()=>CARTOES.find(c=>c.id===E.c).g;
 const cartas=()=>{const g=gr();$("ban").innerHTML=GR.map(x=>`<button data-g="${x}" aria-pressed="${x===g}">${x}</button>`).join("");
@@ -233,6 +240,7 @@ const deVal=v=>Math.min(100,Math.sqrt(Math.min(v,50000)/50000)*100),paraVal=p=>{
 let antes={};
 function placa(id,txt){const a=antes[id]||"";antes[id]=txt;const d=txt.length-a.length;return`<span class="fl" aria-hidden="true">${[...txt].map((x,i)=>/[.,]/.test(x)?`<i class="p">${x}</i>`:`<i class="${a[i-d]!==x?"vira":""}" style="animation-delay:${i*45}ms">${x}</i>`).join("")}</span><span style="position:absolute;clip-path:inset(50%)">${txt}</span>`}
 function calc(){
+ guarda();
  const c=CARTOES.find(x=>x.id===E.c),outro=c.id==="outro";$("boxOutro").hidden=!outro;
  const gasto=num($("gasto").value),dolar=num(E.dol)||5.73,pInt=Math.min(num(E.ext),100)/100;
  const nac=outro?num($("pts").value):c.rs?dolar/c.rs:c.nac,int=outro||c.rs?nac:c.int;
@@ -241,14 +249,14 @@ function calc(){
  $("gasto").style.width=Math.max(3,$("gasto").value.length)*.44+.3+"em";
  $("rf").textContent=`${fmt1(pInt*100)}% no exterior, dólar a R$ ${dolar.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}, ${bonus?"bônus de "+fmt1(bonus*100)+"%":c.dir?"milhas direto no programa":"sem bônus"}`;
  $("h1").textContent=outro?"Seu cartão":c.nome.replace(" Mastercard Black","").replace("Personnalité ","").replace("Croma Platinum","Croma").replace(" Itaú Black ou Infinite"," Black").replace(" Itaú","").replace(" Pactual","").replace(" (BB)","").replace("Prime ou Black","Black");$("h2").textContent=outro?fmt1(nac)+" pontos por dólar":ppd(c);
- const L=[["Milhas por ano",bonus?`com bônus de ${fmt1(bonus*100)}%`:"",fmt(milAno),"g"],["Pontos por ano","",fmt(ano)],["Pontos por mês","",fmt(mes)],["Trechos para a Europa por ano","econômica, tabela fixa",fmt1(milAno/96840)]];
+ const L=[["Milhas por ano",bonus?`com bônus de ${fmt1(bonus*100)}%`:"",fmt(milAno),"g"],["Pontos por ano","",fmt(ano)],["Pontos por mês","",fmt(mes)],["Idas para a Europa por ano","econômica, tabela fixa",fmt1(milAno/96840)]];
  $("painel").innerHTML=L.map(([t,s,v,g],i)=>`<div class="lin ${g||""}"><b>${t}${s?`<small>${s}</small>`:""}</b>${placa(i,v)}</div>`).join("");
  const resumo=q=>`Oi, Jadiel!\nVim pela calculadora do cartão.\n${q}\n\nGasto por mês: R$ ${fmt(gasto)}\nCartão: ${outro?"outro, "+fmt1(nac)+" pontos por dólar":c.nome}\nPontos por ano (estimativa): ${fmt(ano)}`;
  if(!$("ds").children.length)$("ds").innerHTML=EXS.map(([t,,f])=>`<a class="d" target="_blank" rel="noopener"><img class="pb" src="${f}.webp" alt=""><img class="cor" src="${f}.webp" alt=""><em></em><div><h3>${t}</h3><p></p><u>Quero ir</u></div></a>`).join("");
  EXS.forEach(([t,m],i)=>{const e=$("ds").children[i],para=i<2?"a "+t:"a Europa",p=Math.min(100,milAno/m*100),meses=milMes>0?m/milMes:Infinity,x=milAno/m;
   e.href=zap(resumo(`Quero ir para ${para}.`)+CAMPOS.replace("Destino:","Cidade:"));
   e.style.setProperty("--p",p.toFixed(1)+"%");e.classList.toggle("cheio",p>=100);
-  e.querySelector("em").textContent=x>=2?`${fmt1(Math.floor(x))} trechos`:x>=1?"Já paga 1 trecho":`${Math.floor(p)}% do trecho`;
+  e.querySelector("em").textContent=x>=2?`${fmt1(Math.floor(x))} idas`:x>=1?"Já paga 1 ida":`${Math.floor(p)}% da ida`;
   e.querySelector("p").innerHTML=`<b>${fmt(m)} milhas</b><br>${!isFinite(meses)?"Informe o gasto para ver o tempo":meses<=12?`Você junta em cerca de ${fmt1(meses)} ${meses<1.05?"mês":"meses"}`:`Leva cerca de ${fmt1(meses/12)} ${fmt1(meses/12)==="1"?"ano":"anos"}`}`});
  $("wa").href=zap(resumo("Quero que a VEM veja que viagem os meus pontos pagam."));
  $("flu").href=$("wa").href;$("wa1").href=zap(resumo("Quero que a VEM me ajude a juntar mais rápido."));
@@ -258,14 +266,14 @@ function calc(){
 const cap=(f,t)=>`<div class="cap"><img src="${f}.webp" alt=""><h2 id="jt">${t}</h2></div>`;
 const J={
  fino:()=>cap("p-carteira","Ajuste fino")+`<div class="jc"><label class="cp" style="margin-top:4px">Quanto do gasto é no exterior (%)<input data-e="ext" inputmode="decimal" value="${E.ext}"><small>Compras em site ou loja de fora. Se não sabe, deixe 0.</small></label><label class="cp">Dólar usado na conta (R$)<input data-e="dol" inputmode="decimal" value="${E.dol}"><small>O banco usa o dólar do dia da fatura.</small></label><label class="cp">Bônus de transferência (%)<input data-e="bon" id="ibon" inputmode="decimal" value="${E.bon}"></label><div class="cb">${[0,30,50,80,100].map(b=>`<button data-b="${b}" aria-pressed="${num(E.bon)===b}">${b?b+"%":"Sem"}</button>`).join("")}</div><p class="av" style="margin-top:10px">Só vale durante a campanha, que tem data marcada.</p><button class="ouro" data-fecha style="margin-top:18px">Ver o resultado</button></div>`,
- fontes:()=>cap("p-lupa","De onde vêm os números")+`<div class="jc"><ul class="ps">${CARTOES.filter(c=>c.url).map(c=>`<li><span><b style="font-weight:600">${c.nome}</b><br>${c.obs[0].toUpperCase()+c.obs.slice(1)}.<br><a href="${c.url}" target="_blank" rel="noopener" style="color:var(--claro);font-size:14px">Site oficial, conferido em ${c.data}</a></span></li>`).join("")}</ul><p class="av"><span class="l">A pontuação muda com o seu nível no banco, a fatura e as campanhas.</span><span class="l">Vale o que estiver no site do seu banco no dia.</span><span class="l">Dólar de R$ 5,73: PTAX de venda de 17/12/2026, arredondada.</span></p><div class="ft"><a href="https://latampass.latam.com/br/pt/regras-de-resgate" target="_blank" rel="noopener">LATAM Pass, tabela em vigor desde 23/11/2026</a></div><button class="fechar" data-fecha>Fechar</button></div>`,
- conta:()=>cap("p-moedas","Como a conta é feita")+`<div class="jc"><ul class="ps"><li>Gasto do mês dividido pelo dólar: são os dólares gastos.</li><li>Dólares vezes os pontos do cartão: são os pontos do mês.</li><li>Pontos do mês vezes 12: são os pontos do ano.</li><li>Com bônus de transferência, as milhas aumentam na mesma porcentagem.</li><li>Milhas do trecho divididas pelas milhas do mês: é o tempo para juntar.</li></ul><button class="fechar" data-fecha>Fechar</button></div>`
+ fontes:()=>cap("p-lupa","De onde vêm os números")+`<div class="jc"><ul class="ps">${CARTOES.filter(c=>c.url).map(c=>`<li><span><b style="font-weight:600">${c.nome}</b><br>${c.obs[0].toUpperCase()+c.obs.slice(1)}.<br><a href="${c.url}" target="_blank" rel="noopener" style="color:var(--claro);font-size:14px">Site oficial, conferido em ${c.data}</a></span></li>`).join("")}</ul><p class="av"><span class="l">A pontuação muda com o seu nível no banco, a fatura e as campanhas.</span><span class="l">Vale o que estiver no site do seu banco no dia.</span><span class="l">Dólar de R$ 5,73: PTAX de venda de 17/12/2026, arredondada.</span></p><div class="ft"><a href="https://latampass.latam.com/br/pt/regras-de-resgate" target="_blank" rel="noopener">LATAM Pass, tabela em vigor desde 23/11/2026</a></div><a class="liga" target="_blank" rel="noopener" href="${zap("Oi, Jadiel!\nVim pela calculadora do cartão.\nTenho uma dúvida sobre as regras.")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.13-1.460-.72-1.690-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.3-.02-.43-.06-.12-.56-1.340-.76-1.840-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050s.88 2.380 1 2.550c.13.16 1.740 2.650 4.210 3.720.59.25 1.050.4 1.410.52.59.19 1.130.16 1.550.1.48-.07 1.460-.6 1.670-1.180.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28z"/></svg>Tenho uma dúvida</a><button class="fechar" data-fecha>Fechar</button></div>`,
+ conta:()=>cap("p-moedas","Como a conta é feita")+`<div class="jc"><ul class="ps"><li>Gasto do mês dividido pelo dólar: são os dólares gastos.</li><li>Dólares vezes os pontos do cartão: são os pontos do mês.</li><li>Pontos do mês vezes 12: são os pontos do ano.</li><li>Com bônus de transferência, as milhas aumentam na mesma porcentagem.</li><li>Milhas da ida divididas pelas milhas do mês: é o tempo para juntar.</li></ul><a class="liga" target="_blank" rel="noopener" href="${zap("Oi, Jadiel!\nVim pela calculadora do cartão.\nTenho uma dúvida sobre as regras.")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.13-1.460-.72-1.690-.8-.22-.09-.39-.13-.55.12-.16.25-.63.8-.78.96-.14.17-.28.19-.53.06-.25-.12-1.040-.38-1.980-1.220-.73-.65-1.230-1.460-1.370-1.700-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.16.04-.3-.02-.43-.06-.12-.56-1.340-.76-1.840-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050s.88 2.380 1 2.550c.13.16 1.740 2.650 4.210 3.720.59.25 1.050.4 1.410.52.59.19 1.130.16 1.550.1.48-.07 1.460-.6 1.670-1.180.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28z"/></svg>Tenho uma dúvida</a><button class="fechar" data-fecha>Fechar</button></div>`
 };
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(e.target===jan)return jan.close();if(!b)return;
  if(b.dataset.g){E.c=CARTOES.find(c=>c.g===b.dataset.g).id;cartas();pont();calc();$("ban").querySelector("[aria-pressed=true]").focus({preventScroll:true})}
  if(b.dataset.c){E.c=b.dataset.c;$("car").querySelectorAll(".mc").forEach(x=>x.setAttribute("aria-checked",x===b));b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});calc()}
  if(b.dataset.m){$("gasto").value=fmt(num($("gasto").value)+ +b.dataset.m);calc()}
- if(b.dataset.j){jan.innerHTML=J[b.dataset.j]();jan.showModal();jan.scrollTop=0}
+ if(b.dataset.j){jan.innerHTML=J[b.dataset.j]();jan.querySelectorAll(".ps li").forEach(l=>{if(!l.children.length)l.innerHTML=`<span>${l.textContent.split(/(?<=[.:]) (?=[A-ZÀ-Úé])/).map(x=>`<span class="l">${x}</span>`).join("")}</span>`});jan.showModal();jan.scrollTop=0}
  if(b.dataset.b!==undefined){E.bon=b.dataset.b;$("ibon").value=E.bon;jan.querySelectorAll("[data-b]").forEach(x=>x.setAttribute("aria-pressed",x===b));calc()}
  if(b.hasAttribute("data-fecha"))jan.close()});
 document.addEventListener("input",e=>{const t=e.target;if(t.id==="reg")$("gasto").value=fmt(paraVal(+t.value));if(t.dataset.e)E[t.dataset.e]=t.value;calc();if(t.id==="reg")t.value=t.value});
